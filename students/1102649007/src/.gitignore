@@ -1,0 +1,11 @@
+# The paper authors' repository, cloned here by the setup step (see ../docs/build.md).
+# It has its own .git folder and no licence file, so it is not uploaded.
+external/
+# Local files written when the code runs.
+.env
+.adk/
+results/runs/fake/
+# Never upload keys or passwords, even if a copy lands here by mistake.
+credentials/
+gemini_API_key*.txt
+*password*.txt

@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "gsm8k",
+    "file": "gsm8k-zero_shot-305-text-davinci-003.json",
+    "records": 1317,
+    "paper_size": 1319,
+    "missing": [
+      "temp_749",
+      "temp_1087"
+    ],
+    "correct": 782,
+    "accuracy_over_records": 59.38,
+    "accuracy_over_paper_size": 59.29,
+    "table2": 59.3,
+    "verdict_mismatches": [],
+    "reasoning_states_answer": 0,
+    "code_only_same_prediction": 1120,
+    "code_only_accuracy_over_records": 51.94
+  },
+  {
+    "dataset": "aqua",
+    "file": "AQuA-zero_shot-305-text-davinci-003.json",
+    "records": 254,
+    "paper_size": 254,
+    "missing": [],
+    "correct": 118,
+    "accuracy_over_records": 46.46,
+    "accuracy_over_paper_size": 46.46,
+    "table2": 46.0,
+    "verdict_mismatches": [],
+    "reasoning_states_answer": 22,
+    "code_only_same_prediction": 195,
+    "code_only_accuracy_over_records": 44.09
+  },
+  {
+    "dataset": "svamp",
+    "file": "SVAMP-zero_shot-307-text-davinci-003.json",
+    "records": 999,
+    "paper_size": 1000,
+    "missing": 1,
+    "correct": 763,
+    "accuracy_over_records": 76.38,
+    "accuracy_over_paper_size": 76.3,
+    "table2": 75.7,
+    "verdict_mismatches": [],
+    "reasoning_states_answer": 2,
+    "code_only_same_prediction": 948,
+    "code_only_accuracy_over_records": 73.57
+  }
+]
