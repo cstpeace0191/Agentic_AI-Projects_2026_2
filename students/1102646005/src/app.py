@@ -84,16 +84,16 @@ def take_feedback():
     return latest_feedback
 
 
-
-
-
 @socketio.on("workflow_delay")
 def set_workflow_delay(data):
     global workflow_delay_seconds
     try:
-        workflow_delay_seconds = max(0.0, min(8.0, float(data.get("seconds", 1.5))))
+        workflow_delay_seconds = max(
+            0.0, min(8.0, float(data.get("seconds", 1.5)))
+        )
     except (TypeError, ValueError):
         workflow_delay_seconds = 1.5
+
 
 # ==================================================
 # 2. WEB PAGE
@@ -109,7 +109,6 @@ def index():
 # ==================================================
 
 def send_message(message):
-
     socketio.emit(
         "chat_message",
         {"message": message}
@@ -121,10 +120,7 @@ def send_message(message):
 # ==================================================
 
 def update_simulation(state):
-
-    simulation.container_state = np.flipud(
-        state.copy()
-    )
+    simulation.container_state = np.flipud(state.copy())
 
     base64_img = simulation.visualize_container_to_base64()
 
@@ -144,14 +140,8 @@ def run_optimizer(settings):
     global optimizer_running
 
     try:
-
-        send_message(
-            "Multi-Agent Optimization started."
-        )
-
-        send_message(
-            "Objective: " + settings["objective"]
-        )
+        send_message("Multi-Agent Optimization started.")
+        send_message("Objective: " + settings["objective"])
 
         send_message(
             "Starting arrangement: "
@@ -160,21 +150,13 @@ def run_optimizer(settings):
             + str(settings["heavy_rows"]) + " heavy rows."
         )
 
-        send_message(
-            "Maximum attempts: "
-            + str(settings["max_attempts"])
-        )
+        send_message("Maximum attempts: " + str(settings["max_attempts"]))
+        send_message("Patience limit: " + str(settings["patience"]))
 
-        send_message(
-            "Patience limit: "
-            + str(settings["patience"])
-        )
-
-        # Receive progress from the optimizer.
         def on_progress(data):
-
             if "agent_event" in data:
                 socketio.emit("agent_status", data["agent_event"])
+
             socketio.emit("workflow_event", {
                 "agent": "Multi-Agent Workflow",
                 "status": data.get("stage", "progress"),
@@ -183,36 +165,24 @@ def run_optimizer(settings):
                 "score": data.get("score"),
                 "result": data.get("result")
             })
-            if "state" in data:
 
+            if "state" in data:
                 update_simulation(data["state"])
 
             if "message" in data:
-
                 send_message(data["message"])
 
             if "diagnostics" in data:
-
-                socketio.emit(
-                    "agent_round",
-                    data["diagnostics"]
-                )
+                socketio.emit("agent_round", data["diagnostics"])
 
             socketio.sleep(workflow_delay_seconds)
 
-        # Execute optimization with the validated settings.
         results = run_multi_agent(
-
             max_attempts=settings["max_attempts"],
-
             patience=settings["patience"],
-
             light_rows=settings["light_rows"],
-
             normal_rows=settings["normal_rows"],
-
             heavy_rows=settings["heavy_rows"],
-
             on_progress=on_progress,
             memory_store=memory_store,
             feedback_provider=take_feedback
@@ -225,43 +195,27 @@ def run_optimizer(settings):
             "Previous-run memory was updated."
         )
 
-        send_message(
-            "Initial mixing score: "
-            + str(round(results["initial_score"], 4))
-        )
+        send_message("Initial mixing score: " + str(round(results["initial_score"], 4)))
+        send_message("Best mixing score: " + str(round(results["best_score"], 4)))
+        send_message("Accepted rounds: " + str(results["accepted"]))
+        send_message("Rejected rounds: " + str(results["rejected"]))
+        send_message("Attempts used: " + str(results["attempts"]))
+        send_message("Total simulation evaluations: " + str(results["evaluations"]))
 
-        send_message(
-            "Best mixing score: "
-            + str(round(results["best_score"], 4))
-        )
-
-        send_message(
-            "Accepted rounds: "
-            + str(results["accepted"])
-        )
-
-        send_message(
-            "Rejected rounds: "
-            + str(results["rejected"])
-        )
-
-        send_message(
-            "Attempts used: "
-            + str(results["attempts"])
-        )
-
-        send_message(
-            "Total simulation evaluations: "
-            + str(results["evaluations"])
-        )
         memory_report = results.get("memory", {})
         recalled = memory_report.get("recalled_lessons", [])
         updated = memory_report.get("updated_lessons", [])
+
         send_message("Memory: " + str(len(recalled)) + " active lesson(s) recalled.")
+
         if recalled:
             for lesson in recalled:
                 send_message("Recalled lesson: " + lesson["lesson_text"])
-        send_message("Memory: " + str(len(updated)) + " active lesson(s) currently available after this run.")
+
+        send_message(
+            "Memory: " + str(len(updated))
+            + " active lesson(s) currently available after this run."
+        )
 
         send_message(
             "Summary: score changed by "
@@ -270,18 +224,13 @@ def run_optimizer(settings):
         )
 
     except Exception as error:
-
         import traceback
         traceback.print_exc()
 
-        send_message(
-            "Optimization Error: " + str(error)
-        )
-
+        send_message("Optimization Error: " + str(error))
         print("Optimization Error:", error)
 
     finally:
-
         optimizer_running = False
 
 
@@ -291,23 +240,15 @@ def run_optimizer(settings):
 
 @socketio.on("user_message")
 def handle_user_message(data):
-
     global optimizer_running
 
-    user_message = str(
-        data.get("message", "")
-    ).strip()
+    user_message = str(data.get("message", "")).strip()
 
     if not user_message:
-
-        send_message(
-            "Please enter an instruction."
-        )
-
+        send_message("Please enter an instruction.")
         return
 
     if optimizer_running:
-
         feedback = parse_live_feedback(user_message)
 
         if feedback is None:
@@ -337,10 +278,7 @@ def handle_user_message(data):
         return
 
     try:
-
-        send_message(
-            "Instruction Agent is interpreting your request..."
-        )
+        send_message("Instruction Agent is interpreting your request...")
 
         instruction_started = time.perf_counter()
 
@@ -356,10 +294,7 @@ def handle_user_message(data):
             "message": "Interpreting the user instruction."
         })
 
-        # Convert natural language into validated settings.
-        settings = interpret_instruction(
-            user_message
-        )
+        settings = interpret_instruction(user_message)
 
         socketio.emit("workflow_event", {
             "agent": "Instruction Agent",
@@ -379,10 +314,7 @@ def handle_user_message(data):
             )
         })
 
-        send_message(
-            "Instruction accepted: "
-            + settings["message"]
-        )
+        send_message("Instruction accepted: " + settings["message"])
 
         send_message(
             "Instruction Agent successfully extracted "
@@ -397,12 +329,9 @@ def handle_user_message(data):
         )
 
     except Exception as error:
-
         send_message(
-            "I could not process that instruction: "
-            + str(error)
+            "I could not process that instruction: " + str(error)
         )
-
         print("Instruction Error:", error)
 
 
@@ -412,49 +341,27 @@ def handle_user_message(data):
 
 @socketio.on("add_row")
 def handle_add_row(data):
-
     if optimizer_running:
-
-        send_message(
-            "Please wait until optimization finishes."
-        )
-
+        send_message("Please wait until optimization finishes.")
         return
 
     try:
-
         row_num = int(data["rowNum"])
-
         weight = int(data["weight"])
 
         if row_num < 1 or row_num > 10:
-
-            send_message(
-                "Row count must be between 1 and 10."
-            )
-
+            send_message("Row count must be between 1 and 10.")
             return
 
         if weight not in [1, 2, 3]:
-
-            send_message(
-                "Ball weight must be 1, 2, or 3."
-            )
-
+            send_message("Ball weight must be 1, 2, or 3.")
             return
 
-        simulation.add_balls(
-            row_num,
-            weight
-        )
+        simulation.add_balls(row_num, weight)
 
-        send_message(
-            "Rows added to the simulation."
-        )
+        send_message("Rows added to the simulation.")
 
-        base64_img = (
-            simulation.visualize_container_to_base64()
-        )
+        base64_img = simulation.visualize_container_to_base64()
 
         socketio.emit(
             "update_image",
@@ -462,10 +369,7 @@ def handle_add_row(data):
         )
 
     except Exception as error:
-
-        send_message(
-            "Could not add rows: " + str(error)
-        )
+        send_message("Could not add rows: " + str(error))
 
 
 # ==================================================
@@ -474,40 +378,22 @@ def handle_add_row(data):
 
 @socketio.on("shake")
 def handle_shake(data):
-
     if optimizer_running:
-
-        send_message(
-            "Please wait until optimization finishes."
-        )
-
+        send_message("Please wait until optimization finishes.")
         return
 
     try:
-
-        shake_times = int(
-            data["shakeTimes"]
-        )
+        shake_times = int(data["shakeTimes"])
 
         if shake_times not in [1, 2, 3, 4]:
-
-            send_message(
-                "Shake count must be 1, 2, 3, or 4."
-            )
-
+            send_message("Shake count must be 1, 2, 3, or 4.")
             return
 
-        simulation.shake(
-            shake_times
-        )
+        simulation.shake(shake_times)
 
-        send_message(
-            "Container shaken."
-        )
+        send_message("Container shaken.")
 
-        base64_img = (
-            simulation.visualize_container_to_base64()
-        )
+        base64_img = simulation.visualize_container_to_base64()
 
         socketio.emit(
             "update_image",
@@ -515,10 +401,7 @@ def handle_shake(data):
         )
 
     except Exception as error:
-
-        send_message(
-            "Could not shake container: " + str(error)
-        )
+        send_message("Could not shake container: " + str(error))
 
 
 # ==================================================
@@ -527,32 +410,18 @@ def handle_shake(data):
 
 @socketio.on("set_example")
 def handle_set_example(data):
-
     if optimizer_running:
-
-        send_message(
-            "Please wait until optimization finishes."
-        )
-
+        send_message("Please wait until optimization finishes.")
         return
 
     try:
+        example_num = int(data["exampleNum"])
 
-        example_num = int(
-            data["exampleNum"]
-        )
+        simulation.use_example(example_num)
 
-        simulation.use_example(
-            example_num
-        )
+        send_message("Example loaded.")
 
-        send_message(
-            "Example loaded."
-        )
-
-        base64_img = (
-            simulation.visualize_container_to_base64()
-        )
+        base64_img = simulation.visualize_container_to_base64()
 
         socketio.emit(
             "update_image",
@@ -560,20 +429,20 @@ def handle_set_example(data):
         )
 
     except Exception as error:
-
-        send_message(
-            "Could not load example: " + str(error)
-        )
+        send_message("Could not load example: " + str(error))
 
 
 # ==================================================
-# 10. START APPLICATION
+# 10. START APPLICATION - LOCAL AND RENDER
 # ==================================================
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
 
     socketio.run(
         app,
+        host="0.0.0.0",
+        port=port,
         debug=False,
         allow_unsafe_werkzeug=True
     )
