@@ -4,9 +4,9 @@
 
 - **Student ID**: 1102646005
 - **GitHub ID**: @wajeehariaz5
-- **Name**: Wajeeha Riaz
+- **Name**: Wajeeha Riaz 
 
-## 📌 Overview
+## Overview
 
 - **Problem**: Optimizing the mixing of different types of materials in a simulation environment requires repeated experimentation, evaluation of results, and selection of effective actions. Manual trial-and-error can be inefficient and does not retain knowledge from previous experiments.
 
@@ -14,7 +14,7 @@
 
 - **Why it is better**: Unlike a plain chatbot, the system is connected to an executable simulation environment. It can take actions, observe their effects, evaluate outcomes, learn from previous experiments through persistent memory, and reject unsafe or ineffective actions rather than simply generating recommendations.
 
-## 🏗️ Architecture
+##  Architecture
 
 - **LLM / framework**: Google Gemini with Google Agent Development Kit (ADK), with a local fallback mechanism.
 - **Agent design**: Multi-agent architecture:
@@ -30,7 +30,7 @@
 
 See [System Architecture](docs/architecture.md) for the architecture and agent workflow.
 
-## ⚙️ How to run
+##  How to run
 
 ```bash
 cd src
@@ -65,7 +65,7 @@ Open the local address shown in the terminal, normally:
 
 **Security:** Store actual API keys and secret values only in `.env`. Never commit `.env` to GitHub. Use `.env.example` as the configuration template.
 
-## 🎬 Demo
+##  Demo
 
 - **Demo video**: Not available.
 - **Example run (input → output)**:
@@ -74,7 +74,7 @@ Open the local address shown in the terminal, normally:
   - **Process**: The agents observe the initial arrangement, retrieve relevant experiment lessons, plan shaking actions, execute them in the digital twin, validate the resulting state, and evaluate whether the mixing objective improves.
   - **Output**: The interface displays the updated ball arrangement, mixing metrics, accepted or rejected actions, and experiment summary.
 
-## 📊 Results and evaluation
+##  Results and evaluation
 
 The system was evaluated through simulation experiments covering:
 
