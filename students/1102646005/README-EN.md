@@ -1,61 +1,46 @@
-# Project Title
+# Multi-Agent Ball Mixing Optimization Digital Twin
 
-> One-line summary: describe in one sentence what this agent does.
+## Project Overview
 
-- **Student ID**: 1102646005
-- **GitHub ID**: @your-github-id
-- **Name**: (optional)
+This project implements a multi-agent system for ball-mixing optimization in a digital twin simulation environment. It builds upon research on LLM-based multi-agent systems for simulation model parametrization in digital twins.
 
-## 📌 Overview
+The application combines a Flask web interface, Google Gemini, Google ADK, simulation-based optimization, persistent experiment memory, safety validation, evaluation, and human feedback.
 
-- **Problem**: What problem does it solve?
-- **Agentic behavior**: Which parts does the agent plan, decide or use tools for on its own?
-- **Why it is better**: How does it improve on a plain chatbot or a rule-based approach?
+## Main Features
 
-## 🏗️ Architecture
+- Multi-agent workflow for observation, planning, decision-making, and summarization.
+- Natural language interaction through a chatbot interface.
+- Digital twin simulation of light, normal, and heavy balls.
+- Google Gemini and Google ADK integration.
+- Persistent experiment memory using SQLite.
+- Safety validation and evaluation of candidate actions.
+- Human feedback during optimization.
+- Mixing quality and spatial uniformity metrics.
 
-- LLM / framework: (e.g. Claude API, LangGraph, Google ADK, OpenAI Agents SDK ...)
-- Agent design: (single / multi-agent, the role of each agent)
-- Tools / external APIs / MCP servers:
-- Memory / RAG:
+## Technologies
 
-![architecture](docs/architecture.png)
+Python, Flask, Flask-SocketIO, Google Gemini, Google ADK, NumPy, Matplotlib, and SQLite.
 
-## ⚙️ How to run
+## Project Structure
 
-```bash
-cd src
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+- `src/` - Application source code and simulation.
+- `docs/` - Project documentation.
+- `presentation/` - Final presentation files.
 
-cp .env.example .env              # put your API key in .env (never commit .env)
-python main.py
-```
+## Documentation
 
-| Environment variable | Description |
-|---|---|
-| `ANTHROPIC_API_KEY` | example |
+- [Features](docs/features.md)
+- [System Architecture](docs/architecture.md)
+- [Build and Environment Setup](docs/build.md)
+- [Running the Project](docs/run.md)
+- [References](docs/references.md)
 
-## 🎬 Demo
+## Setup
 
-- Demo video: (YouTube / Google Drive link)
-- Example run (input → output):
+See [Running the Project](docs/run.md) for installation, configuration, and execution instructions.
 
-## 📊 Results and evaluation
+## Research Reference
 
-- How you evaluated it, the results, and limitations
+Xia et al. (2024), *LLM Experiments with Simulation: Large Language Model Multi-Agent System for Simulation Model Parametrization in Digital Twins.*
 
-## 📂 Deliverables
-
-| Item | Location |
-|---|---|
-| Source code | [`src/`](src/) |
-| Slides (PPTX, PDF) | [`presentation/`](presentation/) |
-| Documentation (features, architecture, build and run, references) | [`docs/`](docs/) |
-| Executables | [`execution_files/`](execution_files/) |
-| Other files (archives, etc.) | [`others/`](others/) |
-
-## 📚 References
-
--
+https://arxiv.org/abs/2405.18092

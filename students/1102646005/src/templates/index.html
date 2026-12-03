@@ -1,0 +1,812 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Multi-Agent Ball Mixing Simulation</title>
+
+    <link
+        rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    >
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card {
+            margin-bottom: 20px;
+        }
+
+        .image-container {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            background: white;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        #chat-messages {
+            list-style: none;
+            padding: 10px;
+            margin: 0;
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .message {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            max-width: 85%;
+            overflow-wrap: anywhere;
+        }
+
+        .user-message {
+            margin-left: auto;
+            background: #007bff;
+            color: white;
+        }
+
+        .chatbot-message {
+            margin-right: auto;
+            background: #e5e5e5;
+            color: #222;
+        }
+
+        #user-message {
+            width: 100%;
+            min-height: 85px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            resize: vertical;
+        }
+
+        .chat-input-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        #send-message {
+            background: #005a9c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #send-message:hover {
+            background: #004080;
+        }
+
+        #send-message:disabled {
+            background: #888;
+            cursor: not-allowed;
+        }
+
+        .example-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            margin-bottom: 15px;
+        }
+    
+<style>
+.workflow-dashboard {
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid #d9dee7;
+    border-radius: 10px;
+    background: #fff;
+}
+.workflow-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.workflow-feed {
+    margin-top: 15px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+.workflow-event {
+    border-left: 4px solid #6c8ebf;
+    background: #f5f7fa;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+.workflow-event.running { border-left-color: #e0a12b; }
+.workflow-event.completed { border-left-color: #31966b; }
+.workflow-event.failed { border-left-color: #c94c4c; }
+.workflow-event strong { display: block; margin-bottom: 4px; }
+.workflow-meta { color: #687386; font-size: 12px; }
+#workflow-delay { width: 150px; vertical-align: middle; }
+</style>
+
+
+<style>
+.agent-graph {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin: 22px auto;
+    max-width: 560px;
+}
+.agent-node {
+    width: 100%;
+    min-height: 72px;
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid #cbd2dc;
+    border-radius: 10px;
+    background: #f1f3f6;
+    transition: background .25s, border-color .25s, box-shadow .25s;
+}
+.agent-node strong { grid-column: 2; }
+.agent-node .agent-status {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 12px;
+    color: #78818d;
+}
+.agent-node .agent-detail {
+    grid-column: 2 / 4;
+    color: #77808c;
+    font-size: 12px;
+}
+.agent-led {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #9ca3af;
+    box-shadow: 0 0 3px #9ca3af;
+}
+.agent-node.active {
+    border: 1px solid #e5a000;
+    background: #fff8e5;
+    box-shadow: 0 0 13px rgba(245, 180, 30, .45);
+}
+.agent-node.active .agent-led {
+    background: #ffc107;
+    box-shadow: 0 0 7px 3px rgba(255, 193, 7, .65);
+    animation: agent-pulse 1s infinite;
+}
+.agent-node.active .agent-status { color: #a66b00; font-weight: bold; }
+.agent-node.completed {
+    border-color: #2eaa70;
+    background: #effaf4;
+}
+.agent-node.completed .agent-led {
+    background: #20b875;
+    box-shadow: 0 0 8px rgba(32, 184, 117, .65);
+}
+.agent-node.completed .agent-status { color: #168452; font-weight: bold; }
+.agent-node.failed {
+    border-color: #d64545;
+    background: #fff0f0;
+}
+.agent-node.failed .agent-led {
+    background: #dc3545;
+    box-shadow: 0 0 8px rgba(220, 53, 69, .7);
+}
+.agent-arrow {
+    color: #7d8997;
+    font-size: 22px;
+    line-height: 18px;
+}
+@keyframes agent-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+.workflow-feed {
+    margin-top: 15px;
+    max-height: 240px;
+    overflow-y: auto;
+}
+.workflow-event {
+    border-left: 4px solid #6c8ebf;
+    background: #f5f7fa;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+}
+.workflow-event strong { display: block; }
+.workflow-meta { color: #687386; font-size: 12px; }
+#workflow-delay { width: 150px; vertical-align: middle; }
+</style>
+
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <h1 class="text-center mb-4">
+        Multi-Agent Ball Mixing Simulation
+    </h1>
+
+    <p class="text-center text-muted">
+        Control the ball-mixing simulation using natural-language instructions.
+    </p>
+
+    <!-- BALL LEGEND -->
+    <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:18px; margin:24px 0;">
+        <div style="width:125px; padding:16px 12px; text-align:center; background:#fffbea; border:1px solid #f3e4a0; border-radius:16px;">
+            <div style="width:42px; height:42px; border-radius:50%; margin:0 auto 10px; background:radial-gradient(circle at 30% 25%, #fff9c4, #f1c40f 65%, #c99c00); box-shadow:0 4px 7px rgba(150,120,0,0.25);"></div>
+            <div style="font-weight:600; color:#705b00;">Light</div>
+            <div style="font-size:12px; color:#958044;">Lightweight</div>
+        </div>
+
+        <div style="width:125px; padding:16px 12px; text-align:center; background:#fff1ef; border:1px solid #f2c4bd; border-radius:16px;">
+            <div style="width:42px; height:42px; border-radius:50%; margin:0 auto 10px; background:radial-gradient(circle at 30% 25%, #ffd4cc, #e74c3c 65%, #b92d23); box-shadow:0 4px 7px rgba(160,40,30,0.25);"></div>
+            <div style="font-weight:600; color:#8d2b22;">Normal</div>
+            <div style="font-size:12px; color:#a56b64;">Standard weight</div>
+        </div>
+
+        <div style="width:125px; padding:16px 12px; text-align:center; background:#eef6ff; border:1px solid #bdd9f5; border-radius:16px;">
+            <div style="width:42px; height:42px; border-radius:50%; margin:0 auto 10px; background:radial-gradient(circle at 30% 25%, #d5edff, #3498db 65%, #1d65a5); box-shadow:0 4px 7px rgba(30,90,160,0.25);"></div>
+            <div style="font-weight:600; color:#205b8b;">Heavy</div>
+            <div style="font-size:12px; color:#6b8eae;">Heavyweight</div>
+        </div>
+    </div>
+
+    <!-- SIMULATION IMAGE -->
+
+    <h4 class="text-center">Simulation Visualization</h4>
+
+    <div class="image-container">
+
+        <p id="image-placeholder">Simulation image will appear here.</p>
+
+        <img
+            id="simulation-image"
+            alt="Ball mixing simulation"
+            style="display:none;"
+        >
+
+    </div>
+
+
+    <!-- EXAMPLE CONTROLS -->
+
+    <h4 class="text-center">Example Simulations</h4>
+
+    <div class="example-buttons">
+
+        <button class="btn btn-outline-primary example-button" data-example="1">
+            Example 1
+        </button>
+
+        <button class="btn btn-outline-primary example-button" data-example="2">
+            Example 2
+        </button>
+
+        <button class="btn btn-outline-primary example-button" data-example="3">
+            Example 3
+        </button>
+
+        <button class="btn btn-outline-primary example-button" data-example="4">
+            Example 4
+        </button>
+
+        <button class="btn btn-outline-danger example-button" data-example="5">
+            Clear
+        </button>
+
+    </div>
+
+
+    
+
+<div class="workflow-dashboard" id="workflow-dashboard">
+    <div class="workflow-header">
+        <div>
+            <h4>Live Multi-Agent Workflow</h4>
+            <p class="text-muted mb-0">Live execution status of the simulation agents.</p>
+        </div>
+        <div>
+            <label for="workflow-delay">
+                Display delay: <span id="workflow-delay-value">3.0 s</span>
+            </label>
+            <br>
+            <input id="workflow-delay" type="range"
+                   min="0.5" max="8" step="0.5" value="3">
+        </div>
+    </div>
+
+    <div class="agent-graph">
+        <div class="agent-node" data-agent="Instruction">
+            <span class="agent-led"></span>
+            <strong>Instruction Agent</strong>
+            <span class="agent-status">Inactive</span>
+            <small class="agent-detail">Waiting for instruction</small>
+        </div>
+        <span class="agent-arrow">↓</span>
+        <div class="agent-node" data-agent="Memory">
+            <span class="agent-led"></span>
+            <strong>Memory Agent</strong>
+            <span class="agent-status">Inactive</span>
+            <small class="agent-detail">Lesson recall and storage</small>
+        </div>
+        <span class="agent-arrow">↓</span>
+        <div class="agent-node" data-agent="Observation">
+            <span class="agent-led"></span>
+            <strong>Observation Agent</strong>
+            <span class="agent-status">Inactive</span>
+            <small class="agent-detail">Simulation state and metrics</small>
+        </div>
+        <span class="agent-arrow">↓</span>
+        <div class="agent-node" data-agent="Planning">
+            <span class="agent-led"></span>
+            <strong>Planning Agent</strong>
+            <span class="agent-status">Inactive</span>
+            <small class="agent-detail">Candidate evaluation and action selection</small>
+        </div>
+        <span class="agent-arrow">↓</span>
+        <div class="agent-node" data-agent="Safety">
+            <span class="agent-led"></span>
+            <strong>Safety Agent</strong>
+            <span class="agent-status">Inactive</span>
+            <small class="agent-detail">Action and state validation</small>
+        </div>
+        <span class="agent-arrow">↓</span>
+        <div class="agent-node" data-agent="Evaluation">
+            <span class="agent-led"></span>
+            <strong>Evaluation Agent</strong>
+            <span class="agent-status">Inactive</span>
+            <small class="agent-detail">Accept or reject candidate</small>
+        </div>
+    </div>
+
+    <div id="workflow-feed" class="workflow-feed" style="display:none;"></div>
+</div>
+
+
+
+
+<!-- CHATBOT -->
+
+    <div class="card">
+
+        <div class="card-body">
+
+            <h4>AI Instruction Agent Chatbot</h4>
+
+            <p class="text-muted">
+                Describe your desired ball arrangement and optimization goal.
+                The Instruction Agent will interpret your request.
+            </p>
+
+            <ul id="chat-messages"></ul>
+
+            <div class="chat-input-area">
+
+                <textarea
+                    id="user-message"
+                    placeholder="Example: Start with 2 rows of light balls, 4 rows of normal balls and 3 rows of heavy balls. Maximize the mixing score using no more than 5 attempts."
+                ></textarea>
+
+                <button id="send-message">
+                    Send Instruction
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SOCKET.IO -->
+
+<script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+
+<script>
+
+    const socket = io();
+
+    const chatMessages = document.getElementById("chat-messages");
+
+    const messageInput = document.getElementById("user-message");
+
+    const sendButton = document.getElementById("send-message");
+
+
+    // DISPLAY CHAT MESSAGES
+
+    function addChatMessage(message, type) {
+
+        const messageElement = document.createElement("li");
+
+        messageElement.classList.add("message", type);
+
+        // Use textContent so messages are displayed safely as text.
+        messageElement.textContent = message;
+
+        chatMessages.appendChild(messageElement);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+
+    // SOCKET CONNECTION
+
+    socket.on("connect", function() {
+
+        console.log("WebSocket connected.");
+
+    });
+
+
+    socket.on("disconnect", function() {
+
+        console.log("WebSocket disconnected.");
+
+    });
+
+
+    // SEND NATURAL-LANGUAGE INSTRUCTION
+
+    function sendInstruction() {
+
+        const userMessage = messageInput.value.trim();
+
+        if (!userMessage) {
+
+            addChatMessage(
+                "Please enter an instruction first.",
+                "chatbot-message"
+            );
+
+            return;
+        }
+
+        addChatMessage(
+            userMessage,
+            "user-message"
+        );
+
+        // Send the exact text entered by the user.
+        socket.emit("user_message", {
+            message: userMessage
+        });
+
+        messageInput.value = "";
+
+    }
+
+
+    sendButton.addEventListener("click", function() {
+
+        sendInstruction();
+
+    });
+
+
+    // ALLOW CTRL + ENTER TO SEND
+
+    messageInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" && event.ctrlKey) {
+
+            event.preventDefault();
+
+            sendInstruction();
+
+        }
+
+    });
+
+
+    // RECEIVE CHATBOT MESSAGES
+
+    socket.on("chat_message", function(data) {
+
+        addChatMessage(
+            data.message,
+            "chatbot-message"
+        );
+
+    });
+
+    socket.on("agent_round", function(data) {
+
+        const card = document.createElement("li");
+        card.classList.add("message", "chatbot-message");
+        card.style.padding = "12px";
+        card.style.marginTop = "10px";
+        card.style.border = "1px solid #888888";
+        card.style.borderRadius = "10px";
+
+        const details = document.createElement("details");
+
+        const summary = document.createElement("summary");
+        summary.style.cursor = "pointer";
+        summary.style.fontWeight = "bold";
+        summary.textContent = (data.stopped || data.selected_action === "STOP")
+            ? "Round " + data.round + " — Planning Agent selected STOP — OPTIMIZATION STOPPED"
+            : "Round " + data.round +
+              " — Planning Agent selected " + data.selected_action +
+              " shake(s) — " +
+              (data.evaluation.accepted ? "ACCEPTED" : "REJECTED");
+
+        details.appendChild(summary);
+
+        function addSection(title, content) {
+            const section = document.createElement("div");
+            section.style.marginTop = "12px";
+
+            const heading = document.createElement("strong");
+            heading.textContent = title;
+
+            const paragraph = document.createElement("p");
+            paragraph.style.whiteSpace = "pre-wrap";
+            paragraph.style.marginTop = "5px";
+            paragraph.textContent = content;
+
+            section.appendChild(heading);
+            section.appendChild(paragraph);
+            details.appendChild(section);
+        }
+
+        const candidates = data.candidate_evaluations.map(item =>
+            item.action + " shake(s): Mixing " +
+            Number(item.score).toFixed(4) +
+            " | Uniformity " +
+            Number(item.spatial_uniformity).toFixed(4) +
+            " | Combined objective " +
+            Number(item.objective_score).toFixed(4)
+        ).join("\n");
+
+        addSection("Candidate action comparison", candidates);
+
+        addSection(
+            "Observation Agent",
+            "Regional CV: " + Number(data.observation_cv).toFixed(4) +
+            "\nSpatial uniformity: " +
+            Number(data.observation_uniformity).toFixed(4)
+        );
+
+        addSection(
+            "ADK Planning Agent",
+            "Selected action: " +
+            (data.stopped || data.selected_action === "STOP"
+                ? "STOP"
+                : data.selected_action + " shake(s)") +
+            "\nReason: " + data.planning_reason
+        );
+
+        const memoryText = Object.entries(data.memory_history)
+            .map(([action, history]) =>
+                action + " shake(s): " +
+                history.map(value => value ? "Success" : "Failure").join(", ")
+            ).join("\n");
+
+        addSection(
+            "Memory Agent — recent action history",
+            memoryText || "No previous action history available."
+        );
+
+        const evaluation = data.evaluation;
+
+        addSection(
+            "Evaluation Agent",
+            "Decision: " +
+            (data.stopped || data.selected_action === "STOP"
+                ? "STOPPED"
+                : (evaluation.accepted ? "ACCEPTED" : "REJECTED")) +
+            "\nMixing: " +
+            Number(evaluation.current_score).toFixed(4) +
+            " → " + Number(evaluation.candidate_score).toFixed(4) +
+            "\nUniformity: " +
+            Number(evaluation.current_uniformity).toFixed(4) +
+            " → " + Number(evaluation.candidate_uniformity).toFixed(4) +
+            "\nCombined objective: " +
+            Number(evaluation.current_objective).toFixed(4) +
+            " → " + Number(evaluation.candidate_objective).toFixed(4) +
+            "\nObjective change: " +
+            Number(evaluation.objective_change).toFixed(4) +
+            "\nReason: " + evaluation.decision_reason
+        );
+
+        addSection(
+            "Safety Agent",
+            data.safety_validated
+                ? "PASSED — action and candidate state validated; ball counts preserved."
+                : "Validation failed."
+        );
+
+        card.appendChild(details);
+        chatMessages.appendChild(card);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    });
+
+
+    // UPDATE SIMULATION IMAGE
+
+    socket.on("update_image", function(data) {
+
+        const image = document.getElementById("simulation-image");
+
+        image.src = "data:image/png;base64," + data.base64_img;
+
+        image.style.display = "block";
+
+        document.getElementById(
+            "image-placeholder"
+        ).style.display = "none";
+
+    });
+
+
+    // LOAD EXAMPLES
+
+    document.querySelectorAll(".example-button").forEach(
+        function(button) {
+
+            button.addEventListener("click", function() {
+
+                const exampleNum = this.dataset.example;
+
+                addChatMessage(
+                    "Load example " + exampleNum + ".",
+                    "user-message"
+                );
+
+                socket.emit("set_example", {
+                    exampleNum: exampleNum
+                });
+
+            });
+
+        }
+    );
+
+</script>
+
+
+
+<script>
+(function () {
+    const workflowSocket = io();
+    const feed = document.getElementById("workflow-feed");
+    const slider = document.getElementById("workflow-delay");
+    const delayValue = document.getElementById("workflow-delay-value");
+
+    if (!slider) return;
+
+    const nodes = {};
+    document.querySelectorAll(".agent-node").forEach(function (node) {
+        nodes[node.dataset.agent] = node;
+    });
+
+    function addLog(event) {
+        if (!feed) return;
+
+        const card = document.createElement("div");
+        const status = String(event.status || "progress").toLowerCase();
+        card.className = "workflow-event";
+
+        const title = document.createElement("strong");
+        title.textContent = (event.agent || "Workflow") + " — " + status;
+
+        const message = document.createElement("div");
+        message.textContent = event.message || "Workflow event received.";
+
+        const meta = document.createElement("div");
+        meta.className = "workflow-meta";
+
+        const details = [];
+        if (event.duration_ms !== undefined)
+            details.push("Execution: " + event.duration_ms + " ms");
+        if (event.round !== undefined && event.round !== null)
+            details.push("Round: " + event.round);
+        if (typeof event.score === "number")
+            details.push("Score: " + event.score.toFixed(3));
+        if (event.result) details.push("Result: " + event.result);
+
+        meta.textContent = details.join(" | ");
+        card.append(title, message, meta);
+        feed.appendChild(card);
+        feed.scrollTop = feed.scrollHeight;
+    }
+
+    function renderAgent(event) {
+        const node = nodes[event.agent];
+        if (!node) return;
+
+        const status = String(event.status || "inactive").toLowerCase();
+        node.classList.remove("active", "completed", "failed");
+
+        if (status === "running" || status === "active") {
+            node.classList.add("active");
+        } else if (status === "completed") {
+            node.classList.add("completed");
+        } else if (status === "failed") {
+            node.classList.add("failed");
+        }
+
+        const statusLabel = node.querySelector(".agent-status");
+        const detail = node.querySelector(".agent-detail");
+
+        if (statusLabel) {
+            statusLabel.textContent =
+                status.charAt(0).toUpperCase() + status.slice(1);
+        }
+        if (detail && event.message) {
+            detail.textContent = event.message;
+        }
+    }
+
+    function updateAgent(event) {
+        renderAgent(event);
+        addLog(event);
+    }
+
+    slider.addEventListener("input", function () {
+        const seconds = Number(slider.value);
+        if (delayValue) delayValue.textContent = seconds.toFixed(1) + " s";
+        workflowSocket.emit("workflow_delay", {seconds: seconds});
+    });
+
+    if (delayValue) {
+        delayValue.textContent = Number(slider.value).toFixed(1) + " s";
+    }
+    workflowSocket.emit("workflow_delay", {
+        seconds: Number(slider.value)
+    });
+
+    workflowSocket.on("agent_status", updateAgent);
+    workflowSocket.on("workflow_event", addLog);
+})();
+</script>
+
+
+</body>
+</html>
