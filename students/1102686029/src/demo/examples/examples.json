@@ -1,0 +1,86 @@
+[
+ {
+  "id": "vscode_macos_16",
+  "file": "vscode_mac__screenshot_2024-12-03_15-01-06.png",
+  "src": "vscode_mac/screenshot_2024-12-03_15-01-06.png",
+  "instruction": "Check the github copilot settings.",
+  "bbox": [
+   185,
+   1226,
+   348,
+   1257
+  ],
+  "group": "Dev",
+  "application": "vscode"
+ },
+ {
+  "id": "powerpoint_windows_21",
+  "file": "ppt_windows__screenshot_2024-10-27_22-03-14.png",
+  "src": "ppt_windows/screenshot_2024-10-27_22-03-14.png",
+  "instruction": "switch to design tab",
+  "bbox": [
+   1621,
+   569,
+   1678,
+   593
+  ],
+  "group": "Office",
+  "application": "powerpoint"
+ },
+ {
+  "id": "windows_common_windows_58",
+  "file": "common_windows__screenshot_2024-12-10_12-33-51.png",
+  "src": "common_windows/screenshot_2024-12-10_12-33-51.png",
+  "instruction": "enter the windows update details page",
+  "bbox": [
+   2042,
+   492,
+   2208,
+   548
+  ],
+  "group": "OS",
+  "application": "windows_common"
+ },
+ {
+  "id": "illustrator_windows_9",
+  "file": "illustrator_windows__screenshot_2024-11-29_17-26-11.png",
+  "src": "illustrator_windows/screenshot_2024-11-29_17-26-11.png",
+  "instruction": "Open Window menu",
+  "bbox": [
+   2928,
+   0,
+   2988,
+   26
+  ],
+  "group": "Creative",
+  "application": "illustrator"
+ },
+ {
+  "id": "android_studio_macos_46",
+  "file": "android_studio_mac__screenshot_2024-11-28_11-19-16.png",
+  "src": "android_studio_mac/screenshot_2024-11-28_11-19-16.png",
+  "instruction": "login with Marscode in android studio",
+  "bbox": [
+   1898,
+   668,
+   1990,
+   724
+  ],
+  "group": "Dev",
+  "application": "android_studio"
+ },
+ {
+  "id": "vivado_windows_34",
+  "file": "vivado_windows__screenshot_2024-12-09_22-44-18.png",
+  "src": "vivado_windows/screenshot_2024-12-09_22-44-18.png",
+  "instruction": "open help of IP catalog in vivado",
+  "bbox": [
+   1983,
+   455,
+   1998,
+   475
+  ],
+  "group": "CAD",
+  "application": "vivado"
+ }
+]
