@@ -35,8 +35,18 @@ This is a real run from the extra test (question `tf01`).
 2. Tools called: `get_student_record`, `get_rules`, `analyze_courses`
 3. Answer: 3.67 (correct answer: 3.67)
 
-A screenshot of `python main.py` (end of the output; the answer 3.63 is correct):
+## A and B on the same question
 
-![Run of main.py](images/run.png)
+Both screens are one new live run of test question `tn06`. They were made with a small display script that is not in this folder. Each run used the same model and tools, without the code tool.
+
+Version A has no playbook. It gets the question and answers.
+
+![Version A: question and answer](images/run_A.png)
+
+Version B also gets its learned playbook of 57 lessons. The screen shows the first 8 lessons and the 5 lessons the agent said it used. Long lessons are cut.
+
+![Version B: question, playbook and answer](images/run_B.png)
+
+This is one example, not a test result. Here both answers are correct. In the recorded experiment, A was right and B was wrong on this question in both test runs (B answered 18). Over the whole test, A scored 0.74 and B scored 0.66. See the README.
 
 All students, IDs and rules are fictional.
