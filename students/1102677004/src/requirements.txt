@@ -1,0 +1,6 @@
+google-adk>=2.14
+pymupdf>=2.1
+python-pptx>=1.0
+streamlit>=1.67
+python-dotenv
+pillow
