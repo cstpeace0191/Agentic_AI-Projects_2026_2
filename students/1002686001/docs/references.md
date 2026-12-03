@@ -18,6 +18,8 @@
 |---|---|---|
 | [google/adk-python](https://github.com/google/adk-python) | Apache-2.0 | Agent framework |
 | [googleapis/python-genai](https://github.com/googleapis/python-genai) | Apache-2.0 | Gemini API calls |
+| [fastapi/fastapi](https://github.com/fastapi/fastapi) | MIT | Web server |
+| [Kludex/uvicorn](https://github.com/Kludex/uvicorn) | BSD-3-Clause | Runs the web server |
 | [theskumar/python-dotenv](https://github.com/theskumar/python-dotenv) | BSD-3-Clause | Reads `.env` |
 | [ace-agent/ace](https://github.com/ace-agent/ace) | Apache-2.0 | Looked at how it works where the paper gives no detail. No code was copied. |
 | [google-research/rrsi](https://github.com/google-research/rrsi) | Apache-2.0 | Not used. Only the idea in the paper was used. |

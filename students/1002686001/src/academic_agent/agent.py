@@ -56,10 +56,12 @@ CODE_TOOL_NOTE = "\n\n수강 기록으로 계산할 때는 analyze_courses 도�
 def build_agent(playbook: list[str] | None = None, code_tool: bool = False) -> LlmAgent:
     """code_tool=True면 수강 기록을 코드로 처리하는 analyze_courses 도구를 추가한다 (추가 실험)."""
     tools = [get_student_record, get_rules, calculate] + ([analyze_courses] if code_tool else [])
+    text = instruction_with(playbook or []) + (CODE_TOOL_NOTE if code_tool else "")
+    # 함수로 주면 ADK가 교훈 속의 {이름}을 변수로 바꾸려 하지 않고 글자 그대로 보낸다
     return LlmAgent(
         name="academic_advisor",
         model=MODEL,
-        instruction=instruction_with(playbook or []) + (CODE_TOOL_NOTE if code_tool else ""),
+        instruction=lambda _ctx: text,
         tools=tools,
         before_model_callback=throttle,
     )

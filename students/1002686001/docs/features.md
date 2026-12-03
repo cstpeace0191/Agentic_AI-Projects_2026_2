@@ -8,6 +8,8 @@ A university student asks about GPA or graduation. The agent must read a long co
 
 | Feature | Description |
 |---|---|
+| Web comparison | Sends one question to A, B and C and shows the answers side by side |
+| Training program | Trains B and C and saves the playbooks only after both are finished |
 | Academic advising | Answers five kinds of questions: GPA, maximum credits, scholarship, graduation, leave |
 | ACE (version B) | Learns lessons from solved questions and keeps them in a playbook |
 | ACE + RRSI limits (version C) | Adds three limits so that the playbook stays small |
@@ -23,9 +25,29 @@ A university student asks about GPA or graduation. The agent must read a long co
 
 ## Usage scenarios
 
+1. **Compare A, B and C on a web page.** Double-click `execution_files/run_web.bat`. Click an example or type a question, then press Send.
+1. **Make new playbooks.** Double-click `execution_files/train.bat`.
 1. **Ask one question.** Run `python main.py "..."`. The agent calls tools and answers.
-2. **Compare A, B and C.** Run `python experiment.py`. It trains B and C, tests all three, and writes a report.
-3. **Test the code tool.** Run `python experiment_tool.py`. It compares A with and without the tool.
+1. **Run the full experiment.** Run `python experiment.py`. It trains B and C, tests all three, and writes a report.
+1. **Test the code tool.** Run `python experiment_tool.py`. It compares A with and without the tool.
+
+## Web comparison
+
+- Five example buttons fill in a question. You can also type your own.
+- Each column shows the answer, tokens, time, tools, and the lessons used. B and C can also show their playbooks.
+- Example and test questions are graded. Your own questions are not, because there is no saved correct answer.
+- **Saved result** shows the two recorded runs of an example. It needs no API key.
+- The playbook menu chooses which saved playbooks to use.
+- The button at the top right switches Korean and English. Questions and answers stay in Korean.
+- Each question is answered on its own. Earlier questions are not remembered.
+
+Demo video: [YouTube](https://youtu.be/mTF4YSX9HNA) (original file: [others/1002686001_demo.mp4](../others/1002686001_demo.mp4))
+
+## Training
+
+`train.bat` trains B, then C. The work in progress stays in `src/train_work/`, which the web page never reads. When both are finished, B and C are saved to `src/playbooks.db` together. If training stops early, the database does not change, and the next start continues from the last finished step.
+
+Set 1 in the database holds the playbooks from our presentation. New training adds a new set and keeps set 1.
 
 ## Recorded run
 
@@ -35,18 +57,17 @@ This is a real run from the extra test (question `tf01`).
 2. Tools called: `get_student_record`, `get_rules`, `analyze_courses`
 3. Answer: 3.67 (correct answer: 3.67)
 
-## A and B on the same question
+## Screenshots
 
-Both screens are one new live run of test question `tn06`. They were made with a small display script that is not in this folder. Each run used the same model and tools, without the code tool.
+Both screens are from the [demo video](../others/1002686001_demo.mp4). It is one new run, so answers can change between runs.
 
-Version A has no playbook. It gets the question and answers.
+**Leave question** (correct answer: 3)
 
-![Version A: question and answer](images/run_A.png)
+![A, B and C on the leave question](images/demo_leave.png)
 
-Version B also gets its learned playbook of 57 lessons. The screen shows the first 8 lessons and the 5 lessons the agent said it used. Long lessons are cut.
+**Maximum credits question** (correct answer: 18)
 
-![Version B: question, playbook and answer](images/run_B.png)
+![A, B and C on the maximum credits question](images/demo_max_credits.png)
 
-This is one example, not a test result. Here both answers are correct. In the recorded experiment, A was right and B was wrong on this question in both test runs (B answered 18). Over the whole test, A scored 0.74 and B scored 0.66. See the README.
-
+These two examples do not show which version is better. For the test results, see the [README](../README-EN.md).
 All students, IDs and rules are fictional.

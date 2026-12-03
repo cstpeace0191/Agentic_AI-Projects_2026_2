@@ -29,6 +29,15 @@ python data/extend_test.py
 python data/make_fresh_test.py
 ```
 
-## Executable
+## Files in execution_files/
 
-`execution_files/` is empty because this project has no executable file.
+These are Windows start scripts written by hand. There is no build step, so there is no `.exe`.
+
+| File | What it does |
+|---|---|
+| `run_web.bat` | Starts the web page |
+| `train.bat` | Starts training |
+| `train_quick.bat` | Starts a short training check |
+| `run_web_quick.bat` | Starts the web page with the result of the short check |
+| `key.bat` | The others call it. If there is no API key yet, it makes `src/.env` and opens it in Notepad. |
+| `setup.bat` | The others call it. The first time, it installs the packages in `%LOCALAPPDATA%\ace1002686001` (about 1 minute or more). You can delete that folder later. It needs Python 3.12 or newer (or uv). |

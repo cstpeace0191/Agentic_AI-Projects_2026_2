@@ -14,12 +14,32 @@ flowchart TD
     C -->|small additions, merged by code| P
 ```
 
-The test uses only the top part: question, agent, tools, answer, grading. Learning happens before the test.
+### Saving the playbooks
+
+```mermaid
+flowchart LR
+    T[train.py] -->|while training| W[train_work folder]
+    W -->|only when B and C are both finished| D[(playbooks.db)]
+    D --> S[app.py, local web server]
+    S --> A[A: no playbook]
+    S --> B[B: ACE playbook]
+    S --> C[C: ACE + RRSI playbook]
+    A & B & C --> P[Web page, side by side]
+```
+
+The test uses only the top part of the first diagram: question, agent, tools, answer, grading. Learning happens before the test.
 
 ## Files
 
 | File | Role |
 |---|---|
+| `src/app.py` | Local web server for the comparison page |
+| `src/compare.py` | Runs a question on A, B and C (also a command-line program) |
+| `src/train.py` | Trains B and C and saves finished playbooks |
+| `src/playbook_db.py` | Reads and writes `playbooks.db` (SQLite) |
+| `src/playbooks.db` | Finished playbooks |
+| `src/demo/` | The web page, the presentation playbooks, and saved results of the examples |
+| `execution_files/*.bat` | Windows start scripts |
 | `src/main.py` | Asks the agent one question |
 | `src/academic_agent/agent.py` | Builds the ADK agent and spaces out the model calls |
 | `src/academic_agent/tools.py` | The four tools |
