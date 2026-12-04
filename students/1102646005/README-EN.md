@@ -63,11 +63,11 @@
 
   Spatial uniformity measures how evenly balls are distributed across different container regions.
 
-![System Architecture](docs/architecture.png)
+![System Architecture](docs/images/architecture.png)
 
 ### Application Screenshot
 
-![Application Screenshot](images/project.png)
+![Application Screenshot](docs/docs/images/project.png)
 
 *Main interface of the Multi-Agent Ball Mixing Optimization Digital Twin.*
 
@@ -154,7 +154,7 @@ Open the application locally:
 ## 🎬 Demo
 
 - **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=sharing)
-- **Application screenshot**: [View Screenshot](images/project.png)
+- **Application screenshot**: [View Screenshot](docs/docs/images/project.png)
 - **Source code**: [GitHub Repository](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
 
 ### Example run (input → output)

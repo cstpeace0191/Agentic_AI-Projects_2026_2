@@ -63,11 +63,11 @@
 
   공간적 균일도(Spatial Uniformity)는 컨테이너의 여러 영역에 공이 얼마나 고르게 분포되어 있는지를 측정합니다.
 
-![시스템 아키텍처](docs/architecture.png)
+![시스템 아키텍처](docs/images/architecture.png)
 
 ### 애플리케이션 스크린샷 (Application Screenshot)
 
-![애플리케이션 스크린샷](images/project.png)
+![애플리케이션 스크린샷](docs/docs/images/project.png)
 
 *다중 에이전트 공 혼합 최적화 디지털 트윈의 메인 인터페이스입니다.*
 
@@ -155,7 +155,7 @@ python app.py
 ## 🎬 데모 (Demo)
 
 -- **데모 영상 (Google Drive)**: [데모 영상 보기](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=sharing)
-- **애플리케이션 스크린샷**: [스크린샷 보기](images/project.png)
+- **애플리케이션 스크린샷**: [스크린샷 보기](docs/docs/images/project.png)
 - **소스 코드**: [GitHub 저장소](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
 
 ### 실행 예시 (입력 → 출력)
