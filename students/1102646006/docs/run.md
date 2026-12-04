@@ -1,300 +1,74 @@
-\# Run Instructions
+# Run the Project
 
+These instructions assume Windows PowerShell and that the project is located at:
 
+`students\1102646006`
 
-\## 1. Prerequisites
+## 1. Open the project source folder
 
-
-
-Before running the application, make sure the following are available:
-
-
-
-\- Python 3.10 or later, compatible with the installed Google ADK version
-
-\- Google ADK
-
-\- A valid Gemini API key
-
-\- Visual Studio Code or another terminal environment
-
-
-
-\## 2. Open the Project
-
-
-
-Open the submitted `src` directory in Visual Studio Code or navigate to it using PowerShell:
-
-
+From the class repository root:
 
 ```powershell
-
-cd src
-
+cd .\students\1102646006\src
 ```
 
-
-
-\## 3. Create a Virtual Environment
-
-
+## 2. Create and activate a virtual environment
 
 ```powershell
-
-python -m venv .venv
-
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
+If PowerShell blocks activation, use the appropriate execution-policy setting for your machine or activate the environment from a supported terminal. Do not use a virtual environment from a different project folder by mistake.
 
-
-Activate it on Windows:
-
-
+## 3. Install dependencies
 
 ```powershell
-
-.venv\\Scripts\\Activate.ps1
-
-```
-
-
-
-If PowerShell blocks activation, use Command Prompt or run the application using the virtual environment's Python executable directly.
-
-
-
-\## 4. Install Dependencies
-
-
-
-```powershell
-
+python -m pip install --upgrade pip
 pip install -r requirements.txt
-
 ```
 
+## 4. Configure the API key
 
-
-\## 5. Configure the Gemini API Key
-
-
-
-Copy `.env.example` to `.env`:
-
-
-
-```powershell
-
-Copy-Item .env.example .env
-
-```
-
-
-
-Open `.env` and configure the required variables:
-
-
+Use `.env.example` as a template and create a local `.env` file in `src`. Configure:
 
 ```env
-
-GOOGLE\_GENAI\_USE\_VERTEXAI=FALSE
-
-GOOGLE\_API\_KEY=your-api-key-here
-
+GOOGLE_GENAI_USE_VERTEXAI=FALSE
+GOOGLE_API_KEY=YOUR_GOOGLE_API_KEY
 ```
 
+Replace the placeholder with your own key. Never commit the real key to GitHub.
 
+## 5. Start ADK Web
 
-Replace the placeholder with a valid Gemini API key.
-
-
-
-\*\*Important:\*\* Keep `.env` private. Never upload it to GitHub.
-
-
-
-\## 6. Start the Application
-
-
-
-From the `src` directory, run:
-
-
+Run this command while the terminal's current directory is `src`:
 
 ```powershell
-
 adk web
-
 ```
 
+Open the local development UI:
 
+`http://127.0.0.1:8000/dev-ui`
 
-The Google ADK development server should start locally.
+## 6. Try example prompts
 
+- `Show me the latest sensor data for engine 5.`
+- `What is the remaining useful life of engine 5?`
+- `Check the temperature condition of engine 5.`
+- `Suggest a maintenance plan for engine 5.`
+- `Show pending shutdown approvals.`
 
+For shutdown testing, first create a request and use the actual approval request ID returned by the application. Approval and simulated execution are separate steps.
 
-Open the following address in your browser:
+## Troubleshooting
 
+- **Missing API key:** check that `.env` is in the expected `src` directory and contains a valid key.
+- **Command not found (`adk`):** confirm the virtual environment is active and `pip install -r requirements.txt` completed.
+- **Dataset file not found:** confirm both `data/test_FD001.txt` and `data/RUL_FD001.txt` are inside `factory_agent/data/`.
+- **Wrong Python environment:** check that the activated `.venv` belongs to this project's `src` directory.
+- **Port already in use:** stop the existing process using port 8000 or choose an available port using the options supported by your installed ADK version.
 
+## Stop the local server
 
-```text
-
-http://127.0.0.1:8000/dev-ui
-
-```
-
-
-
-\## 7. Example User Requests
-
-
-
-\### Equipment Information
-
-
-
-```text
-
-Show me the current condition and remaining useful life of engine 5.
-
-```
-
-
-
-\### Maintenance Planning
-
-
-
-```text
-
-Create a maintenance plan for the engines based on their RUL values.
-
-```
-
-
-
-\### Temperature Monitoring
-
-
-
-```text
-
-Check the temperature condition of engine 5.
-
-```
-
-
-
-\### Shutdown Request
-
-
-
-```text
-
-Request shutdown of engine 5.
-
-```
-
-
-
-The system applies its safety workflow and requests approval when required.
-
-
-
-\### Historical Information
-
-
-
-```text
-
-Show the previous operational events and action records for engine 5.
-
-```
-
-
-
-\## 8. Expected Application Behavior
-
-
-
-Depending on the request, the system can:
-
-
-
-\- Retrieve engine information and RUL values.
-
-\- Recommend maintenance actions.
-
-\- Check temperature readings for anomalies.
-
-\- Retrieve previously stored industrial events.
-
-\- Require human approval for sensitive shutdown operations.
-
-\- Record and verify software tool execution results.
-
-
-
-\## 9. Troubleshooting
-
-
-
-\### ADK Command Not Found
-
-
-
-Make sure the virtual environment is activated and Google ADK is installed:
-
-
-
-```powershell
-
-pip install -r requirements.txt
-
-```
-
-
-
-\### Gemini API Authentication Error
-
-
-
-Check that the API key in `.env` is valid and that the environment variable names are correct.
-
-
-
-\### Missing Dependencies
-
-
-
-Run:
-
-
-
-```powershell
-
-pip install -r requirements.txt
-
-```
-
-
-
-\### Local Server Not Opening
-
-
-
-Check the terminal output for startup errors and confirm that the ADK server is running.
-
-
-
-\## 10. Safety Notice
-
-
-
-This project is an industrial automation simulation. Engine shutdown operations are simulated and do not control physical equipment. Approval and verification mechanisms operate at the software level.
-
-
-
-
-
+Use `Ctrl+C` in the PowerShell window running `adk web`.

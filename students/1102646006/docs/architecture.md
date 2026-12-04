@@ -1,422 +1,82 @@
-\# System Architecture
+# System Architecture
 
+## Overview
 
+The application is organized around a root agent and two specialist agents. The root agent interprets the operator's request and coordinates data retrieval, temperature analysis, maintenance planning, and protected shutdown operations.
 
-\## 1. Architecture Overview
+## Agents
 
+| Agent | Role | Tools |
+|---|---|---|
+| `root_agent` | Orchestration and protected shutdown workflow | `safe_stop_engine`, `show_pending_approvals`, `approve_shutdown`, `reject_shutdown` |
+| `data_agent` | Engine data, RUL, history, temperature | `get_engine_data_json`, `predict_engine_rul`, `get_engine_history_context`, `check_engine_temperature` |
+| `maintenance_agent` | Action recommendation and maintenance planning | `suggest_maintenance_action`, `estimate_maintenance_cost`, `assign_maintenance_staff`, `schedule_maintenance_task` |
 
+The configured model in the inspected agent setup is `gemini-3.5-flash-lite`.
 
-Talk to Your Factory uses a modular multi-agent architecture built with Google Agent Development Kit (ADK) and Gemini.
-
-
-
-The system receives natural language requests through the Root Agent, which coordinates specialized agents and tools to retrieve industrial information, support maintenance planning, and handle operational actions.
-
-
-
-The extended architecture introduces four additional components:
-
-
-
-1\. Persistent industrial memory using SQLite.
-
-2\. Statistical temperature anomaly monitoring.
-
-3\. Safety monitoring and human approval.
-
-4\. Action execution verification.
-
-
-
-\## 2. High-Level Architecture
-
-
+## Main workflow
 
 ```mermaid
-
 flowchart TD
-
-&#x20;   U\[User] --> R\[Root Agent]
-
-
-
-&#x20;   R --> D\[Data Agent]
-
-&#x20;   R --> M\[Maintenance Agent]
-
-
-
-&#x20;   D --> DT\[Engine Data Tools]
-
-&#x20;   D --> RT\[RUL Retrieval]
-
-&#x20;   D --> HT\[Historical Context]
-
-&#x20;   D --> TM\[Temperature Monitor]
-
-
-
-&#x20;   M --> MT\[Maintenance Tools]
-
-&#x20;   MT --> COST\[Cost Estimation]
-
-&#x20;   MT --> STAFF\[Staff Assignment]
-
-&#x20;   MT --> SCHED\[Task Scheduling]
-
-
-
-&#x20;   R --> S\[Safety Monitor]
-
-&#x20;   S --> A\[Human Approval]
-
-&#x20;   A --> ST\[Simulated Shutdown Tool]
-
-
-
-&#x20;   R --> V\[Action Verification]
-
-
-
-&#x20;   MEM\[(SQLite Industrial Memory)] <--> D
-
-&#x20;   MEM <--> R
-
-&#x20;   MEM <--> V
-
-
-
-&#x20;   V --> MEM
-
+    Q[User request] --> ROOT[Root agent]
+    ROOT --> DATA[Data agent]
+    ROOT --> MAINT[Maintenance agent]
+    DATA --> DATA_TOOLS[Data and temperature tools]
+    MAINT --> MAINT_TOOLS[Maintenance tools]
+    DATA_TOOLS --> MEM[(SQLite memory)]
+    MAINT_TOOLS --> MEM
+    ROOT --> SHUT{Shutdown request?}
+    SHUT -->|No| RESP[Response to user]
+    SHUT -->|Yes| REQ[Create approval request]
+    REQ --> REVIEW[Human approval or rejection]
+    REVIEW -->|Approve| EXEC[Protected simulated execution]
+    REVIEW -->|Reject| STORE[Record rejection]
+    EXEC --> VERIFY[Verify tool result]
+    VERIFY --> MEM
+    STORE --> MEM
+    VERIFY --> RESP
+    STORE --> RESP
 ```
 
+## Data flow
 
+1. `get_engine_data_json` reads the latest cycle for an engine from `data/test_FD001.txt`.
+2. `predict_engine_rul` retrieves the corresponding RUL entry from `data/RUL_FD001.txt`.
+3. `check_engine_temperature` passes the latest sensor record to the temperature safety evaluator.
+4. Maintenance tools convert RUL and priority into a suggested action, cost/labor estimate, staff assignment, and scheduling window.
+5. The memory manager stores and retrieves records from `industrial_memory.db`.
 
-\*The diagram represents the main logical components and their interactions.\*
+## Safety and shutdown flow
 
+The shutdown tool is intentionally separated into approval and execution:
 
+1. A request without an approval ID creates a pending `stop_engine` action record.
+2. `approve_shutdown` or `reject_shutdown` resolves a pending request; approval alone does not execute the action.
+3. `safe_stop_engine` checks the approval record, engine ID, action name, and execution state.
+4. If approved and not previously executed, it calls `stop_engine`.
+5. `verify_decision` checks the tool result and stores a verification record.
+6. The action record is updated as executed.
 
-\## 3. Main Agents
+`stop_engine` is a simulation function that returns a text result. It does not control a physical engine.
 
+## Memory schema
 
+SQLite database: `factory_agent/memory/industrial_memory.db`
 
-\### 3.1 Root Agent
+Tables identified in the implementation:
 
+- `engine_events`
+- `agent_decisions`
+- `action_records`
+- `maintenance_history`
+- `verification_records`
 
+The memory system uses historical records as context. Current sensor information and safety rules take precedence.
 
-The Root Agent acts as the main coordinator.
+## Temperature monitoring
 
+The temperature monitor evaluates selected channels with z-scores and a threshold of 3.0. An anomaly generates inspection guidance. It is not a validated industrial alarm limit and does not automatically stop the engine.
 
+## Verification boundary
 
-Responsibilities:
-
-\- Understand user requests.
-
-\- Coordinate specialized agents.
-
-\- Select appropriate tools.
-
-\- Handle safety-related requests.
-
-\- Coordinate approval and verification workflows.
-
-
-
-\### 3.2 Data Agent
-
-
-
-The Data Agent handles equipment-related information.
-
-
-
-Its tools include:
-
-\- `get\_engine\_data\_json`
-
-\- `predict\_engine\_rul`
-
-\- `get\_engine\_history\_context`
-
-\- `check\_engine\_temperature`
-
-
-
-Responsibilities:
-
-\- Retrieve engine data.
-
-\- Retrieve RUL information.
-
-\- Access historical industrial context.
-
-\- Check temperature conditions.
-
-
-
-\### 3.3 Maintenance Agent
-
-
-
-The Maintenance Agent handles maintenance-related operations.
-
-
-
-Its tools include:
-
-\- `suggest\_maintenance\_action`
-
-\- `estimate\_maintenance\_cost`
-
-\- `assign\_maintenance\_staff`
-
-\- `schedule\_maintenance\_task`
-
-
-
-Responsibilities:
-
-\- Recommend maintenance actions.
-
-\- Estimate costs.
-
-\- Assign maintenance personnel.
-
-\- Schedule maintenance tasks.
-
-
-
-\## 4. Supporting Components
-
-
-
-\### 4.1 Industrial Memory
-
-
-
-The memory component uses SQLite for persistent structured storage.
-
-
-
-Database location:
-
-
-
-`factory\_agent/memory/industrial\_memory.db`
-
-
-
-It contains:
-
-\- `engine\_events`
-
-\- `agent\_decisions`
-
-\- `action\_records`
-
-\- `maintenance\_history`
-
-\- `verification\_records`
-
-
-
-The memory manager retrieves relevant stored information and makes it available as operational context.
-
-
-
-\### 4.2 Temperature Monitoring
-
-
-
-The temperature monitoring component uses statistical Z-score analysis to identify unusual sensor readings.
-
-
-
-The calculation is:
-
-
-
-\\\[
-
-Z = \\frac{x-\\mu}{\\sigma}
-
-\\]
-
-
-
-Where:
-
-\- \\(x\\) = observed temperature
-
-\- \\(\\mu\\) = reference mean
-
-\- \\(\\sigma\\) = reference standard deviation
-
-
-
-The configured threshold is 3.0. A reading is flagged when:
-
-
-
-\\\[
-
-|Z| > 3.0
-
-\\]
-
-
-
-\### 4.3 Safety Monitoring and Approval
-
-
-
-The safety component evaluates sensitive operations before execution.
-
-
-
-For shutdown requests, the workflow checks whether approval is required. The simulated shutdown tool is called only after approval.
-
-
-
-Possible safety outcomes include:
-
-\- `ALLOW`
-
-\- `BLOCK`
-
-\- `APPROVAL\_REQUIRED`
-
-\- `CLARIFICATION\_REQUIRED`
-
-
-
-\### 4.4 Action Verification
-
-
-
-The verification component checks the software-level result reported by an action tool.
-
-
-
-It records:
-
-\- `COMPLETED`
-
-\- `PARTIALLY\_COMPLETED`
-
-\- `FAILED`
-
-\- `AWAITING\_APPROVAL`
-
-
-
-The results are stored in SQLite.
-
-
-
-\## 5. Main Operational Workflows
-
-
-
-\### Workflow A: Equipment Information
-
-
-
-1\. User submits an equipment-related request.
-
-2\. Root Agent coordinates the Data Agent.
-
-3\. Data Agent retrieves relevant equipment information.
-
-4\. Historical context can be retrieved from SQLite.
-
-5\. The result is returned to the user.
-
-
-
-\### Workflow B: Temperature Anomaly Monitoring
-
-
-
-1\. Temperature readings are retrieved.
-
-2\. The monitoring component calculates Z-scores.
-
-3\. Readings exceeding the configured threshold are flagged.
-
-4\. The result is provided as operational information.
-
-
-
-\### Workflow C: Shutdown with Human Approval
-
-
-
-1\. User requests an engine shutdown.
-
-2\. Safety monitor evaluates the request.
-
-3\. The system requests human approval when required.
-
-4\. A rejected request is not executed.
-
-5\. An approved request is passed to the simulated shutdown tool.
-
-6\. The action result is recorded and verified.
-
-
-
-\### Workflow D: Action Verification
-
-
-
-1\. An action tool reports its execution result.
-
-2\. The verification component evaluates the reported result.
-
-3\. A verification status is generated.
-
-4\. The status is stored in SQLite.
-
-
-
-\## 6. Technology Stack
-
-
-
-| Component | Technology |
-
-|---|---|
-
-| Programming language | Python |
-
-| Agent framework | Google ADK |
-
-| Language model | Gemini |
-
-| Persistent storage | SQLite |
-
-| Statistical monitoring | Z-score analysis |
-
-| Industrial dataset | NASA CMAPSS |
-
-| Development environment | Visual Studio Code |
-
-
-
-\## 7. Architecture Limitations
-
-
-
-\- The system operates as an industrial simulation, not a physical control system.
-
-\- Shutdown approval is a software workflow and is not a complete industrial authentication mechanism.
-
-\- Verification checks tool-reported results rather than physical equipment feedback.
-
-\- Temperature reference statistics require proper calibration before real-world deployment.
-
-
-
-
-
+Verification checks software-level evidence, including approval status, engine identity passed to the tool, and the tool's returned result. It does not receive independent physical equipment feedback.

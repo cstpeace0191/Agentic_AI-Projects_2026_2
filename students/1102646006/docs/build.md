@@ -1,262 +1,61 @@
-\# Build and Development Guide
+# Build and Implementation Notes
 
+## Environment
 
+The project is implemented in Python and uses:
 
-\## 1. Project Overview
+- Google Agent Development Kit (`google-adk`)
+- Gemini `gemini-3.5-flash-lite`
+- `pandas` for reading the engine datasets
+- SQLite for persistent records
 
+The inspected `requirements.txt` includes `google-adk` and `pandas`. Install the project's requirements rather than assuming additional package versions.
 
+## Source layout
 
-Talk to Your Factory is developed using Python, Google Agent Development Kit (ADK), and Gemini.
+- `factory_agent/agent.py`: agent definitions and tool/sub-agent wiring.
+- `factory_agent/prompts.py`: agent instructions and workflow guidance.
+- `factory_agent/tools/`: data retrieval, temperature checks, maintenance planning, approval management, and simulated shutdown.
+- `factory_agent/safety/`: approval manager, safety monitor, safety rules, and temperature monitoring.
+- `factory_agent/memory/`: SQLite connection and memory operations.
+- `factory_agent/verification/`: software-level decision verification.
+- `factory_agent/data/`: FD001 test and RUL text files.
 
+## Dataset handling
 
+`get_data.py` loads `data/test_FD001.txt` with pandas and indexes the records by engine and cycle. `get_engine_data_json(engine_id)` selects the latest available cycle for the requested engine.
 
-The project extends an existing multi-agent industrial automation simulation with persistent memory, temperature anomaly monitoring, human approval, and action verification.
+`predict_rul.py` loads `data/RUL_FD001.txt`, indexes rows starting at engine ID 1, and returns the selected RUL value. This is dataset lookup, not model inference.
 
+## Agent configuration
 
+The inspected `agent.py` configures the root, data, and maintenance agents with `gemini-3.5-flash-lite`. The root agent has the two specialist agents as sub-agents and has its own protected-action and approval tools.
 
-\## 2. Development Environment
+## Safety implementation
 
+- Read-only tools and shutdown are treated differently.
+- Missing engine IDs require clarification.
+- Shutdown requests are recorded and require approval.
+- Approval and execution are separate operations.
+- Reuse of an already executed approval request is blocked.
+- Temperature anomalies trigger inspection guidance, not automatic shutdown.
 
+## Maintenance rule implementation
 
-| Component | Technology |
+The maintenance recommendation thresholds are:
 
-|---|---|
+- RUL ≤ 20: STOP / critical
+- RUL ≤ 60: REPAIR / high
+- Otherwise: MONITOR / low
 
-| Programming language | Python |
+Cost, labor hours, and staff pools are fixed mappings in `maintanance.py`.
 
-| Agent framework | Google ADK |
+**Implementation note:** the scheduling function currently sets `cycles_per_day = 20`, while its docstring says five cycles per day. The code's current calculation therefore uses 20. Resolve the mismatch in code and documentation together if the assumption is changed.
 
-| Language model | Gemini |
+## Database
 
-| Database | SQLite |
+The SQLite database is located at `factory_agent/memory/industrial_memory.db`. The memory manager defines tables for engine events, agent decisions, action records, maintenance history, and verification records.
 
-| Dataset | NASA CMAPSS |
+## Configuration and secrets
 
-| Code editor | Visual Studio Code |
-
-| Operating system used | Windows |
-
-
-
-\## 3. Project Structure
-
-
-
-```text
-
-src/
-
-│
-
-├── requirements.txt
-
-├── .env.example
-
-│
-
-└── factory\_agent/
-
-&#x20;   ├── \_\_init\_\_.py
-
-&#x20;   ├── agent.py
-
-&#x20;   ├── prompts.py
-
-&#x20;   │
-
-&#x20;   ├── data/
-
-&#x20;   │   ├── RUL\_FD001.txt
-
-&#x20;   │   └── test\_FD001.txt
-
-&#x20;   │
-
-&#x20;   ├── memory/
-
-&#x20;   │   ├── industrial\_memory.db
-
-&#x20;   │   └── memory\_manager.py
-
-&#x20;   │
-
-&#x20;   ├── safety/
-
-&#x20;   │   ├── approval\_manager.py
-
-&#x20;   │   ├── safety\_monitor.py
-
-&#x20;   │   ├── safety\_rules.py
-
-&#x20;   │   └── temperature\_monitor.py
-
-&#x20;   │
-
-&#x20;   ├── tools/
-
-&#x20;   │   ├── check\_temperature.py
-
-&#x20;   │   ├── get\_data.py
-
-&#x20;   │   ├── maintanance.py
-
-&#x20;   │   ├── manage\_approvals.py
-
-&#x20;   │   ├── predict\_rul.py
-
-&#x20;   │   ├── safe\_stop\_engine.py
-
-&#x20;   │   └── stop\_engine.py
-
-&#x20;   │
-
-&#x20;   └── verification/
-
-&#x20;       └── decision\_verifier.py
-
-```
-
-
-
-\## 4. Main Development Components
-
-
-
-\### 4.1 Multi-Agent System
-
-
-
-Google ADK is used to define and coordinate the Root Agent, Data Agent, and Maintenance Agent.
-
-
-
-Each agent has specialized responsibilities and access to relevant tools.
-
-
-
-\### 4.2 Persistent Industrial Memory
-
-
-
-SQLite provides structured storage for industrial events, decisions, actions, maintenance records, and verification results.
-
-
-
-The memory manager handles database operations and retrieves stored information for agent context.
-
-
-
-\### 4.3 Temperature Anomaly Monitoring
-
-
-
-The temperature monitor applies Z-score analysis to engine temperature readings.
-
-
-
-A threshold of 3.0 is configured to flag unusual readings.
-
-
-
-\### 4.4 Safety and Approval
-
-
-
-The safety monitor evaluates sensitive operations. The approval manager handles approval-related operations before a simulated shutdown can proceed.
-
-
-
-\### 4.5 Decision Verification
-
-
-
-The decision verifier records the result reported by an action tool and stores the corresponding verification status.
-
-
-
-\## 5. Dependencies
-
-
-
-The Python dependencies are maintained in:
-
-
-
-`src/requirements.txt`
-
-
-
-Install them using:
-
-
-
-```bash
-
-pip install -r requirements.txt
-
-```
-
-
-
-The project also requires a valid Gemini API key configured through the environment file.
-
-
-
-\## 6. Dataset
-
-
-
-The project uses the NASA CMAPSS aircraft engine degradation dataset.
-
-
-
-The submitted source folder includes:
-
-\- `test\_FD001.txt`
-
-\- `RUL\_FD001.txt`
-
-
-
-These files provide the engine operating data and corresponding RUL labels used by the application.
-
-
-
-\## 7. Database
-
-
-
-The SQLite database is located at:
-
-
-
-`factory\_agent/memory/industrial\_memory.db`
-
-
-
-It stores operational information used by the persistent memory component.
-
-
-
-SQLite is included with Python, so a separate database server is not required.
-
-
-
-\## 8. Development Notes
-
-
-
-\- The project is organized into separate agent, tool, memory, safety, and verification modules.
-
-\- API credentials must be stored in `.env`.
-
-\- The `.env` file must not be committed to the repository.
-
-\- Virtual environments and temporary Python files should be excluded from Git.
-
-\- The database contains application records and is used for the submitted demonstration.
-
-
-
-
-
+The `.env.example` file is the configuration template. Supply your own Google API key locally. Do not commit `.env` or any secret credentials.

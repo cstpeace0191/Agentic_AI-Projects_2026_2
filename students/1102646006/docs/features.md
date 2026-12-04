@@ -1,274 +1,82 @@
-\# Features and Functionalities
+# Features and Example Scenarios
 
+## 1. Engine sensor data
 
+The user can request the latest available sensor record for an engine. The tool reads the FD001 test data and selects the final cycle present for that engine.
 
-\## 1. Project Overview
+Example:
+> Show the latest sensor data for engine 5.
 
+## 2. Remaining Useful Life
 
+The RUL tool returns the engine's value from `RUL_FD001.txt`.
 
-Talk to Your Factory is an Agentic AI-based industrial automation simulation that allows users to interact with industrial equipment through natural language.
+Example:
+> What is the remaining useful life of engine 5?
 
+This is a lookup from the supplied dataset. It is not a newly trained RUL prediction model.
 
+## 3. Temperature anomaly analysis
 
-The system is built using Google Agent Development Kit (ADK), Gemini, and a multi-agent architecture. It processes user requests and coordinates specialized agents to retrieve equipment information, support maintenance planning, and perform simulated operational actions.
+The temperature tool evaluates selected temperature readings with a z-score threshold of 3.0.
 
+Example:
+> Check the temperature condition of engine 5.
 
+An anomaly leads to inspection guidance. It does not directly trigger a shutdown. Missing or invalid readings can result in an `UNKNOWN` decision.
 
-This project extends the original implementation with four additional capabilities: persistent industrial memory, temperature anomaly monitoring, human-in-the-loop safety, and action execution verification.
+## 4. Maintenance recommendation
 
+The rule-based action mapping is:
 
+| RUL | Action | Priority |
+|---|---|---|
+| ≤ 20 | STOP | critical |
+| 21–60 | REPAIR | high |
+| > 60 | MONITOR | low |
 
-\## 2. Original System Features
+Example:
+> Suggest a maintenance plan for engine 5.
 
+## 5. Cost and labor estimate
 
+The maintenance tool uses fixed base costs and priority multipliers. It also returns predefined labor hours.
 
-\### 2.1 Natural Language Interaction
+| Action | Base cost (USD) | Labor hours |
+|---|---:|---:|
+| STOP | 10,000 | 8 |
+| REPAIR | 5,000 | 4 |
+| MONITOR | 0 | 0 |
 
+Priority multipliers in the implementation are 1.5 for critical, 1.2 for high, and 1.0 for low. These are prototype estimates, not actual vendor quotations.
 
+## 6. Staff assignment
 
-Users can communicate with the system using ordinary language instead of manually interacting with separate tools.
+The implementation selects staff from fixed pools:
 
+- critical: `tech_lead`, `senior_mechanic`
+- high: `mechanic`, `junior_mechanic`
+- low: `junior_mechanic`
 
+This is a rule-based assignment, not a live workforce scheduling integration.
 
-\### 2.2 Engine Status Retrieval
+## 7. Maintenance scheduling
 
+The scheduling function derives a time window from RUL and priority. The implementation uses 20 cycles per day. Its docstring contains a conflicting statement of five cycles per day; this should be resolved before treating the output as operational guidance.
 
+## 8. Shutdown approval workflow
 
-The system retrieves engine information from the available industrial dataset.
+Example sequence:
 
+1. Ask for a shutdown request for an engine.
+2. The system creates a pending approval request and returns its ID.
+3. Ask to show pending shutdown approvals.
+4. Approve or reject the specific pending request.
+5. If approved, call the protected execution step using the same engine ID and approval request ID.
+6. The system records the simulated result and software-level verification.
 
+Approval does not itself execute the simulated shutdown. The execution step is separate.
 
-\### 2.3 Remaining Useful Life (RUL)
+## 9. Persistent records
 
-
-
-The system accesses RUL information from the provided CMAPSS dataset to support equipment condition assessment and maintenance planning.
-
-
-
-\### 2.4 Maintenance Planning
-
-
-
-The Maintenance Agent can:
-
-\- Recommend maintenance actions.
-
-\- Estimate maintenance costs.
-
-\- Assign maintenance staff.
-
-\- Schedule maintenance tasks.
-
-
-
-\### 2.5 Simulated Engine Shutdown
-
-
-
-The system supports simulated engine shutdown operations. The extended implementation adds an approval workflow before the shutdown tool is executed.
-
-
-
-\## 3. Implemented Extensions
-
-
-
-\### 3.1 Persistent Industrial Memory
-
-
-
-A SQLite database was integrated to preserve operational information between interactions.
-
-
-
-The database contains the following tables:
-
-
-
-| Table | Purpose |
-
-|---|---|
-
-| `engine\_events` | Stores equipment-related events |
-
-| `agent\_decisions` | Stores decisions made by agents |
-
-| `action\_records` | Records requested and executed actions |
-
-| `maintenance\_history` | Stores maintenance-related records |
-
-| `verification\_records` | Stores action verification results |
-
-
-
-The memory component retrieves relevant historical records and provides them as context to the agents.
-
-
-
-\### 3.2 Temperature Anomaly Monitoring
-
-
-
-A statistical temperature monitoring component was implemented using Z-score analysis.
-
-
-
-\*\*Main functionality:\*\*
-
-\- Checks LPC, HPC, and LPT temperature readings.
-
-\- Compares readings with reference statistics.
-
-\- Identifies unusual temperature values.
-
-\- Flags readings that exceed the configured threshold.
-
-
-
-The configured anomaly threshold is:
-
-
-
-`Z-score > 3.0` or `Z-score < -3.0`
-
-
-
-An anomaly is flagged when the absolute Z-score exceeds 3.0.
-
-
-
-\### 3.3 Human-in-the-Loop Safety
-
-
-
-A safety monitoring and approval mechanism was introduced to control sensitive operations.
-
-
-
-\*\*Main functionality:\*\*
-
-\- Evaluates shutdown requests.
-
-\- Checks whether approval is required.
-
-\- Requests human approval before simulated shutdown.
-
-\- Prevents execution when approval is rejected.
-
-\- Requests clarification when required information is missing.
-
-
-
-The safety monitor can return the following outcomes:
-
-
-
-| Outcome | Meaning |
-
-|---|---|
-
-| `ALLOW` | The requested operation is allowed |
-
-| `BLOCK` | The operation is blocked |
-
-| `APPROVAL\_REQUIRED` | Human approval is required |
-
-| `CLARIFICATION\_REQUIRED` | Additional information is needed |
-
-
-
-\### 3.4 Action Execution Verification
-
-
-
-A verification component was added to evaluate the results reported by tools after an action is attempted.
-
-
-
-It records one of the following statuses:
-
-
-
-| Status | Meaning |
-
-|---|---|
-
-| `COMPLETED` | The tool reported successful execution |
-
-| `PARTIALLY\_COMPLETED` | The operation was only partially completed |
-
-| `FAILED` | The operation failed |
-
-| `AWAITING\_APPROVAL` | The operation is waiting for approval |
-
-
-
-Verification results are stored in the SQLite database for future reference.
-
-
-
-\## 4. Example Functional Scenarios
-
-
-
-\### Scenario 1: Equipment Condition Analysis
-
-
-
-The user requests the condition of an engine. The Data Agent retrieves engine information and RUL data, while the system uses the result to support maintenance decisions.
-
-
-
-\### Scenario 2: Temperature Anomaly
-
-
-
-The temperature monitoring component checks engine readings. A synthetic HPC reading of 1608.20 °R produces a Z-score of 4.018 and is flagged as an anomaly.
-
-
-
-\### Scenario 3: Shutdown Approval
-
-
-
-A shutdown request is evaluated by the safety monitor. The system requires approval before passing the request to the simulated shutdown tool. A rejected request is not executed.
-
-
-
-\### Scenario 4: Action Verification
-
-
-
-After a tool reports successful execution, the verification component records the result as `COMPLETED`.
-
-
-
-\### Scenario 5: Historical Memory Retrieval
-
-
-
-The system retrieves previous engine events and action records from SQLite to provide additional operational context to the agents.
-
-
-
-\## 5. Scope and Limitations
-
-
-
-\- The system is a software-based industrial simulation.
-
-\- Shutdown operations do not control physical engines.
-
-\- The anomaly scenario includes a synthetic temperature reading.
-
-\- RUL values are retrieved from the provided dataset; no new RUL prediction model is trained in this implementation.
-
-\- Verification evaluates software tool results rather than physical equipment feedback.
-
-\- The current evaluation focuses on functional scenarios rather than large-scale industrial deployment.
-
-
-
-
-
+SQLite stores engine events, agent decisions, action records, maintenance history, and verification records. Historical context can support later interactions, while live sensor data and safety rules take precedence.
