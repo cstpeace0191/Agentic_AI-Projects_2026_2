@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · B · C 비교</title>
+<style>
+:root{--bg:#eceae3;--card:#fff;--ink:#14213d;--soft:#667085;--line:#d8d5cb;--accent:#b3541e;--ok:#17714a;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Malgun Gothic",Arial,sans-serif}
+header{padding:20px 28px 8px;max-width:1440px;margin:auto;display:flex;align-items:flex-end;gap:16px}
+h1{font-size:26px;margin:0;line-height:1.25}
+header p{margin:4px 0 0;color:var(--soft);font-size:14px}
+#lang{margin-left:auto;flex:none}
+main{max-width:1440px;margin:auto;padding:8px 28px 220px}
+.empty{color:var(--soft);padding:36px 0;font-size:18px}
+.turn{margin:18px 0 34px}
+.q{background:var(--ink);color:#fff;border-radius:14px 14px 4px 14px;padding:12px 18px;margin:0 0 6px auto;width:fit-content;max-width:80%;font-size:17px}
+.meta{text-align:right;color:var(--soft);font-size:14px;margin-bottom:12px}
+.meta b{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card h2{margin:0;font-size:18px}
+.card h2 span{color:var(--accent)}
+.sub{color:var(--soft);font-size:14px;margin-bottom:10px}
+.ans{font-size:34px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.mark{font-weight:700;margin:2px 0 8px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);font-size:14px;border-top:1px solid var(--line);padding:7px 0}
+.row span{overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:7px 0;font-size:14px}
+summary{cursor:pointer;font-weight:700}
+.list{max-height:320px;overflow:auto;margin-top:6px}
+.lesson{padding:6px 8px;border-radius:6px;margin:4px 0;background:#f6f5f1}
+.lesson.used{background:#fbe9dc}
+.lesson code{font-weight:700;color:var(--accent)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:6px 0 0}
+.wait{color:var(--soft);padding:12px 0}
+.wait::before{content:"";display:inline-block;width:14px;height:14px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;margin-right:8px;vertical-align:-2px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line)}
+.in{max-width:1440px;margin:auto;padding:12px 28px 16px}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-bottom:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.pick{margin-left:auto;font-size:14px;color:var(--soft)}select{font:inherit;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:340px}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:#f6f5f1;color:var(--ink);padding:6px 16px}
+button:hover{border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #e2a57e;outline-offset:1px}
+button:disabled{opacity:.5;cursor:default}
+.send{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;border-radius:10px;padding:0 26px}
+form{display:flex;gap:10px}
+textarea{flex:1;font:inherit;font-size:17px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;resize:none;height:52px;color:inherit}
+.hint{font-size:13px;color:var(--soft);margin-top:8px}
+.hint.bad{color:var(--bad)}
+@media(max-width:860px){.cols{grid-template-columns:1fr}main,.in,header{padding-left:16px;padding-right:16px}main{padding-bottom:280px}}
+@media(prefers-reduced-motion:reduce){.wait::before{animation:none}}
+</style>
+</head>
+<body>
+<header><div><h1 id="title"></h1><p id="desc"></p></div><button id="lang" type="button"></button></header>
+<main id="log"><div class="empty" id="empty"></div></main>
+<footer><div class="in">
+  <div class="top"><div class="chips" id="chips"></div><label class="pick"><span id="setlab"></span> <select id="set"></select></label></div>
+  <form id="form"><textarea id="q" maxlength="500" rows="1"></textarea><button class="send" id="send" type="submit"></button><button id="rec" type="button"></button></form>
+  <div class="hint" id="hint"></div>
+</div></footer>
+<script>
+const T={
+ko:{title:"같은 질문을 A · B · C에 물어보기",desc:m=>`가상 대학의 학사 상담 에이전트 · 모델 ${m}`,empty:"아래 예시 버튼을 누르거나 질문을 직접 입력하고 보내기를 누르세요.",
+ ph:"학번을 넣어 질문하세요",send:"보내기",rec:"저장된 결과",lang:"English",down:"프로그램이 꺼져 있습니다. run_web.bat을 다시 실행한 뒤 이 페이지를 새로고침하세요.",set:"플레이북",seed:"발표에 쓴 플레이북",tn:{get_student_record:"학생 기록",get_rules:"학칙",calculate:"계산기"},
+ types:{gpa:"평점",max_credits:"최대 학점",scholarship:"장학금",graduate:"졸업",leave:"휴학"},
+ lessons:n=>n?`플레이북 교훈 ${n}개`:"플레이북 없음",wait:"답을 만드는 중…",ok:"정답",bad:"오답",gold:"정답",nogold:"직접 쓴 질문이라 자동 채점하지 않습니다.",
+ used:"쓴 교훈",tools:"도구",tok:"토큰",sec:"시간",none:"없음",noans:"답 없음",s:"초",full:"전체 답변 보기",pb:"플레이북 보기",
+ live:"새로 실행한 결과 (실행할 때마다 답이 달라질 수 있음)",saved:n=>`저장된 실험 결과 · ${n}번째 실행 (새로 실행한 것이 아님)`,
+ hint:"질문마다 새로 답하며, 앞의 질문은 기억하지 않습니다. Enter = 보내기",nokey:"API 키가 없어 새로 실행할 수 없습니다. 예시를 고르고 '저장된 결과'를 누르세요.",pick:"저장된 결과는 예시 질문 5개에만 있습니다.",err:"오류"},
+en:{title:"Ask A, B and C the same question",desc:m=>`Academic advising agent for a fictional university · model ${m}`,empty:"Click an example below, or type a question, then press Send.",
+ ph:"Ask with a student ID (questions are in Korean)",send:"Send",rec:"Saved result",lang:"한국어",down:"The program is not running. Start run_web.bat again, then refresh this page.",set:"Playbook",seed:"Used in the presentation",tn:{get_student_record:"student record",get_rules:"rules",calculate:"calculator"},
+ types:{gpa:"GPA",max_credits:"Max credits",scholarship:"Scholarship",graduate:"Graduation",leave:"Leave"},
+ lessons:n=>n?`Playbook: ${n} lessons`:"No playbook",wait:"Working…",ok:"Correct",bad:"Wrong",gold:"Correct answer",nogold:"Your own question, so it is not graded.",
+ used:"Lessons used",tools:"Tools",tok:"Tokens",sec:"Time",none:"none",noans:"No answer",s:"s",full:"Show full answer",pb:"Show playbook",
+ live:"New run (answers can change between runs)",saved:n=>`Saved experiment result, run ${n} (not a new run)`,
+ hint:"Each question is answered on its own. Earlier questions are not remembered. Enter = send",nokey:"No API key, so no new run. Pick an example and click Saved result.",pick:"Saved results exist only for the 5 example questions.",err:"Error"}};
+let L="ko",info=null,busy=false;const turns=[];
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function row(k,v){const r=el("div","row");r.append(el("b","",k),el("span","",v));return r}
+function card(turn,v){
+  const t=T[L],c=el("section","card"),h=el("h2");h.append(el("span","",v.id+"  "),document.createTextNode(v.name));
+  const ls=turn.set.lessons[v.id];c.append(h,el("div","sub",t.lessons(ls.length)));
+  const r=turn.res[v.id];
+  if(!r)c.append(el("div","wait",t.wait));
+  else if(r.error)c.append(el("div","mark bad",t.err),el("pre","",r.error));
+  else{
+    c.append(el("div","ans",r.answer||t.noans));
+    if(r.correct!=null)c.append(el("div","mark "+(r.correct?"ok":"bad"),(r.correct?"✓ ":"✗ ")+(r.correct?t.ok:t.bad)));
+    c.append(row(t.tok,r.tokens.toLocaleString()));
+    if(r.seconds!=null)c.append(row(t.sec,r.seconds+" "+t.s));
+    c.append(row(t.tools,r.tools.map(x=>t.tn[x]||x).join(" → ")||t.none));
+    if(ls.length)c.append(row(t.used,r.used.join(", ")||t.none));
+    const d=el("details");d.append(el("summary","",t.full),el("pre","",r.final));c.append(d);
+  }
+  if(ls.length){
+    const d=el("details"),box=el("div","list"),used=new Set(r&&r.used||[]);
+    d.append(el("summary","",t.pb));
+    [...ls].sort((a,b)=>used.has(b.id)-used.has(a.id)).forEach(x=>{const p=el("div","lesson"+(used.has(x.id)?" used":""));p.append(el("code","",x.id+" "),document.createTextNode(x.content));box.append(p)});
+    d.append(box);c.append(d);
+  }
+  return c}
+function draw(turn){
+  const t=T[L],n=el("div","turn");n.append(el("div","q",turn.q));
+  const m=el("div","meta");m.append(document.createTextNode((turn.saved?t.saved(turn.saved):t.live)+" · "+setName(turn.set)+" · "));
+  if(turn.gold!=null){m.append(document.createTextNode(t.gold+": "),el("b","",turn.gold))}else m.append(document.createTextNode(t.nogold));
+  const g=el("div","cols");info.versions.forEach(v=>g.append(card(turn,v)));n.append(m,g);
+  if(turn.node)turn.node.replaceWith(n);else $("log").append(n);turn.node=n}
+function setName(s){return s.id+". "+(s.seed?T[L].seed:s.name)}
+function curSet(){return info.sets.find(s=>String(s.id)===$("set").value)||info.sets[0]}
+function fillSets(){const keep=$("set").value;$("set").replaceChildren(...info.sets.map(s=>{const o=el("option","",setName(s));o.value=s.id;return o}));if(info.sets.some(s=>String(s.id)===keep))$("set").value=keep;$("setlab").textContent=T[L].set}
+function labels(){
+  const t=T[L];document.documentElement.lang=L;$("title").textContent=t.title;$("desc").textContent=t.desc(info.model);$("empty").textContent=t.empty;
+  $("q").placeholder=t.ph;$("q").setAttribute("aria-label",t.ph);$("send").textContent=t.send;$("rec").textContent=t.rec;$("lang").textContent=t.lang;
+  hint(info.live?t.hint:t.nokey);$("chips").replaceChildren(...info.examples.map(e=>{const b=el("button","",t.types[e.type]);b.type="button";b.onclick=()=>{$("q").value=e.question;$("q").focus()};return b}));
+  fillSets();turns.forEach(draw);state()}
+function hint(s,bad){$("hint").textContent=s;$("hint").className="hint"+(bad?" bad":"")}
+function state(){$("send").disabled=busy||!info.live}
+function add(turn){$("empty").hidden=true;turns.push(turn);draw(turn);turn.node.scrollIntoView({block:"start"})}
+async function send(){
+  const q=$("q").value.trim();if(!q||busy||!info.live)return;
+  const ex=info.examples.find(e=>e.question===q),turn={q,gold:ex?ex.gold:null,set:curSet(),res:{}};
+  busy=true;state();$("q").value="";hint(T[L].hint);add(turn);
+  await Promise.all(info.versions.map(async v=>{
+    try{const r=await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({version:v.id,question:q,set_id:turn.set.id})});
+      const j=await r.json();turn.res[v.id]=r.ok?j:{error:typeof j.detail==="string"?j.detail:"HTTP "+r.status};if(j.gold!=null)turn.gold=j.gold;
+    }catch(e){turn.res[v.id]={error:T[L].down}}
+    draw(turn)}));
+  busy=false;state()}
+function saved(){
+  const q=$("q").value.trim(),ex=info.examples.find(e=>e.question===q);if(!ex){hint(T[L].pick,true);return}
+  [0,1].forEach(i=>{const turn={q,gold:ex.gold,saved:i+1,set:info.sets.find(s=>s.seed),res:{}};for(const v of info.versions){const r=ex.recorded[v.id][i];turn.res[v.id]={...r,answer:r.pred}}add(turn)});
+  turns[turns.length-2].node.scrollIntoView({block:"start"});$("q").value="";hint(info.live?T[L].hint:T[L].nokey)}
+$("form").onsubmit=e=>{e.preventDefault();send()};
+$("q").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+$("rec").onclick=saved;$("lang").onclick=()=>{L=L==="ko"?"en":"ko";labels()};
+fetch("/api/info").then(r=>r.json()).then(j=>{info=j;labels()});
+</script>
+</body>
+</html>

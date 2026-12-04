@@ -1,0 +1,2137 @@
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+20 questions, 1 already done, 20 to run -> <project>/src/results/runs/gemma-4-31b-it/gsm8k-101-think_minimal.jsonl
+gemma-4-31b-it: 4 calls used today (Pacific), cap 3000
+  server overloaded (503); waiting 60 s, try 2/3
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+
+Stopped: ERROR: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Calls this run: 0; minutes: 1.4
+File now holds 1 answers, accuracy 100.0%
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+20 questions, 0 already done, 20 to run -> <project>/src/results/runs/gemma-4-31b-it/gsm8k-201-think_minimal.jsonl
+gemma-4-31b-it: 4 calls used today (Pacific), cap 3000
+  server overloaded (503); waiting 60 s, try 2/3
+[1/20] temp_5: pred=64.0 gold=64.0 OK via second_call
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server overloaded (503); waiting 60 s, try 2/3
+[2/20] temp_165: pred=77.0 gold=77.0 OK via second_call
+[3/20] temp_210: pred=10.0 gold=10.0 OK via second_call
+[4/20] temp_226: pred=33.0 gold=33.0 OK via second_call
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server overloaded (503); waiting 60 s, try 2/3
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server overloaded (503); waiting 120 s, try 3/3
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+
+Stopped: ERROR: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Calls this run: 9; minutes: 11.6
+File now holds 4 answers, accuracy 100.0%
+20 questions, 0 already done, 20 to run -> <project>/src/results/runs/gemma-4-31b-it/gsm8k-305-think_minimal.jsonl
+gemma-4-31b-it: 13 calls used today (Pacific), cap 3000
+[1/20] temp_5: pred=64.0 gold=64.0 OK via second_call
+[2/20] temp_165: pred=77.0 gold=77.0 OK via second_call
+[3/20] temp_210: pred=10.0 gold=10.0 OK via second_call
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server overloaded (503); waiting 60 s, try 2/3
+Node execution failed with exception
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Root node plan_and_solve failed.
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 267, in _drive_root_node
+    await root_ctx._run_node_internal(  # pylint: disable=protected-access
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
+    return await _dynamic_node_scheduler.run_node_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 846, in run_node_internal
+    raise DynamicNodeFailError(
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
+    await task
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner_utils.py", line 276, in _drive_root_node
+    raise e.error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
+    await self._execute_node(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 423, in _execute_node
+    await self._run_node_loop(ctx, node_input)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_node_runner.py", line 437, in _run_node_loop
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_base_node.py", line 213, in run
+    item = await anext(agen, _sentinel)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 690, in _run_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/workflow/_llm_agent_wrapper.py", line 491, in run_llm_agent_as_node
+    async for event in run_iter:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 374, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 476, in _run_with_lifecycle
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/base_agent.py", line 439, in _run
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/agents/llm_agent.py", line 639, in _run_async_impl
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 298, in run_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 380, in _run_one_step_async
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 563, in _call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 324, in call_llm_async
+    async for event in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 169, in stream_in_scope
+    item = await _drive(owned.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 157, in _drive
+    return await step
+           ^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_model_call.py", line 285, in _call_llm_with_tracing
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/base_llm_flow.py", line 613, in _run_and_handle_error
+    async for response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 579, in run_and_handle_error
+    raise model_error
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 556, in run_and_handle_error
+    async for llm_response in agen:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 62, in _stream_in_caller_scope
+    item = await _InContext(ctx, agen.__anext__())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/utils/_runner_utils.py", line 89, in __await__
+    waiting_on = self._ctx.run(coro.send, value)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/flows/llm_flows/core/_finalizer.py", line 470, in _record_model_responses
+    async for llm_response in timed:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/telemetry/_instrumentation.py", line 1085, in time_model_awaits
+    async for response in responses:
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/adk/models/google_llm.py", line 363, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.asdf/installs/python/3.11.7/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "<project>/src/.venv/lib/python3.11/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 2027, in _async_request_once
+    await errors.APIError.raise_for_async_response(client_response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "<project>/src/.venv/lib/python3.11/site-packages/google/genai/errors.py", line 303, in raise_error_async
+    raise ServerError(status_code, response_json, response)
+google.genai.errors.ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+
+Stopped: ERROR: ServerError: 500 INTERNAL. {'error': {'code': 500, 'message': 'Internal error encountered.', 'status': 'INTERNAL'}}
+Calls this run: 7; minutes: 4.3
+File now holds 3 answers, accuracy 100.0%

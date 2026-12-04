@@ -1,0 +1,15 @@
+
+== gemini-3.5-flash-lite | gsm8k | thinking minimal | trial
+trigger                     n  acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+101 step by step           20   95.0        100     2.00       725   16.8         55       0
+201 plan (PS)              20   90.0        100     2.00       994   16.8         95       0
+305 detailed plan (PS+)    20   95.0        100     2.00      1246   16.8         95       0
+  McNemar 101 vs 201: 20 shared, only 101 right 1, only 201 right 0, p = 1.000
+  McNemar 101 vs 305: 20 shared, only 101 right 0, only 305 right 0, p = 1.000
+  McNemar 201 vs 305: 20 shared, only 201 right 0, only 305 right 1, p = 1.000
+
+== gemma-4-31b-it | gsm8k | thinking minimal | trial
+trigger                     n  acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+201 plan (PS)               4  100.0        100     2.00      1034  107.3        100       0
+305 detailed plan (PS+)     3  100.0        100     2.00      1259   38.4        100       0
+  McNemar 201 vs 305: 3 shared, only 201 right 0, only 305 right 0, p = 1.000

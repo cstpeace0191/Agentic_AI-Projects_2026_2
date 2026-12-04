@@ -1,0 +1,2 @@
+FROM ssp-eval:26.05
+RUN pip install --no-cache-dir "gradio==6.17.3"

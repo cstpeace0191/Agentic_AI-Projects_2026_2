@@ -1,0 +1,13 @@
+{
+  "style_name": "academic-classic",
+  "palette": "evergreen",
+  "accent_color": null,
+  "font_pairing": "modern",
+  "cover_layout": "split",
+  "content_layout": "top-line",
+  "figure_side": "right",
+  "bullet_style": "square",
+  "density": "standard",
+  "tone": "formal academic",
+  "rationale": "학술 서베이 논문 발표에 적합하도록 academic-classic 스타일을 적용하여 신뢰감을 주는 차분한 딥그린 팔레트와 정돈된 구조로 디자인했습니다."
+}
