@@ -1,0 +1,164 @@
+{
+  "slides": [
+    {
+      "number": 1,
+      "title": "A Survey on LLM-based Multi-Agent Systems",
+      "layout": "cover",
+      "bullets": [
+        "Shuaihang Chen, Yuanxing Liu, Wei Han, Weinan Zhang, Ting Liu",
+        "A comprehensive review structuring LLM-based multi-agent systems across task solving, simulation, and agent evaluation."
+      ],
+      "source_pages": [
+        1
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Emergence of LLM-Based Multi-Agent Systems",
+      "layout": "points",
+      "bullets": [
+        "Generative agents powered by large language models surpass traditional reinforcement learning in complex decision-making.",
+        "The survey comprehensively synthesizes 125 papers from premier AI conferences and recent arXiv preprints.",
+        "Presents an updated, application-oriented taxonomy categorizing system implementations by functional operational goals.",
+        "Examines open-source frameworks, domain-specific benchmarks, and systemic design constraints across multi-agent environments."
+      ],
+      "source_pages": [
+        1,
+        2
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Overview of LLM-MAS Architecture",
+      "layout": "figure",
+      "bullets": [
+        "Integrates foundation large language models, autonomous generative agents, and structured environment execution layers.",
+        "Distinguishes foundational prior survey concepts from original application-driven taxonomy contributions.",
+        "Structures inter-agent interactions into cooperative task completion, social simulation, and capability evaluation."
+      ],
+      "figure_id": "figure1",
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Core Characteristics of Generative Agents",
+      "layout": "cards",
+      "bullets": [
+        "Establishes agent personas, domain expertise, and behavioral guidelines across collaborative environments.",
+        "Organizes information retention across sensory inputs, short-term conversational buffers, and long-term stores.",
+        "Decomposes complex goals into multi-step tactical sequences for long-horizon autonomous behavior.",
+        "Transforms internal reasoning decisions into tangible environment interactions and structured API tool invocations."
+      ],
+      "labels": [
+        "Role Profiling",
+        "Three-Tier Memory",
+        "Behavioral Planning",
+        "Action Execution"
+      ],
+      "source_pages": [
+        2
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Environment Dynamics and Communication Interfaces",
+      "layout": "points",
+      "bullets": [
+        "Tools convert high-level agent instructions into actionable execution outcomes within external systems.",
+        "Environment rules establish behavioral norms, operational constraints, and protocols governing agent actions.",
+        "Intervention interfaces enable human or automated supervisory control to observe, steer, or halt workflows.",
+        "Communication utilizes natural language consensus building or custom signals suitable for policy gradient updates."
+      ],
+      "source_pages": [
+        2,
+        3
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Application Domain: Solving Complex Tasks",
+      "layout": "points",
+      "bullets": [
+        "Reasoning patterns utilize serial pipelines, multi-agent debates, voting consensus, and self-refine reflection loops.",
+        "Communication optimizations resolve combinatorial overhead via non-verbal messaging and distributed asynchronous discussion structures.",
+        "Leading open-source frameworks include role-oriented MetaGPT, distributed AgentScope, and lightweight OpenAI Swarm.",
+        "System effectiveness is benchmarked by domain execution metrics, task accuracy, and communication runtime expenditure."
+      ],
+      "source_pages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Application Domain: Scenario Simulation",
+      "layout": "points",
+      "bullets": [
+        "Virtual sandbox environments reduce real-world experimental risks and scale up to 10^6 interacting agents.",
+        "Facilitates medical domain training by exposing agents to thousands of simulated patient cases in days.",
+        "Explores social phenomena including information cocoons, emotional contagion, urban dynamics, and social deduction games.",
+        "Validates simulation fidelity through empirical real-world consistency and time-series alignment of information spread."
+      ],
+      "source_pages": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Evaluating and Training Generative Agents",
+      "layout": "points",
+      "bullets": [
+        "Multi-agent arenas provide dynamic benchmarks assessing strategic planning, leadership, and multimodal Theory of Mind.",
+        "Systems generate synthetic instruction datasets to empower high-quality supervised fine-tuning of domain models.",
+        "Enables multi-agent reinforcement learning environments for autonomous competitive and cooperative capability acquisition.",
+        "Offers cost-effective social alignment frameworks mitigating reward hacking seen in traditional human feedback training."
+      ],
+      "source_pages": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Primary Challenges and Systemic Bottlenecks",
+      "layout": "cards",
+      "bullets": [
+        "Persona alignment breakdowns, inter-agent hallucinations, and restricted long-context retention compromise base models.",
+        "Cascading error propagation and repeated autoregressive queries cause severe efficiency and computational explosions.",
+        "Standardized automated benchmarks and objective population-level behavioral evaluation metrics remain critically scarce."
+      ],
+      "labels": [
+        "Single-Agent Failures",
+        "Interaction Inefficiencies",
+        "Evaluation Deficits"
+      ],
+      "source_pages": [
+        7,
+        8
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Conclusion and Future Research Directions",
+      "layout": "points",
+      "bullets": [
+        "LLM-MAS transitions autonomous agents from individual task execution to sophisticated multi-agent collective intelligence.",
+        "Taxonomy unifies diverse paradigms across industrial task resolution, social simulation, and automated model training.",
+        "Future progress demands resilient communication protocols, robust error mitigation, and standardized multi-agent benchmarks."
+      ],
+      "source_pages": [
+        1,
+        2,
+        8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+ "summary": {
+  "n": 33,
+  "final_correct": 18,
+  "grounder_in_region_correct": 6,
+  "fixed_by_verify": 12,
+  "broken_by_verify": 0,
+  "on_device_mean": 1.78,
+  "on_device_max": 2.805,
+  "within_slo": 33,
+  "wall_mean": 38.3,
+  "wall_median": 35.84,
+  "n_verify": {
+   "2": 15,
+   "1": 17,
+   "3": 1
+  }
+ },
+ "per_sample": [
+  [
+   "vivado_windows_16",
+   false,
+   false
+  ],
+  [
+   "vivado_windows_54",
+   false,
+   true
+  ],
+  [
+   "inventor_windows_57",
+   false,
+   true
+  ],
+  [
+   "inventor_windows_1",
+   false,
+   false
+  ],
+  [
+   "vivado_windows_23",
+   false,
+   true
+  ],
+  [
+   "solidworks_windows_50",
+   false,
+   true
+  ],
+  [
+   "photoshop_windows_38",
+   false,
+   false
+  ],
+  [
+   "unreal_engine_windows_6",
+   false,
+   false
+  ],
+  [
+   "premiere_windows_12",
+   false,
+   false
+  ],
+  [
+   "photoshop_windows_1",
+   false,
+   true
+  ],
+  [
+   "fruitloops_windows_9",
+   true,
+   true
+  ],
+  [
+   "pycharm_macos_42",
+   false,
+   false
+  ],
+  [
+   "quartus_windows_5",
+   false,
+   false
+  ],
+  [
+   "pycharm_macos_69",
+   false,
+   false
+  ],
+  [
+   "pycharm_macos_67",
+   true,
+   true
+  ],
+  [
+   "pycharm_macos_68",
+   false,
+   false
+  ],
+  [
+   "vmware_macos_40",
+   true,
+   true
+  ],
+  [
+   "linux_common_linux_38",
+   false,
+   false
+  ],
+  [
+   "macos_common_macos_50",
+   false,
+   true
+  ],
+  [
+   "macos_common_macos_5",
+   false,
+   false
+  ],
+  [
+   "macos_common_macos_33",
+   false,
+   true
+  ],
+  [
+   "powerpoint_windows_21",
+   true,
+   true
+  ],
+  [
+   "powerpoint_windows_5",
+   true,
+   true
+  ],
+  [
+   "excel_macos_43",
+   false,
+   false
+  ],
+  [
+   "word_macos_54",
+   false,
+   true
+  ],
+  [
+   "word_macos_16",
+   true,
+   true
+  ],
+  [
+   "excel_macos_31",
+   false,
+   false
+  ],
+  [
+   "eviews_windows_30",
+   false,
+   true
+  ],
+  [
+   "eviews_windows_9",
+   false,
+   true
+  ],
+  [
+   "origin_windows_30",
+   false,
+   false
+  ],
+  [
+   "stata_windows_41",
+   false,
+   true
+  ],
+  [
+   "windows_common_windows_0",
+   false,
+   false
+  ],
+  [
+   "eviews_windows_31",
+   false,
+   true
+  ]
+ ]
+}

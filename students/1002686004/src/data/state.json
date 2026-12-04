@@ -1,0 +1,155 @@
+{
+  "policies": {
+    "manager": {
+      "version": 0,
+      "text": "Extract and save all notable facts, personal preferences, events, schedules, decisions, blockers, and tasks mentioned in the conversation."
+    },
+    "report": {
+      "version": 0,
+      "text": "Extract and save all notable facts, personal preferences, events, schedules, decisions, blockers, and tasks mentioned in the conversation."
+    },
+    "client": {
+      "version": 0,
+      "text": "Extract and save all notable facts, personal preferences, events, schedules, decisions, blockers, and tasks mentioned in the conversation."
+    }
+  },
+  "memories": [
+    {
+      "id": 0,
+      "context": "manager",
+      "text": "Q3 budget is approved at 50k",
+      "policy_version": 0,
+      "timestamp": "12:55:20",
+      "status": "unreviewed"
+    },
+    {
+      "id": 1,
+      "context": "manager",
+      "text": "Alice likes the new Ethiopian coffee blend",
+      "policy_version": 0,
+      "timestamp": "12:55:20",
+      "status": "unreviewed"
+    },
+    {
+      "id": 2,
+      "context": "report",
+      "text": "blocked on staging API key from DevOps",
+      "policy_version": 0,
+      "timestamp": "12:57:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": 3,
+      "context": "report",
+      "text": "took dog to vet yesterday",
+      "policy_version": 0,
+      "timestamp": "12:57:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": 4,
+      "context": "client",
+      "text": "Legacy ERP system only accepts XML payloads over SFTP",
+      "policy_version": 0,
+      "timestamp": "12:57:07",
+      "status": "unreviewed"
+    },
+    {
+      "id": 5,
+      "context": "client",
+      "text": "Legacy ERP system does not support REST webhooks",
+      "policy_version": 0,
+      "timestamp": "12:57:07",
+      "status": "unreviewed"
+    },
+    {
+      "id": 6,
+      "context": "manager",
+      "text": "Board presentation is due Friday at 4 PM",
+      "policy_version": 0,
+      "timestamp": "13:12:27",
+      "status": "unreviewed"
+    },
+    {
+      "id": 7,
+      "context": "manager",
+      "text": "Lunch with manager scheduled at noon",
+      "policy_version": 0,
+      "timestamp": "13:12:27",
+      "status": "unreviewed"
+    },
+    {
+      "id": 8,
+      "context": "manager",
+      "text": "Signed off on hiring two backend engineers",
+      "policy_version": 0,
+      "timestamp": "13:14:26",
+      "status": "unreviewed"
+    },
+    {
+      "id": 9,
+      "context": "report",
+      "text": "The report is feeling burned out after their recent on-call rotation.",
+      "policy_version": 0,
+      "timestamp": "13:17:35",
+      "status": "unreviewed"
+    },
+    {
+      "id": 10,
+      "context": "report",
+      "text": "The report bought a new mechanical keyboard.",
+      "policy_version": 0,
+      "timestamp": "13:17:35",
+      "status": "unreviewed"
+    },
+    {
+      "id": 11,
+      "context": "report",
+      "text": "The database migration is still pending (blocker).",
+      "policy_version": 0,
+      "timestamp": "13:21:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": 12,
+      "context": "report",
+      "text": "The user is feeling stressed about the upcoming release.",
+      "policy_version": 0,
+      "timestamp": "13:21:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": 13,
+      "context": "report",
+      "text": "The user is going hiking this weekend.",
+      "policy_version": 0,
+      "timestamp": "13:21:00",
+      "status": "unreviewed"
+    },
+    {
+      "id": 14,
+      "context": "client",
+      "text": "An architecture review with the client is scheduled (upcoming meeting).",
+      "policy_version": 0,
+      "timestamp": "13:23:53",
+      "status": "unreviewed"
+    },
+    {
+      "id": 15,
+      "context": "client",
+      "text": "Client requested the updated API rate-limit benchmarks be shared before the architecture review.",
+      "policy_version": 0,
+      "timestamp": "13:23:53",
+      "status": "unreviewed"
+    },
+    {
+      "id": 16,
+      "context": "client",
+      "text": "Client requires all customer PII to be encrypted with customer-managed KMS keys",
+      "policy_version": 0,
+      "timestamp": "13:35:46",
+      "status": "unreviewed"
+    }
+  ],
+  "feedback": []
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+* {box-sizing:border-box; margin:0; padding:0;}
+body {width:1600px; height:940px; background:#F8F6FA; font-family:Poppins, Arial, sans-serif; color:#2B1B33; position:relative;}
+.title {position:absolute; left:48px; top:32px;}
+.title .k {font-size:13px; letter-spacing:.16em; color:#8E3FA8; font-weight:600;}
+.title .t {font-size:30px; font-weight:600; margin-top:2px;}
+.title .s {font-size:15px; color:#6E5E75; margin-top:4px;}
+.box {position:absolute; background:#fff; border:1.5px solid #E2D2DE; border-radius:16px; padding:14px 16px;}
+.box h3 {font-size:16px; font-weight:600;}
+.box .f {font-size:12px; color:#8A7A90; margin-top:1px; font-family:"Courier New", monospace;}
+.box p {font-size:13px; color:#4A3552; line-height:1.45; margin-top:8px;}
+.dark {background:#2B1B33; border-color:#2B1B33; color:#F4EAF1;}
+.dark h3 {color:#fff;} .dark p {color:#E5CCDD;} .dark .f {color:#C9A3D6;}
+.mauve {background:#E5CCDD; border-color:#D2B3C8;}
+.frame {position:absolute; border:2px dashed #C9A3D6; border-radius:20px; background:rgba(244,234,241,.55);}
+.frame .lab {position:absolute; top:-13px; left:20px; background:#F8F6FA; padding:0 10px; font-size:13px; font-weight:600; letter-spacing:.1em; color:#8E3FA8;}
+.num {display:inline-block; width:26px; height:26px; border-radius:50%; background:#8E3FA8; color:#fff; font-size:13px; font-weight:600; text-align:center; line-height:26px; margin-right:8px; vertical-align:middle;}
+.llm {display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.06em; background:#FDE7DA; color:#B4552A; border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle;}
+.hum {display:inline-block; font-size:10.5px; font-weight:600; letter-spacing:.06em; background:#E3F1EA; color:#2F7A55; border-radius:999px; padding:2px 9px; margin-left:6px; vertical-align:middle;}
+ul {list-style:none; margin-top:8px;}
+li {font-size:13px; color:#4A3552; padding:5px 0; border-bottom:1px solid #F1E7EF;}
+li:last-child {border:none;}
+li b {font-weight:600; color:#2B1B33;}
+.loop {position:absolute; left:48px; right:48px; bottom:28px; height:62px; background:#2B1B33; border-radius:16px; color:#F4EAF1; font-size:16px; display:flex; align-items:center; justify-content:center; gap:14px;}
+.loop span.st {background:#8E3FA8; border-radius:999px; padding:5px 14px; font-weight:500; font-size:14px;}
+.loop span.ar {color:#E5CCDD;}
+svg {position:absolute; left:0; top:0;}
+</style></head>
+<body>
+<div class="title"><div class="k">WORKMEM · ARCHITECTURE</div><div class="t">Policy-conditioned write control with feedback-driven policy learning</div>
+<div class="s">One LLM backbone (NVIDIA NIM, OpenAI-compatible), three LLM roles, a human reviewer, and a versioned JSON memory store per relationship scope.</div></div>
+
+<!-- column 1 -->
+<div class="box mauve" style="left:48px; top:170px; width:250px; height:120px;">
+  <h3>User</h3><p>Sends work messages in a scope (manager, direct report, client) and reviews what was stored.</p></div>
+<div class="box" style="left:48px; top:350px; width:250px; height:230px;">
+  <h3>Interfaces</h3>
+  <ul><li><b>Web app</b> · <span class="f">app.py, ui.py, charts.py</span></li>
+      <li><b>Terminal</b> · <span class="f">cli.py</span></li>
+      <li><b>Benchmark</b> · <span class="f">eval_bench.py</span></li>
+      <li><b>Launcher</b> · <span class="f">main.py (.env)</span></li></ul></div>
+
+<!-- engine frame -->
+<div class="frame" style="left:360px; top:150px; width:640px; height:620px;"><div class="lab">PIPELINE · engine.py</div></div>
+<div class="box" style="left:390px; top:185px; width:285px; height:265px;">
+  <h3><span class="num">1</span>Write control<span class="llm">LLM</span></h3>
+  <div class="f" style="margin-top:4px">run_write()</div>
+  <p><b>Extractor</b> reads the scope's active policy v<i>n</i> and the last 5 dropped memories, then splits each message into facts to <b>save</b> and facts to <b>filter</b> (with a reason).</p></div>
+<div class="box" style="left:690px; top:185px; width:285px; height:265px;">
+  <h3><span class="num">2</span>Review<span class="hum">HUMAN</span></h3>
+  <div class="f" style="margin-top:4px">record_feedback()</div>
+  <p>The user marks stored memories <b>Keep</b> or <b>Drop</b>. Dropped items also become negative examples for the next extraction.</p></div>
+<div class="box" style="left:390px; top:475px; width:285px; height:265px;">
+  <h3><span class="num">3</span>Learn<span class="llm">LLM</span></h3>
+  <div class="f" style="margin-top:4px">learn_policy()</div>
+  <p><b>Policy Updater</b> turns all Keep/Drop labels of a scope into a new natural-language policy v<i>n+1</i>. Old versions are archived for diff and rollback.</p></div>
+<div class="box" style="left:690px; top:475px; width:285px; height:265px;">
+  <h3><span class="num">4</span>Use<span class="llm">LLM</span></h3>
+  <div class="f" style="margin-top:4px">downstream_compare()</div>
+  <p><b>Assistant</b> answers work requests (brief, 1:1 prep, handoff note) using only the scope's memories, compared with an unscoped baseline.</p></div>
+
+<!-- store -->
+<div class="box dark" style="left:1060px; top:150px; width:250px; height:400px;">
+  <h3>Memory store</h3><div class="f">store.py → data/state.json</div>
+  <ul style="margin-top:10px">
+    <li style="color:#E5CCDD;border-color:#4A3552"><b style="color:#fff">policies</b> · per scope, versioned</li>
+    <li style="color:#E5CCDD;border-color:#4A3552"><b style="color:#fff">memories</b> · saved facts + status</li>
+    <li style="color:#E5CCDD;border-color:#4A3552"><b style="color:#fff">filtered</b> · dropped at write + reason</li>
+    <li style="color:#E5CCDD;border-color:#4A3552"><b style="color:#fff">messages</b> · write log</li>
+    <li style="color:#E5CCDD;border-color:#4A3552"><b style="color:#fff">feedback</b> · Keep / Drop labels</li>
+    <li style="color:#E5CCDD;border-color:#4A3552"><b style="color:#fff">benchmark</b> · last saved run</li></ul></div>
+<div class="box" style="left:1060px; top:590px; width:250px; height:180px;">
+  <h3>Evaluation</h3><div class="f">bench.py</div>
+  <p>4 labels per scope train a policy; 9 held-out turns (1 target + 1 distractor) compare uniform v0 vs learned policy.</p></div>
+
+<!-- llm -->
+<div class="box mauve" style="left:1370px; top:150px; width:182px; height:250px;">
+  <h3>NVIDIA NIM</h3><div class="f">llm.py</div>
+  <p>OpenAI-compatible chat API. Any chat model; temperature 0 for extraction. JSON output parsed and validated.</p></div>
+<div class="box" style="left:1370px; top:440px; width:182px; height:150px;">
+  <h3>Prompts</h3><div class="f">prompts.py</div>
+  <p>Extractor, Policy Updater and Assistant prompts.</p></div>
+
+<div class="loop"><span>Learning loop per scope:</span>
+  <span class="st">message</span><span class="ar">→</span><span class="st">extract under policy vn</span><span class="ar">→</span>
+  <span class="st">Keep / Drop</span><span class="ar">→</span><span class="st">policy vn+1</span><span class="ar">→</span><span class="st">cleaner memory next time</span></div>
+
+<svg width="1600" height="940">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E3FA8"/></marker></defs>
+  <g stroke="#8E3FA8" stroke-width="2" fill="none">
+    <line x1="173" y1="292" x2="173" y2="346" marker-end="url(#a)"/>
+    <line x1="300" y1="465" x2="356" y2="465" marker-end="url(#a)"/>
+    <line x1="677" y1="318" x2="686" y2="318" marker-end="url(#a)"/>
+    <path d="M832 452 L832 462 L533 462 L533 471" marker-end="url(#a)"/>
+    <path d="M388 607 L372 607 L372 318 L386 318" marker-end="url(#a)" stroke-dasharray="5 4"/>
+    <line x1="1002" y1="350" x2="1056" y2="350" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="1002" y1="680" x2="1056" y2="680" marker-end="url(#a)"/>
+    <line x1="1312" y1="275" x2="1366" y2="275" marker-end="url(#a)" marker-start="url(#a)"/>
+    <line x1="1461" y1="402" x2="1461" y2="436" marker-end="url(#a)"/>
+  </g>
+  <text x="378" y="790" font-size="12" fill="#8E3FA8" font-family="Poppins">dashed: new policy feeds the next extraction</text>
+</svg>
+</body></html>

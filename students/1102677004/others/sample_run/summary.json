@@ -1,0 +1,164 @@
+{
+  "title": "A Survey on LLM-based Multi-Agent System: Recent Advances and New Frontiers in Application",
+  "authors": "Shuaihang Chen, Yuanxing Liu, Wei Han, Weinan Zhang, Ting Liu",
+  "one_line": "This survey provides a comprehensive review of LLM-based Multi-Agent Systems by establishing a new application-oriented taxonomy across task-solving, simulation, and agent evaluation while identifying key systemic challenges and future directions.",
+  "sections": [
+    {
+      "title": "Introduction and Overview of LLM-MAS",
+      "points": [
+        {
+          "text": "LLM-based Multi-Agent Systems (LLM-MAS) overcome the capability constraints of traditional reinforcement learning agents in complex decision-making by utilizing generative agents powered by large language models as core controllers.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "The survey reviews 125 papers published in top artificial intelligence conferences (*ACL, NeurIPS, AAAI, ICLR in 2023 and 2024) and arXiv, categorizing applications into solving complex tasks, simulating specific scenarios, and evaluating generative agents.",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "text": "Unlike prior surveys, this work introduces an updated taxonomy focused on system application purposes, synthesizes open-source resources and benchmarks, and analyzes open challenges.",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Core Components: Generative Agents and Environment",
+      "points": [
+        {
+          "text": "Generative agents are defined by four core characteristics: role profiling, a three-layered memory structure consisting of sensory, short-term, and long-term memory, planning for long-horizon behaviors, and action execution.",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "text": "Communication among agents aims to achieve collaboration or consensus and operates via interpretable natural language or policy-gradient-friendly custom content signals.",
+          "pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "text": "The environment consists of tools that convert agent instructions into actions, rules that structure behavioral norms and communication, and intervention interfaces that allow external supervisors, humans, or agents to monitor or halt the system.",
+          "pages": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LLM-MAS for Solving Complex Tasks",
+      "points": [
+        {
+          "text": "Task-solving reasoning architectures are organized into multi-stage serial pipelines, collective decision-making through voting or multi-agent debate, and self-refine reflection mechanisms.",
+          "pages": [
+            3,
+            5
+          ]
+        },
+        {
+          "text": "Communication optimizations address combinatorial explosion and overhead through speed improvements such as non-verbal communication and distributed discussions designed for information asymmetry.",
+          "pages": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "text": "Representative open-source frameworks include role-oriented MetaGPT, distributed message-passing AgentScope, and OpenAI Swarm for lightweight orchestration.",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "text": "System evaluation focuses on domain-specific execution metrics, such as tool counts, QA accuracy, and TrueSkill scores, alongside communication runtime expenditure.",
+          "pages": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LLM-MAS for Simulating Specific Scenarios",
+      "points": [
+        {
+          "text": "Simulation sandbox environments reduce real-world experimentation costs and risks, enabling virtual trials that scale up to 10^6 agents or train medical agents on thousands of cases in days.",
+          "pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "Social domain simulations investigate information cocoons, emotional contagion, urban dynamics in Urban Generative Intelligence (UGI), and social deduction games like Werewolf and Avalon, while physical domain simulations address wireless networks and mobility.",
+          "pages": [
+            5,
+            7
+          ]
+        },
+        {
+          "text": "Evaluation of simulation fidelity relies on measuring real-world consistency and tracking time-series alignment of information dissemination patterns.",
+          "pages": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LLM-MAS for Evaluating and Training Generative Agents",
+      "points": [
+        {
+          "text": "Multi-agent systems provide dynamic interactive arenas that assess agent capabilities in strategic planning, leadership, competitive gaming, and multimodal Theory of Mind.",
+          "pages": [
+            1,
+            6,
+            8
+          ]
+        },
+        {
+          "text": "LLM-MAS support agent training by generating synthetic instruction data for supervised fine-tuning and enabling multi-agent reinforcement learning (MARL).",
+          "pages": [
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "text": "Multi-agent interaction schemes provide cost-effective social alignment frameworks that mitigate reward hacking and instability present in traditional reinforcement learning from human feedback (RLHF).",
+          "pages": [
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Challenges and Future Directions",
+      "points": [
+        {
+          "text": "Single-agent limitations stem from foundation LLM deficiencies, specifically alignment failures when portraying diverse personas, hallucinations during inter-agent interactions, and limited long-context retention.",
+          "pages": [
+            7
+          ]
+        },
+        {
+          "text": "System interactions encounter an efficiency explosion from repeated autoregressive queries in scaled systems, as well as an accumulative error effect across interaction rounds.",
+          "pages": [
+            7,
+            8
+          ]
+        },
+        {
+          "text": "Evaluating LLM-MAS remains constrained by a lack of objective population-level behavioral metrics and the absence of standardized, automated benchmarks comparing different multi-agent architectures.",
+          "pages": [
+            8
+          ]
+        }
+      ]
+    }
+  ]
+}

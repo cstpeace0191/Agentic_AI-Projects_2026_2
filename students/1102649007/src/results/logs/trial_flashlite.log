@@ -1,0 +1,78 @@
+20 questions, 1 already done, 20 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: 4 calls used today (Pacific), cap 400
+[1/20] temp_5: pred=64.0 gold=64.0 OK via second_call
+[2/20] temp_165: pred=77.0 gold=77.0 OK via second_call
+[3/20] temp_210: pred=10.0 gold=10.0 OK via second_call
+[4/20] temp_226: pred=33.0 gold=33.0 OK via second_call
+[5/20] temp_243: pred=250.0 gold=250.0 OK via second_call
+[6/20] temp_457: pred=45.0 gold=45.0 OK via second_call
+[7/20] temp_491: pred=16.0 gold=16.0 OK via second_call
+[8/20] temp_654: pred=2.0 gold=2.0 OK via second_call
+[9/20] temp_861: pred=30.0 gold=30.0 OK via second_call
+[10/20] temp_903: pred=16.0 gold=16.0 OK via second_call
+[11/20] temp_1005: pred=1490.0 gold=1490.0 OK via second_call
+[12/20] temp_1029: pred=34.0 gold=34.0 OK via second_call
+[13/20] temp_1048: pred=9860.78 gold=7400.0 wrong via second_call
+[14/20] temp_1121: pred=35.0 gold=35.0 OK via second_call
+[15/20] temp_1139: pred=1.0 gold=1.0 OK via second_call
+[16/20] temp_1172: pred=93.0 gold=93.0 OK via second_call
+[17/20] temp_1201: pred=42.0 gold=42.0 OK via second_call
+[18/20] temp_1230: pred=440.0 gold=440.0 OK via second_call
+[19/20] temp_1257: pred=14.0 gold=14.0 OK via second_call
+[20/20] temp_1272: pred=296.0 gold=296.0 OK via second_call
+
+Stopped: finished
+Calls this run: 40; minutes: 5.6
+File now holds 21 answers, accuracy 95.2%
+20 questions, 0 already done, 20 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: 44 calls used today (Pacific), cap 400
+[1/20] temp_5: pred=64.0 gold=64.0 OK via second_call
+[2/20] temp_165: pred=81.0 gold=77.0 wrong via second_call
+[3/20] temp_210: pred=10.0 gold=10.0 OK via second_call
+[4/20] temp_226: pred=33.0 gold=33.0 OK via second_call
+[5/20] temp_243: pred=250.0 gold=250.0 OK via second_call
+[6/20] temp_457: pred=45.0 gold=45.0 OK via second_call
+[7/20] temp_491: pred=16.0 gold=16.0 OK via second_call
+[8/20] temp_654: pred=2.0 gold=2.0 OK via second_call
+[9/20] temp_861: pred=30.0 gold=30.0 OK via second_call
+[10/20] temp_903: pred=16.0 gold=16.0 OK via second_call
+[11/20] temp_1005: pred=1490.0 gold=1490.0 OK via second_call
+[12/20] temp_1029: pred=34.0 gold=34.0 OK via second_call
+[13/20] temp_1048: pred=9860.78 gold=7400.0 wrong via second_call
+[14/20] temp_1121: pred=35.0 gold=35.0 OK via second_call
+[15/20] temp_1139: pred=1.0 gold=1.0 OK via second_call
+[16/20] temp_1172: pred=93.0 gold=93.0 OK via second_call
+[17/20] temp_1201: pred=42.0 gold=42.0 OK via second_call
+[18/20] temp_1230: pred=440.0 gold=440.0 OK via second_call
+[19/20] temp_1257: pred=14.0 gold=14.0 OK via second_call
+[20/20] temp_1272: pred=296.0 gold=296.0 OK via second_call
+
+Stopped: finished
+Calls this run: 40; minutes: 5.6
+File now holds 20 answers, accuracy 90.0%
+20 questions, 0 already done, 20 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: 84 calls used today (Pacific), cap 400
+[1/20] temp_5: pred=64.0 gold=64.0 OK via second_call
+[2/20] temp_165: pred=77.0 gold=77.0 OK via second_call
+[3/20] temp_210: pred=10.0 gold=10.0 OK via second_call
+[4/20] temp_226: pred=33.0 gold=33.0 OK via second_call
+[5/20] temp_243: pred=250.0 gold=250.0 OK via second_call
+[6/20] temp_457: pred=45.0 gold=45.0 OK via second_call
+[7/20] temp_491: pred=16.0 gold=16.0 OK via second_call
+[8/20] temp_654: pred=2.0 gold=2.0 OK via second_call
+[9/20] temp_861: pred=30.0 gold=30.0 OK via second_call
+[10/20] temp_903: pred=16.0 gold=16.0 OK via second_call
+[11/20] temp_1005: pred=1490.0 gold=1490.0 OK via second_call
+[12/20] temp_1029: pred=34.0 gold=34.0 OK via second_call
+[13/20] temp_1048: pred=9860.78 gold=7400.0 wrong via second_call
+[14/20] temp_1121: pred=35.0 gold=35.0 OK via second_call
+[15/20] temp_1139: pred=1.0 gold=1.0 OK via second_call
+[16/20] temp_1172: pred=93.0 gold=93.0 OK via second_call
+[17/20] temp_1201: pred=42.0 gold=42.0 OK via second_call
+[18/20] temp_1230: pred=440.0 gold=440.0 OK via second_call
+[19/20] temp_1257: pred=14.0 gold=14.0 OK via second_call
+[20/20] temp_1272: pred=296.0 gold=296.0 OK via second_call
+
+Stopped: finished
+Calls this run: 40; minutes: 5.6
+File now holds 20 answers, accuracy 95.0%
