@@ -67,7 +67,7 @@
 
 ### Application Screenshot
 
-![Application Screenshot](docs/docs/images/project.png)
+![Application Screenshot](docs/images/project.png)
 
 *Main interface of the Multi-Agent Ball Mixing Optimization Digital Twin.*
 
