@@ -8,7 +8,7 @@ The system uses specialized components to analyze the ball distribution, select 
 
 ## 2. Architecture Diagram
 
-![System Architecture](architecture.png)
+![System Architecture](images/architecture.png)
 *Architecture of the Multi-Agent Ball Mixing Optimization Digital Twin.*
 
 ## 3. Main Components

@@ -6,7 +6,7 @@
 - **GitHub ID**: @wajeehariaz5
 - **Name**: Wajeeha Riaz
 
-## 📌 Overview
+## Overview
 
 - **Problem**: Achieving a well-mixed distribution of light, normal, and heavy balls requires more than applying a fixed or random shaking strategy. The system needs to observe the current arrangement, select suitable actions, evaluate simulation results, and improve decisions using previous experiments.
 
@@ -27,7 +27,7 @@
   - **Compared with a stateless optimizer**: Persistent experiment memory makes previous lessons available for future runs.
   - **Compared with a fully autonomous optimizer**: Human feedback allows users to influence decisions.
 
-## 🏗️ Architecture
+## Architecture
 
 - **LLM / framework**: Google Gemini with Google Agent Development Kit (ADK) integration. Python implements the simulation and optimization logic.
 - **Agent design**: Multi-agent, role-specialized workflow.
@@ -63,15 +63,15 @@
 
   Spatial uniformity measures how evenly balls are distributed across different container regions.
 
-![System Architecture](docs/architecture.png)
+![System Architecture](docs/images/architecture.png)
 
 ### Application Screenshot
 
-![Application Screenshot](images/project.png)
+![Application Screenshot](docs/images/project.png)
 
 *Main interface of the Multi-Agent Ball Mixing Optimization Digital Twin.*
 
-## ⚙️ How to run
+## How to run
 
 ### 1. Clone the repository
 
@@ -151,10 +151,10 @@ Open the application locally:
 | `FLASK_SECRET_KEY` | Secret key for Flask sessions |
 | `ADK_SESSION_DB` | SQLite database path for ADK sessions |
 | `EXA_API_KEY` | Optional Exa API key if the functionality is used |
-## 🎬 Demo
+## Demo
 
 - **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=sharing)
-- **Application screenshot**: [View Screenshot](images/project.png)
+- **Application screenshot**: [View Screenshot](docs/docs/images/project.png)
 - **Source code**: [GitHub Repository](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
 
 ### Example run (input → output)
@@ -178,7 +178,7 @@ The system interprets the requested settings, initializes the digital twin, retr
 7. **Human Feedback**: Guide subsequent optimization decisions.
 8. **Summarization**: Display the optimization results and experiment information.
 
-## 📊 Results and evaluation
+## Results and evaluation
 
 The system evaluates mixing quality using the following measurements:
 
@@ -214,7 +214,7 @@ Replace the placeholders with actual measurements from completed experiments.
 - This project demonstrates a simulation-based digital twin; it is not connected to a physical industrial mixing machine.
 - Available actions and optimization strategies are limited to the implemented simulation logic.
 
-## 📂 Deliverables
+## Deliverables
 
 | Item | Location |
 |---|---|
@@ -225,7 +225,7 @@ Replace the placeholders with actual measurements from completed experiments.
 | Other files (archives, etc.) | [`others/`](others/) |
 | Application screenshots | [`images/`](images/) |
 
-## 📚 References
+## References
 
 1. Xia, Y., Dittler, D., Jazdi, N., Chen, H., and Weyrich, M. (2024). *LLM Experiments with Simulation: Large Language Model Multi-Agent System for Simulation Model Parametrization in Digital Twins.*
 

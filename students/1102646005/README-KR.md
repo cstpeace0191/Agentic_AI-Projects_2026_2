@@ -6,7 +6,7 @@
 - **GitHub ID**: @wajeehariaz5
 - **이름 (Name)**: Wajeeha Riaz
 
-## 📌 개요 (Overview)
+## 개요 (Overview)
 
 - **문제 (Problem)**: 가벼운 공, 보통 공, 무거운 공을 균일하게 혼합하려면 고정된 흔들기 전략이나 무작위 전략만으로는 충분하지 않습니다. 시스템은 현재 공의 배치를 관찰하고, 적절한 동작을 선택하며, 시뮬레이션 결과를 평가하고, 이전 실험 결과를 활용하여 의사결정을 개선해야 합니다.
 
@@ -27,7 +27,7 @@
   - **메모리가 없는 최적화 방식 대비**: 지속적으로 저장되는 실험 메모리를 통해 이전 실험에서 얻은 교훈을 다음 실행에 활용합니다.
   - **완전 자율 최적화 방식 대비**: 사용자 피드백을 통해 최적화 의사결정에 직접 참여할 수 있습니다.
 
-## 🏗️ 아키텍처 (Architecture)
+##  아키텍처 (Architecture)
 
 - **LLM / 프레임워크**: Google Gemini와 Google Agent Development Kit (ADK)를 연동합니다. Python은 시뮬레이션 및 최적화 로직을 구현합니다.
 - **에이전트 설계 (Agent Design)**: 각 역할에 따라 기능이 분리된 다중 에이전트 워크플로입니다.
@@ -63,11 +63,11 @@
 
   공간적 균일도(Spatial Uniformity)는 컨테이너의 여러 영역에 공이 얼마나 고르게 분포되어 있는지를 측정합니다.
 
-![시스템 아키텍처](docs/architecture.png)
+![시스템 아키텍처](docs/images/architecture.png)
 
 ### 애플리케이션 스크린샷 (Application Screenshot)
 
-![애플리케이션 스크린샷](images/project.png)
+![애플리케이션 스크린샷](docs/images/project.png)
 
 *다중 에이전트 공 혼합 최적화 디지털 트윈의 메인 인터페이스입니다.*
 
@@ -155,7 +155,7 @@ python app.py
 ## 🎬 데모 (Demo)
 
 -- **데모 영상 (Google Drive)**: [데모 영상 보기](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=sharing)
-- **애플리케이션 스크린샷**: [스크린샷 보기](images/project.png)
+- **애플리케이션 스크린샷**: [스크린샷 보기](docs/docs/images/project.png)
 - **소스 코드**: [GitHub 저장소](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
 
 ### 실행 예시 (입력 → 출력)
