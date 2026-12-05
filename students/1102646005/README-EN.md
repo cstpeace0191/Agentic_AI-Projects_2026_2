@@ -65,7 +65,15 @@
 
 ![System Architecture](docs/images/architecture.png)
 
+## Agentic AI Workflow
+
+The system follows a closed-loop Agentic AI workflow. It observes the Digital Twin, retrieves past lessons from SQLite, plans actions using Gemini, applies safety checks, executes shakes, and evaluates the results. Each experiment is stored in memory to support the next iteration. The process continues until no useful actions remain, and the best accepted result is returned to the user.
+
+![Agentic AI Workflow](docs/images/agentic_workflow.png)
+
 ### Application Screenshot
+
+The screenshot shows the main interface of the Multi-Agent Ball Mixing Optimization Digital Twin, where users provide natural-language instructions and monitor the simulation and optimization process.
 
 ![Application Screenshot](docs/images/project.png)
 
@@ -151,10 +159,11 @@ Open the application locally:
 | `FLASK_SECRET_KEY` | Secret key for Flask sessions |
 | `ADK_SESSION_DB` | SQLite database path for ADK sessions |
 | `EXA_API_KEY` | Optional Exa API key if the functionality is used |
+
 ## Demo
 
-- **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=sharing)
-- **Application screenshot**: [View Screenshot](docs/docs/images/project.png)
+- **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1p_ODf5Wf06mlAaJ029-Oo4QGa-OPKwr-/view?usp=drivesdk)
+- **Application screenshot**: [View Screenshot](docs/images/project.png)
 - **Source code**: [GitHub Repository](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
 
 ### Example run (input → output)
@@ -223,7 +232,7 @@ Replace the placeholders with actual measurements from completed experiments.
 | Documentation (features, architecture, build, run, references) | [`docs/`](docs/) |
 | Executables | [`execution_files/`](execution_files/) |
 | Other files (archives, etc.) | [`others/`](others/) |
-| Application screenshots | [`images/`](images/) |
+| Application screenshots | [`docs/images/`](docs/images/) |
 
 ## References
 
