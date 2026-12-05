@@ -11,4 +11,4 @@
 Model: gemini-3.5-flash-lite
 Framework: Google ADK
 
-Never upload your actual API key or .env file to GitHub.
+
