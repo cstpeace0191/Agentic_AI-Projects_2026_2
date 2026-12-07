@@ -1,61 +1,61 @@
-# Project Title
+# ScreenSpot-Pro on the Edge: Latency, Energy and GPU Sharing of High-Resolution GUI Grounding
 
-> One-line summary: describe in one sentence what this agent does.
+**Student ID 1102686029 · Agentic AI (Fall 2026) · Benchmark paper review + open-source project**
 
-- **Student ID**: 1102686029
-- **GitHub ID**: @your-github-id
-- **Name**: (optional)
+[한국어](README-KR.md) | **English**
 
-## 📌 Overview
+- Paper: Li et al., *ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use* (2025, arXiv:2504.07981)
+- Open source: [likaixin2000/ScreenSpot-Pro-GUI-Grounding](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding)
 
-- **Problem**: What problem does it solve?
-- **Agentic behavior**: Which parts does the agent plan, decide or use tools for on its own?
-- **Why it is better**: How does it improve on a plain chatbot or a rule-based approach?
+## Summary
 
-## 🏗️ Architecture
+I ran the "eyes" of a GUI agent, the grounding model Qwen2.5-VL-3B, **on a Jetson AGX Thor board** and measured how accuracy, latency and energy change on high-resolution professional screens. I then measured the interference when the GPU is shared with another AI task, and proposed **P1: choosing the resolution and search depth from the latency target (SLO) and the current GPU share**. Finally, I built P1 as a **Google ADK agent**: Gemini plans and verifies, Thor grounds on-device, and accuracy rises from 18% to 55% within the on-device SLO.
 
-- LLM / framework: (e.g. Claude API, LangGraph, Google ADK, OpenAI Agents SDK ...)
-- Agent design: (single / multi-agent, the role of each agent)
-- Tools / external APIs / MCP servers:
-- Memory / RAG:
+## Key results (Thor MAXN, the same samples in every condition)
 
-![architecture](docs/architecture.png)
+| Experiment | Result |
+|---|---|
+| E1/E2 resolution sweep (198 samples) | Token cap 1,280 → 4,096: accuracy 5.6% → **16.2%**. Native resolution is worse (14.1%) and slower (4.2 s, p95 10 s). The vision encoder is 63% of latency at native resolution |
+| Validation | The official evaluation code gives the same point and the same verdict on all 198 samples |
+| E3 downscale vs zoom-in search | Center zoom, 3 steps (1,280 tokens per call): **20.2%**, 2.57 s. The official quadrant split gets worse with depth (11.1%) |
+| E4 energy and SM limits | Energy per correct answer: downscale 4,096 837 J vs zoom 658 J. At 25% of the SMs, downscale is 3.3× slower, zoom 2.4× |
+| E5 GPU sharing (BE = batch LLM) | No partitioning: grounding ×2.73. MPS with BE capped at 25%: ×1.22, 3-second target kept. Found a cuBLAS failure on Thor MPS at 8 or 10 SMs |
+| **E6 ADK agent** (33 samples, SLO 3 s) | Gemini planner + on-device grounding on Thor + verify/correct + SLO guardrail: accuracy 18.2% → **54.5%**, on-device GPU time within 3 s in all 33 runs |
+| P1 policy simulation | At 50% SMs and a 3-second target, a resource-oblivious choice drops to 7%; the resource-aware choice keeps 16%, with 15–18% less energy at the same accuracy |
 
-## ⚙️ How to run
+Details: [docs/features.md](docs/features.md) (documents in `docs/` are written in Korean).
+
+## Quick start
 
 ```bash
-cd src
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env              # put your API key in .env (never commit .env)
-python main.py
+cd src && pip install -r requirements.txt
+python fetch_data.py examples          # six demo screenshots
+python demo/app.py                     # demo on a local GPU or Apple Silicon (http://127.0.0.1:7860)
+JETSON_HOST=<ssh-alias> ../execution_files/run_demo.sh start   # run on a Jetson, view in the laptop browser
 ```
 
-| Environment variable | Description |
+Reproducing the experiments and the environment: [docs/build.md](docs/build.md), [docs/run.md](docs/run.md).
+
+## Folders
+
+| Folder | Contents |
 |---|---|
-| `ANTHROPIC_API_KEY` | example |
+| `src/experiments/` | Measurement scripts (resolution sweep, zoom search, power sampler, BE load, run scripts, Dockerfile) |
+| `src/analysis/` | Analysis, figures, P1 policy simulator |
+| `src/agent/` | **Google ADK agent** (Gemini planner + Jetson grounding server, SLO guardrail) |
+| `src/demo/` | Live demo (Gradio): downscale vs zoom search with per-phase latency |
+| `presentation/` | Slides `1102686029_final.pptx`, `1102686029_final.pdf` |
+| `docs/` | Features, architecture, build, run, references |
+| `execution_files/` | Launch scripts (`run_demo.sh`, `reproduce_analysis.sh`) |
+| `others/results/` | Raw experiment logs (per-sample JSONL, power CSV, summary tables) |
+| `others/demo/` | Demo videos (see [others/README.md](others/README.md)) |
 
-## 🎬 Demo
+Model weights and the dataset are not uploaded; `src/fetch_data.py` downloads them.
 
-- Demo video: (YouTube / Google Drive link)
-- Example run (input → output):
+## Demo videos
 
-## 📊 Results and evaluation
+Google Drive (both videos): https://drive.google.com/drive/folders/1gS-QhFFcZ1tXcvhvYAWkyrJMVIVMbi3n?usp=sharing
 
-- How you evaluated it, the results, and limitations
-
-## 📂 Deliverables
-
-| Item | Location |
-|---|---|
-| Source code | [`src/`](src/) |
-| Slides (PPTX, PDF) | [`presentation/`](presentation/) |
-| Documentation (features, architecture, build and run, references) | [`docs/`](docs/) |
-| Executables | [`execution_files/`](execution_files/) |
-| Other files (archives, etc.) | [`others/`](others/) |
-
-## 📚 References
-
--
+- [others/demo/demo_adk_agent.mp4](others/demo/demo_adk_agent.mp4): 23 s recording of the ADK agent in `adk web`, calling its tools in order. Slide 27.
+- [others/demo/demo_live_thor.mp4](others/demo/demo_live_thor.mp4): 47 s screen recording of the demo app (`src/demo/app.py`) actually running on Thor (PowerPoint and VS Code examples). Backup slide 26.
+- [others/demo/demo_zoom_search.mp4](others/demo/demo_zoom_search.mp4): 13 s animation rebuilt from a logged Thor run (E3) that shows each zoom step. Slide 13.

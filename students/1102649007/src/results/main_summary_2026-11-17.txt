@@ -1,0 +1,55 @@
+
+== gemini-3.5-flash-lite | aqua | thinking minimal | main
+trigger                     n  acc % fb acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+101 step by step          254   76.8     87.8        100     2.00      1283   22.0         81      49
+201 plan (PS)             254   74.8     88.6        100     2.00      1502   22.0         91      56
+305 detailed plan (PS+)   254   72.4     88.2        100     2.00      1657   17.7         98      63
+  McNemar 101 vs 201: 254 shared, only 101 right 17, only 201 right 12, p = 0.458
+    with fallback: only 101 right 3, only 201 right 5, p = 0.727
+  McNemar 101 vs 305: 254 shared, only 101 right 21, only 305 right 10, p = 0.071
+    with fallback: only 101 right 3, only 305 right 4, p = 1.000
+  McNemar 201 vs 305: 254 shared, only 201 right 21, only 305 right 15, p = 0.405
+    with fallback: only 201 right 5, only 305 right 4, p = 1.000
+
+== gemini-3.5-flash-lite | gsm8k | thinking minimal | main
+trigger                     n  acc % fb acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+101 step by step          100   95.0     95.0        100     2.00       665   20.7         41       0
+201 plan (PS)             100   94.0     94.0        100     2.00       954   19.4         88       0
+305 detailed plan (PS+)   100   95.0     95.0        100     2.00      1164   23.4         96       0
+  McNemar 101 vs 201: 100 shared, only 101 right 1, only 201 right 0, p = 1.000
+    with fallback: only 101 right 1, only 201 right 0, p = 1.000
+  McNemar 101 vs 305: 100 shared, only 101 right 0, only 305 right 0, p = 1.000
+    with fallback: only 101 right 0, only 305 right 0, p = 1.000
+  McNemar 201 vs 305: 100 shared, only 201 right 0, only 305 right 1, p = 1.000
+    with fallback: only 201 right 0, only 305 right 1, p = 1.000
+
+== gemini-3.5-flash-lite | gsm8k | thinking minimal | trial
+trigger                     n  acc % fb acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+101 step by step           20   95.0     95.0        100     2.00       725   16.8         55       0
+201 plan (PS)              20   90.0     90.0        100     2.00       994   16.8         95       0
+305 detailed plan (PS+)    20   95.0     95.0        100     2.00      1246   16.8         95       0
+  McNemar 101 vs 201: 20 shared, only 101 right 1, only 201 right 0, p = 1.000
+    with fallback: only 101 right 1, only 201 right 0, p = 1.000
+  McNemar 101 vs 305: 20 shared, only 101 right 0, only 305 right 0, p = 1.000
+    with fallback: only 101 right 0, only 305 right 0, p = 1.000
+  McNemar 201 vs 305: 20 shared, only 201 right 0, only 305 right 1, p = 1.000
+    with fallback: only 201 right 0, only 305 right 1, p = 1.000
+
+== gemma-4-26b-a4b-it | aqua | thinking minimal | main
+trigger                     n  acc % fb acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+101 step by step          252   64.7     87.7        100     2.00      1411  171.0         98      79
+201 plan (PS)              73   72.6     90.4        100     2.00      1654  213.0        100      19
+305 detailed plan (PS+)     2   50.0    100.0        100     2.00      1770  203.2        100       1
+  McNemar 101 vs 201: 73 shared, only 101 right 2, only 201 right 5, p = 0.453
+    with fallback: only 101 right 1, only 201 right 0, p = 1.000
+  McNemar 101 vs 305: 2 shared, only 101 right 0, only 305 right 0, p = 1.000
+    with fallback: only 101 right 0, only 305 right 0, p = 1.000
+  McNemar 201 vs 305: 2 shared, only 201 right 0, only 305 right 0, p = 1.000
+    with fallback: only 201 right 0, only 305 right 0, p = 1.000
+
+== gemma-4-31b-it | gsm8k | thinking minimal | trial
+trigger                     n  acc % fb acc % 2nd call %  calls/q  tokens/q    s/q >256 tok %  no ans
+201 plan (PS)               4  100.0    100.0        100     2.00      1034  107.3        100       0
+305 detailed plan (PS+)     3  100.0    100.0        100     2.00      1259   38.4        100       0
+  McNemar 201 vs 305: 3 shared, only 201 right 0, only 305 right 0, p = 1.000
+    with fallback: only 201 right 0, only 305 right 0, p = 1.000

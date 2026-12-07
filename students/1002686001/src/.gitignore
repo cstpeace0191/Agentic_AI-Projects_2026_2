@@ -1,0 +1,4 @@
+train_work/
+train_work_quick/
+playbooks_quick.db
+*.db-journal

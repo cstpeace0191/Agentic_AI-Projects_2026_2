@@ -1,0 +1,1853 @@
+254 questions, 0 already done, 254 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: 124 calls used today (Pacific), cap 480
+[1/254] temp_0: pred=A gold=A OK via second_call
+[2/254] temp_1: pred=E gold=E OK via second_call
+[3/254] temp_2: pred=A gold=A OK via second_call
+[4/254] temp_3: pred=B gold=B OK via second_call
+[5/254] temp_4: pred=B gold=B OK via second_call
+[6/254] temp_5: pred=D gold=D OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[7/254] temp_6: pred=None gold=D wrong via second_call
+[8/254] temp_7: pred=C gold=C OK via second_call
+[9/254] temp_8: pred=None gold=E wrong via second_call
+[10/254] temp_9: pred=D gold=D OK via second_call
+[11/254] temp_10: pred=None gold=B wrong via second_call
+[12/254] temp_11: pred=A gold=A OK via second_call
+[13/254] temp_12: pred=C gold=C OK via second_call
+[14/254] temp_13: pred=D gold=D OK via second_call
+[15/254] temp_14: pred=C gold=C OK via second_call
+[16/254] temp_15: pred=A gold=A OK via second_call
+[17/254] temp_16: pred=None gold=A wrong via second_call
+[18/254] temp_17: pred=D gold=D OK via second_call
+[19/254] temp_18: pred=D gold=D OK via second_call
+[20/254] temp_19: pred=C gold=C OK via second_call
+[21/254] temp_20: pred=None gold=C wrong via second_call
+[22/254] temp_21: pred=A gold=A OK via second_call
+[23/254] temp_22: pred=E gold=E OK via second_call
+[24/254] temp_23: pred=None gold=A wrong via second_call
+[25/254] temp_24: pred=D gold=D OK via second_call
+[26/254] temp_25: pred=D gold=D OK via second_call
+[27/254] temp_26: pred=C gold=C OK via second_call
+[28/254] temp_27: pred=A gold=A OK via second_call
+[29/254] temp_28: pred=B gold=B OK via second_call
+[30/254] temp_29: pred=A gold=A OK via second_call
+[31/254] temp_30: pred=B gold=B OK via second_call
+[32/254] temp_31: pred=A gold=A OK via second_call
+[33/254] temp_32: pred=None gold=B wrong via second_call
+[34/254] temp_33: pred=B gold=B OK via second_call
+[35/254] temp_34: pred=B gold=B OK via second_call
+[36/254] temp_35: pred=A gold=A OK via second_call
+[37/254] temp_36: pred=D gold=D OK via second_call
+[38/254] temp_37: pred=A gold=A OK via second_call
+[39/254] temp_38: pred=D gold=D OK via second_call
+[40/254] temp_39: pred=A gold=A OK via second_call
+[41/254] temp_40: pred=A gold=A OK via second_call
+[42/254] temp_41: pred=A gold=A OK via second_call
+[43/254] temp_42: pred=C gold=C OK via second_call
+[44/254] temp_43: pred=A gold=A OK via second_call
+[45/254] temp_44: pred=B gold=B OK via second_call
+[46/254] temp_45: pred=B gold=B OK via second_call
+[47/254] temp_46: pred=E gold=E OK via second_call
+[48/254] temp_47: pred=A gold=A OK via second_call
+[49/254] temp_48: pred=None gold=D wrong via second_call
+[50/254] temp_49: pred=B gold=B OK via second_call
+[51/254] temp_50: pred=C gold=C OK via second_call
+[52/254] temp_51: pred=C gold=C OK via second_call
+[53/254] temp_52: pred=B gold=B OK via second_call
+[54/254] temp_53: pred=A gold=A OK via second_call
+[55/254] temp_54: pred=D gold=D OK via second_call
+[56/254] temp_55: pred=A gold=A OK via second_call
+[57/254] temp_56: pred=A gold=A OK via second_call
+[58/254] temp_57: pred=D gold=D OK via second_call
+[59/254] temp_58: pred=D gold=D OK via second_call
+[60/254] temp_59: pred=None gold=C wrong via second_call
+[61/254] temp_60: pred=E gold=E OK via second_call
+[62/254] temp_61: pred=None gold=D wrong via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[63/254] temp_62: pred=B gold=B OK via second_call
+[64/254] temp_63: pred=C gold=C OK via second_call
+[65/254] temp_64: pred=B gold=D wrong via second_call
+[66/254] temp_65: pred=C gold=C OK via second_call
+[67/254] temp_66: pred=None gold=C wrong via second_call
+[68/254] temp_67: pred=B gold=B OK via second_call
+[69/254] temp_68: pred=A gold=A OK via second_call
+[70/254] temp_69: pred=None gold=C wrong via second_call
+[71/254] temp_70: pred=C gold=C OK via second_call
+[72/254] temp_71: pred=A gold=A OK via second_call
+[73/254] temp_72: pred=B gold=B OK via second_call
+[74/254] temp_73: pred=B gold=B OK via second_call
+[75/254] temp_74: pred=E gold=E OK via second_call
+[76/254] temp_75: pred=C gold=C OK via second_call
+[77/254] temp_76: pred=E gold=E OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[78/254] temp_77: pred=None gold=B wrong via second_call
+[79/254] temp_78: pred=A gold=A OK via second_call
+[80/254] temp_79: pred=D gold=D OK via second_call
+[81/254] temp_80: pred=B gold=B OK via second_call
+[82/254] temp_81: pred=A gold=A OK via second_call
+[83/254] temp_82: pred=A gold=A OK via second_call
+[84/254] temp_83: pred=A gold=A OK via second_call
+[85/254] temp_84: pred=A gold=A OK via second_call
+[86/254] temp_85: pred=A gold=A OK via second_call
+[87/254] temp_86: pred=None gold=E wrong via second_call
+[88/254] temp_87: pred=B gold=B OK via second_call
+[89/254] temp_88: pred=B gold=B OK via second_call
+[90/254] temp_89: pred=B gold=B OK via second_call
+[91/254] temp_90: pred=B gold=B OK via second_call
+[92/254] temp_91: pred=B gold=B OK via second_call
+[93/254] temp_92: pred=A gold=A OK via second_call
+[94/254] temp_93: pred=D gold=D OK via second_call
+[95/254] temp_94: pred=A gold=A OK via second_call
+[96/254] temp_95: pred=None gold=A wrong via second_call
+[97/254] temp_96: pred=C gold=C OK via second_call
+[98/254] temp_97: pred=E gold=E OK via second_call
+[99/254] temp_98: pred=D gold=D OK via second_call
+[100/254] temp_99: pred=E gold=E OK via second_call
+[101/254] temp_100: pred=A gold=A OK via second_call
+[102/254] temp_101: pred=C gold=C OK via second_call
+[103/254] temp_102: pred=D gold=D OK via second_call
+[104/254] temp_103: pred=E gold=E OK via second_call
+[105/254] temp_104: pred=E gold=A wrong via second_call
+[106/254] temp_105: pred=B gold=B OK via second_call
+[107/254] temp_106: pred=None gold=D wrong via second_call
+[108/254] temp_107: pred=B gold=B OK via second_call
+[109/254] temp_108: pred=A gold=D wrong via second_call
+[110/254] temp_109: pred=B gold=B OK via second_call
+[111/254] temp_110: pred=A gold=A OK via second_call
+[112/254] temp_111: pred=D gold=D OK via second_call
+[113/254] temp_112: pred=None gold=C wrong via second_call
+[114/254] temp_113: pred=D gold=D OK via second_call
+[115/254] temp_114: pred=None gold=D wrong via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 360 s, try 4/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[116/254] temp_115: skipped after repeated server errors
+[117/254] temp_116: pred=None gold=B wrong via second_call
+[118/254] temp_117: pred=None gold=C wrong via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[119/254] temp_118: pred=None gold=A wrong via second_call
+[120/254] temp_119: pred=D gold=D OK via second_call
+[121/254] temp_120: pred=E gold=E OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+[122/254] temp_121: pred=B gold=B OK via second_call
+[123/254] temp_122: pred=A gold=A OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+[124/254] temp_123: pred=A gold=A OK via second_call
+[125/254] temp_124: pred=B gold=E wrong via second_call
+[126/254] temp_125: pred=None gold=A wrong via second_call
+[127/254] temp_126: pred=B gold=B OK via second_call
+[128/254] temp_127: pred=D gold=D OK via second_call
+[129/254] temp_128: pred=B gold=B OK via second_call
+[130/254] temp_129: pred=D gold=D OK via second_call
+[131/254] temp_130: pred=A gold=A OK via second_call
+[132/254] temp_131: pred=C gold=C OK via second_call
+[133/254] temp_132: pred=None gold=B wrong via second_call
+[134/254] temp_133: pred=E gold=E OK via second_call
+[135/254] temp_134: pred=C gold=C OK via second_call
+[136/254] temp_135: pred=D gold=D OK via second_call
+[137/254] temp_136: pred=C gold=C OK via second_call
+[138/254] temp_137: pred=E gold=E OK via second_call
+[139/254] temp_138: pred=C gold=C OK via second_call
+[140/254] temp_139: pred=None gold=E wrong via second_call
+[141/254] temp_140: pred=E gold=E OK via second_call
+[142/254] temp_141: pred=B gold=B OK via second_call
+[143/254] temp_142: pred=B gold=B OK via second_call
+[144/254] temp_143: pred=E gold=E OK via second_call
+[145/254] temp_144: pred=D gold=D OK via second_call
+[146/254] temp_145: pred=E gold=E OK via second_call
+[147/254] temp_146: pred=None gold=B wrong via second_call
+[148/254] temp_147: pred=A gold=A OK via second_call
+[149/254] temp_148: pred=A gold=A OK via second_call
+[150/254] temp_149: pred=D gold=D OK via second_call
+[151/254] temp_150: pred=B gold=B OK via second_call
+[152/254] temp_151: pred=E gold=E OK via second_call
+[153/254] temp_152: pred=E gold=C wrong via inline
+[154/254] temp_153: pred=D gold=D OK via second_call
+[155/254] temp_154: pred=C gold=C OK via second_call
+[156/254] temp_155: pred=E gold=E OK via second_call
+[157/254] temp_156: pred=D gold=D OK via second_call
+[158/254] temp_157: pred=None gold=D wrong via second_call
+[159/254] temp_158: pred=None gold=B wrong via second_call
+[160/254] temp_159: pred=B gold=C wrong via second_call
+[161/254] temp_160: pred=D gold=D OK via second_call
+[162/254] temp_161: pred=B gold=B OK via second_call
+[163/254] temp_162: pred=None gold=A wrong via second_call
+[164/254] temp_163: pred=D gold=D OK via second_call
+[165/254] temp_164: pred=None gold=C wrong via second_call
+[166/254] temp_165: pred=None gold=B wrong via second_call
+[167/254] temp_166: pred=C gold=C OK via second_call
+[168/254] temp_167: pred=A gold=A OK via second_call
+[169/254] temp_168: pred=A gold=A OK via second_call
+[170/254] temp_169: pred=A gold=A OK via second_call
+[171/254] temp_170: pred=E gold=E OK via second_call
+[172/254] temp_171: pred=E gold=E OK via second_call
+[173/254] temp_172: pred=None gold=E wrong via second_call
+[174/254] temp_173: pred=C gold=C OK via second_call
+[175/254] temp_174: pred=D gold=D OK via second_call
+[176/254] temp_175: pred=B gold=B OK via second_call
+[177/254] temp_176: pred=A gold=D wrong via second_call
+[178/254] temp_177: pred=D gold=D OK via second_call
+[179/254] temp_178: pred=C gold=C OK via second_call
+
+Stopped: daily cap: fewer than 2 calls left today; questions skipped on server errors: 1
+Calls this run: 355; minutes: 83.8
+File now holds 178 answers, accuracy 78.7%
+=== day start 2026-11-15T10:26:36Z
+254 questions, 178 already done, 76 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key2; calls today (Pacific) key1 479, key2 0; cap 480 per key
+[1/76] temp_115: pred=None gold=C wrong via second_call
+[2/76] temp_179: pred=B gold=B OK via second_call
+[3/76] temp_180: pred=D gold=D OK via second_call
+[4/76] temp_181: pred=A gold=A OK via second_call
+[5/76] temp_182: pred=A gold=A OK via second_call
+[6/76] temp_183: pred=D gold=D OK via second_call
+[7/76] temp_184: pred=None gold=D wrong via second_call
+[8/76] temp_185: pred=D gold=D OK via second_call
+[9/76] temp_186: pred=D gold=D OK via second_call
+[10/76] temp_187: pred=None gold=A wrong via second_call
+[11/76] temp_188: pred=C gold=D wrong via second_call
+[12/76] temp_189: pred=B gold=B OK via second_call
+[13/76] temp_190: pred=None gold=E wrong via second_call
+[14/76] temp_191: pred=None gold=B wrong via second_call
+[15/76] temp_192: pred=B gold=B OK via second_call
+[16/76] temp_193: pred=None gold=D wrong via second_call
+[17/76] temp_194: pred=B gold=B OK via second_call
+[18/76] temp_195: pred=A gold=A OK via second_call
+[19/76] temp_196: pred=B gold=B OK via second_call
+[20/76] temp_197: pred=C gold=C OK via second_call
+[21/76] temp_198: pred=None gold=C wrong via second_call
+[22/76] temp_199: pred=E gold=A wrong via second_call
+[23/76] temp_200: pred=B gold=B OK via second_call
+[24/76] temp_201: pred=C gold=C OK via second_call
+[25/76] temp_202: pred=B gold=B OK via second_call
+[26/76] temp_203: pred=C gold=C OK via second_call
+[27/76] temp_204: pred=None gold=C wrong via second_call
+[28/76] temp_205: pred=B gold=B OK via second_call
+[29/76] temp_206: pred=C gold=C OK via second_call
+[30/76] temp_207: pred=None gold=C wrong via second_call
+[31/76] temp_208: pred=E gold=E OK via second_call
+[32/76] temp_209: pred=C gold=C OK via second_call
+[33/76] temp_210: pred=E gold=E OK via second_call
+[34/76] temp_211: pred=None gold=A wrong via second_call
+[35/76] temp_212: pred=A gold=A OK via second_call
+[36/76] temp_213: pred=B gold=B OK via second_call
+[37/76] temp_214: pred=A gold=A OK via second_call
+[38/76] temp_215: pred=D gold=D OK via second_call
+[39/76] temp_216: pred=B gold=B OK via second_call
+[40/76] temp_217: pred=A gold=A OK via second_call
+[41/76] temp_218: pred=E gold=E OK via second_call
+[42/76] temp_219: pred=D gold=D OK via second_call
+[43/76] temp_220: pred=B gold=B OK via second_call
+[44/76] temp_221: pred=B gold=B OK via second_call
+[45/76] temp_222: pred=None gold=D wrong via second_call
+[46/76] temp_223: pred=E gold=E OK via second_call
+[47/76] temp_224: pred=C gold=C OK via second_call
+[48/76] temp_225: pred=B gold=B OK via second_call
+[49/76] temp_226: pred=A gold=A OK via second_call
+[50/76] temp_227: pred=A gold=A OK via second_call
+[51/76] temp_228: pred=None gold=B wrong via second_call
+[52/76] temp_229: pred=A gold=A OK via second_call
+[53/76] temp_230: pred=D gold=D OK via second_call
+[54/76] temp_231: pred=C gold=C OK via second_call
+[55/76] temp_232: pred=None gold=E wrong via second_call
+[56/76] temp_233: pred=A gold=A OK via second_call
+[57/76] temp_234: pred=None gold=B wrong via second_call
+[58/76] temp_235: pred=A gold=A OK via second_call
+[59/76] temp_236: pred=C gold=C OK via second_call
+[60/76] temp_237: pred=None gold=B wrong via second_call
+[61/76] temp_238: pred=None gold=C wrong via second_call
+[62/76] temp_239: pred=D gold=D OK via second_call
+[63/76] temp_240: pred=B gold=B OK via second_call
+[64/76] temp_241: pred=None gold=C wrong via second_call
+[65/76] temp_242: pred=A gold=A OK via second_call
+[66/76] temp_243: pred=D gold=D OK via second_call
+[67/76] temp_244: pred=C gold=C OK via second_call
+[68/76] temp_245: pred=B gold=E wrong via second_call
+[69/76] temp_246: pred=A gold=A OK via second_call
+[70/76] temp_247: pred=E gold=E OK via second_call
+[71/76] temp_248: pred=E gold=E OK via second_call
+[72/76] temp_249: pred=D gold=D OK via second_call
+[73/76] temp_250: pred=None gold=E wrong via second_call
+[74/76] temp_251: pred=A gold=A OK via second_call
+[75/76] temp_252: pred=B gold=B OK via second_call
+[76/76] temp_253: pred=A gold=A OK via second_call
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 152; minutes: 21.7
+File now holds 254 answers, accuracy 76.8%
+254 questions, 0 already done, 254 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key2; calls today (Pacific) key1 479, key2 152; cap 480 per key
+[1/254] temp_0: pred=A gold=A OK via second_call
+[2/254] temp_1: pred=None gold=E wrong via second_call
+[3/254] temp_2: pred=A gold=A OK via second_call
+[4/254] temp_3: pred=B gold=B OK via second_call
+[5/254] temp_4: pred=B gold=B OK via second_call
+[6/254] temp_5: pred=D gold=D OK via second_call
+[7/254] temp_6: pred=D gold=D OK via second_call
+[8/254] temp_7: pred=C gold=C OK via second_call
+[9/254] temp_8: pred=E gold=E OK via second_call
+[10/254] temp_9: pred=D gold=D OK via second_call
+[11/254] temp_10: pred=C gold=B wrong via second_call
+[12/254] temp_11: pred=A gold=A OK via second_call
+[13/254] temp_12: pred=C gold=C OK via second_call
+[14/254] temp_13: pred=D gold=D OK via second_call
+[15/254] temp_14: pred=None gold=C wrong via second_call
+[16/254] temp_15: pred=A gold=A OK via second_call
+[17/254] temp_16: pred=A gold=A OK via second_call
+[18/254] temp_17: pred=D gold=D OK via second_call
+[19/254] temp_18: pred=D gold=D OK via second_call
+[20/254] temp_19: pred=C gold=C OK via second_call
+[21/254] temp_20: pred=None gold=C wrong via second_call
+[22/254] temp_21: pred=A gold=A OK via second_call
+[23/254] temp_22: pred=E gold=E OK via second_call
+[24/254] temp_23: pred=None gold=A wrong via second_call
+[25/254] temp_24: pred=D gold=D OK via second_call
+[26/254] temp_25: pred=D gold=D OK via second_call
+[27/254] temp_26: pred=C gold=C OK via second_call
+[28/254] temp_27: pred=A gold=A OK via second_call
+[29/254] temp_28: pred=B gold=B OK via second_call
+[30/254] temp_29: pred=A gold=A OK via second_call
+[31/254] temp_30: pred=B gold=B OK via second_call
+[32/254] temp_31: pred=A gold=A OK via second_call
+[33/254] temp_32: pred=None gold=B wrong via second_call
+[34/254] temp_33: pred=B gold=B OK via second_call
+[35/254] temp_34: pred=B gold=B OK via second_call
+[36/254] temp_35: pred=A gold=A OK via second_call
+[37/254] temp_36: pred=D gold=D OK via second_call
+[38/254] temp_37: pred=A gold=A OK via second_call
+[39/254] temp_38: pred=D gold=D OK via second_call
+[40/254] temp_39: pred=A gold=A OK via second_call
+[41/254] temp_40: pred=A gold=A OK via second_call
+[42/254] temp_41: pred=B gold=A wrong via second_call
+[43/254] temp_42: pred=C gold=C OK via second_call
+[44/254] temp_43: pred=A gold=A OK via second_call
+[45/254] temp_44: pred=B gold=B OK via second_call
+[46/254] temp_45: pred=B gold=B OK via second_call
+[47/254] temp_46: pred=E gold=E OK via second_call
+[48/254] temp_47: pred=A gold=A OK via second_call
+[49/254] temp_48: pred=None gold=D wrong via second_call
+[50/254] temp_49: pred=B gold=B OK via second_call
+[51/254] temp_50: pred=C gold=C OK via second_call
+[52/254] temp_51: pred=C gold=C OK via second_call
+[53/254] temp_52: pred=B gold=B OK via second_call
+[54/254] temp_53: pred=A gold=A OK via second_call
+[55/254] temp_54: pred=D gold=D OK via second_call
+[56/254] temp_55: pred=A gold=A OK via second_call
+[57/254] temp_56: pred=A gold=A OK via second_call
+[58/254] temp_57: pred=D gold=D OK via second_call
+[59/254] temp_58: pred=D gold=D OK via second_call
+[60/254] temp_59: pred=None gold=C wrong via second_call
+[61/254] temp_60: pred=E gold=E OK via second_call
+[62/254] temp_61: pred=None gold=D wrong via second_call
+[63/254] temp_62: pred=B gold=B OK via second_call
+[64/254] temp_63: pred=C gold=C OK via second_call
+[65/254] temp_64: pred=B gold=D wrong via second_call
+[66/254] temp_65: pred=C gold=C OK via second_call
+[67/254] temp_66: pred=C gold=C OK via second_call
+[68/254] temp_67: pred=B gold=B OK via second_call
+[69/254] temp_68: pred=None gold=A wrong via second_call
+[70/254] temp_69: pred=None gold=C wrong via second_call
+[71/254] temp_70: pred=C gold=C OK via second_call
+[72/254] temp_71: pred=A gold=A OK via second_call
+[73/254] temp_72: pred=B gold=B OK via second_call
+[74/254] temp_73: pred=B gold=B OK via second_call
+[75/254] temp_74: pred=E gold=E OK via second_call
+[76/254] temp_75: pred=C gold=C OK via second_call
+[77/254] temp_76: pred=E gold=E OK via second_call
+[78/254] temp_77: pred=None gold=B wrong via second_call
+[79/254] temp_78: pred=A gold=A OK via second_call
+[80/254] temp_79: pred=D gold=D OK via second_call
+[81/254] temp_80: pred=B gold=B OK via second_call
+[82/254] temp_81: pred=A gold=A OK via second_call
+[83/254] temp_82: pred=A gold=A OK via second_call
+[84/254] temp_83: pred=A gold=A OK via second_call
+[85/254] temp_84: pred=A gold=A OK via second_call
+[86/254] temp_85: pred=None gold=A wrong via second_call
+[87/254] temp_86: pred=None gold=E wrong via second_call
+[88/254] temp_87: pred=B gold=B OK via second_call
+[89/254] temp_88: pred=B gold=B OK via second_call
+[90/254] temp_89: pred=B gold=B OK via second_call
+[91/254] temp_90: pred=B gold=B OK via second_call
+[92/254] temp_91: pred=B gold=B OK via second_call
+[93/254] temp_92: pred=A gold=A OK via second_call
+[94/254] temp_93: pred=D gold=D OK via second_call
+[95/254] temp_94: pred=A gold=A OK via second_call
+[96/254] temp_95: pred=None gold=A wrong via second_call
+[97/254] temp_96: pred=C gold=C OK via second_call
+[98/254] temp_97: pred=E gold=E OK via second_call
+[99/254] temp_98: pred=D gold=D OK via second_call
+[100/254] temp_99: pred=E gold=E OK via second_call
+[101/254] temp_100: pred=A gold=A OK via second_call
+[102/254] temp_101: pred=A gold=C wrong via second_call
+[103/254] temp_102: pred=D gold=D OK via second_call
+[104/254] temp_103: pred=E gold=E OK via second_call
+[105/254] temp_104: pred=E gold=A wrong via second_call
+[106/254] temp_105: pred=B gold=B OK via second_call
+[107/254] temp_106: pred=None gold=D wrong via second_call
+[108/254] temp_107: pred=B gold=B OK via second_call
+[109/254] temp_108: pred=A gold=D wrong via second_call
+[110/254] temp_109: pred=None gold=B wrong via second_call
+[111/254] temp_110: pred=A gold=A OK via second_call
+[112/254] temp_111: pred=D gold=D OK via second_call
+[113/254] temp_112: pred=None gold=C wrong via second_call
+[114/254] temp_113: pred=D gold=D OK via second_call
+[115/254] temp_114: pred=D gold=D OK via second_call
+[116/254] temp_115: pred=None gold=C wrong via second_call
+[117/254] temp_116: pred=None gold=B wrong via second_call
+[118/254] temp_117: pred=None gold=C wrong via second_call
+[119/254] temp_118: pred=A gold=A OK via second_call
+[120/254] temp_119: pred=D gold=D OK via second_call
+[121/254] temp_120: pred=E gold=E OK via second_call
+[122/254] temp_121: pred=B gold=B OK via second_call
+[123/254] temp_122: pred=None gold=A wrong via second_call
+[124/254] temp_123: pred=A gold=A OK via second_call
+[125/254] temp_124: pred=None gold=E wrong via second_call
+[126/254] temp_125: pred=None gold=A wrong via second_call
+[127/254] temp_126: pred=B gold=B OK via second_call
+[128/254] temp_127: pred=D gold=D OK via second_call
+[129/254] temp_128: pred=B gold=B OK via second_call
+[130/254] temp_129: pred=D gold=D OK via second_call
+[131/254] temp_130: pred=A gold=A OK via second_call
+[132/254] temp_131: pred=C gold=C OK via second_call
+[133/254] temp_132: pred=B gold=B OK via second_call
+[134/254] temp_133: pred=E gold=E OK via second_call
+[135/254] temp_134: pred=C gold=C OK via second_call
+[136/254] temp_135: pred=D gold=D OK via second_call
+[137/254] temp_136: pred=C gold=C OK via second_call
+[138/254] temp_137: pred=E gold=E OK via second_call
+[139/254] temp_138: pred=C gold=C OK via second_call
+[140/254] temp_139: pred=None gold=E wrong via second_call
+[141/254] temp_140: pred=E gold=E OK via second_call
+[142/254] temp_141: pred=B gold=B OK via second_call
+[143/254] temp_142: pred=B gold=B OK via second_call
+[144/254] temp_143: pred=E gold=E OK via second_call
+[145/254] temp_144: pred=D gold=D OK via second_call
+[146/254] temp_145: pred=E gold=E OK via second_call
+[147/254] temp_146: pred=None gold=B wrong via second_call
+[148/254] temp_147: pred=None gold=A wrong via second_call
+[149/254] temp_148: pred=A gold=A OK via second_call
+[150/254] temp_149: pred=D gold=D OK via second_call
+[151/254] temp_150: pred=B gold=B OK via second_call
+[152/254] temp_151: pred=E gold=E OK via second_call
+[153/254] temp_152: pred=None gold=C wrong via second_call
+[154/254] temp_153: pred=D gold=D OK via second_call
+[155/254] temp_154: pred=C gold=C OK via second_call
+[156/254] temp_155: pred=None gold=E wrong via second_call
+[157/254] temp_156: pred=None gold=D wrong via second_call
+[158/254] temp_157: pred=D gold=D OK via second_call
+[159/254] temp_158: pred=None gold=B wrong via second_call
+[160/254] temp_159: pred=None gold=C wrong via second_call
+[161/254] temp_160: pred=None gold=D wrong via second_call
+[162/254] temp_161: pred=B gold=B OK via second_call
+[163/254] temp_162: pred=None gold=A wrong via second_call
+[164/254] temp_163: pred=D gold=D OK via second_call
+
+Stopped: daily cap: fewer than 2 calls left today on every key; questions skipped on server errors: 0
+Resume after 2026-11-16 18:00 KST (01:00 Pacific; quota resets at midnight Pacific, plus 1 h margin)
+Calls this run: 328; minutes: 48.1
+File now holds 164 answers, accuracy 76.2%
+gemini-3.5-flash-lite: every key has reached its daily cap or a quota error today; resume after 2026-11-16 18:00 KST
+=== stopped for today
+=== day start 2026-11-16T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 164 already done, 90 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+[1/90] temp_164: pred=None gold=C wrong via second_call
+[2/90] temp_165: pred=E gold=B wrong via second_call
+[3/90] temp_166: pred=C gold=C OK via second_call
+[4/90] temp_167: pred=A gold=A OK via second_call
+[5/90] temp_168: pred=A gold=A OK via second_call
+[6/90] temp_169: pred=None gold=A wrong via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[7/90] temp_170: pred=E gold=E OK via second_call
+[8/90] temp_171: pred=E gold=E OK via second_call
+[9/90] temp_172: pred=None gold=E wrong via second_call
+[10/90] temp_173: pred=None gold=C wrong via second_call
+[11/90] temp_174: pred=D gold=D OK via second_call
+[12/90] temp_175: pred=B gold=B OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 360 s, try 4/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+[13/90] temp_176: skipped after repeated server errors
+[14/90] temp_177: pred=D gold=D OK via second_call
+[15/90] temp_178: pred=C gold=C OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+[16/90] temp_179: pred=B gold=B OK via second_call
+[17/90] temp_180: pred=D gold=D OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[18/90] temp_181: pred=A gold=A OK via second_call
+[19/90] temp_182: pred=A gold=A OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+[20/90] temp_183: pred=D gold=D OK via second_call
+[21/90] temp_184: pred=None gold=D wrong via second_call
+[22/90] temp_185: pred=D gold=D OK via second_call
+[23/90] temp_186: pred=D gold=D OK via second_call
+[24/90] temp_187: pred=None gold=A wrong via second_call
+[25/90] temp_188: pred=None gold=D wrong via second_call
+[26/90] temp_189: pred=B gold=B OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[27/90] temp_190: pred=None gold=E wrong via second_call
+[28/90] temp_191: pred=B gold=B OK via second_call
+[29/90] temp_192: pred=B gold=B OK via second_call
+[30/90] temp_193: pred=None gold=D wrong via second_call
+[31/90] temp_194: pred=B gold=B OK via second_call
+[32/90] temp_195: pred=A gold=A OK via second_call
+[33/90] temp_196: pred=B gold=B OK via second_call
+[34/90] temp_197: pred=C gold=C OK via second_call
+[35/90] temp_198: pred=None gold=C wrong via second_call
+[36/90] temp_199: pred=None gold=A wrong via second_call
+[37/90] temp_200: pred=B gold=B OK via second_call
+[38/90] temp_201: pred=C gold=C OK via second_call
+[39/90] temp_202: pred=B gold=B OK via second_call
+[40/90] temp_203: pred=C gold=C OK via second_call
+[41/90] temp_204: pred=C gold=C OK via second_call
+[42/90] temp_205: pred=B gold=B OK via second_call
+[43/90] temp_206: pred=C gold=C OK via second_call
+[44/90] temp_207: pred=None gold=C wrong via second_call
+[45/90] temp_208: pred=E gold=E OK via second_call
+[46/90] temp_209: pred=C gold=C OK via second_call
+[47/90] temp_210: pred=E gold=E OK via second_call
+[48/90] temp_211: pred=A gold=A OK via second_call
+[49/90] temp_212: pred=A gold=A OK via second_call
+[50/90] temp_213: pred=B gold=B OK via second_call
+[51/90] temp_214: pred=A gold=A OK via second_call
+[52/90] temp_215: pred=D gold=D OK via second_call
+[53/90] temp_216: pred=B gold=B OK via second_call
+[54/90] temp_217: pred=A gold=A OK via second_call
+[55/90] temp_218: pred=None gold=E wrong via second_call
+[56/90] temp_219: pred=None gold=D wrong via second_call
+[57/90] temp_220: pred=B gold=B OK via second_call
+[58/90] temp_221: pred=B gold=B OK via second_call
+[59/90] temp_222: pred=D gold=D OK via second_call
+[60/90] temp_223: pred=E gold=E OK via second_call
+[61/90] temp_224: pred=C gold=C OK via second_call
+[62/90] temp_225: pred=B gold=B OK via second_call
+[63/90] temp_226: pred=A gold=A OK via second_call
+[64/90] temp_227: pred=A gold=A OK via second_call
+[65/90] temp_228: pred=None gold=B wrong via second_call
+[66/90] temp_229: pred=A gold=A OK via second_call
+[67/90] temp_230: pred=D gold=D OK via second_call
+[68/90] temp_231: pred=C gold=C OK via second_call
+[69/90] temp_232: pred=None gold=E wrong via second_call
+[70/90] temp_233: pred=None gold=A wrong via second_call
+[71/90] temp_234: pred=None gold=B wrong via second_call
+[72/90] temp_235: pred=A gold=A OK via second_call
+[73/90] temp_236: pred=C gold=C OK via second_call
+[74/90] temp_237: pred=None gold=B wrong via second_call
+[75/90] temp_238: pred=None gold=C wrong via second_call
+[76/90] temp_239: pred=D gold=D OK via second_call
+[77/90] temp_240: pred=B gold=B OK via second_call
+[78/90] temp_241: pred=None gold=C wrong via second_call
+[79/90] temp_242: pred=A gold=A OK via second_call
+[80/90] temp_243: pred=D gold=D OK via second_call
+[81/90] temp_244: pred=C gold=C OK via second_call
+[82/90] temp_245: pred=B gold=E wrong via second_call
+[83/90] temp_246: pred=A gold=A OK via second_call
+[84/90] temp_247: pred=E gold=E OK via second_call
+[85/90] temp_248: pred=E gold=E OK via second_call
+[86/90] temp_249: pred=D gold=D OK via second_call
+[87/90] temp_250: pred=None gold=E wrong via second_call
+[88/90] temp_251: pred=A gold=A OK via second_call
+[89/90] temp_252: pred=B gold=B OK via second_call
+[90/90] temp_253: pred=A gold=A OK via second_call
+
+Stopped: finished; questions skipped on server errors: 1
+Calls this run: 178; minutes: 57.4
+File now holds 253 answers, accuracy 75.1%
+254 questions, 0 already done, 254 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 178, key2 0; cap 480 per key
+[1/254] temp_0: pred=A gold=A OK via second_call
+[2/254] temp_1: pred=None gold=E wrong via second_call
+[3/254] temp_2: pred=None gold=A wrong via second_call
+[4/254] temp_3: pred=None gold=B wrong via second_call
+[5/254] temp_4: pred=B gold=B OK via second_call
+[6/254] temp_5: pred=D gold=D OK via second_call
+[7/254] temp_6: pred=D gold=D OK via second_call
+[8/254] temp_7: pred=C gold=C OK via second_call
+[9/254] temp_8: pred=E gold=E OK via second_call
+[10/254] temp_9: pred=D gold=D OK via second_call
+[11/254] temp_10: pred=C gold=B wrong via second_call
+[12/254] temp_11: pred=A gold=A OK via second_call
+[13/254] temp_12: pred=C gold=C OK via second_call
+[14/254] temp_13: pred=D gold=D OK via second_call
+[15/254] temp_14: pred=None gold=C wrong via second_call
+[16/254] temp_15: pred=A gold=A OK via second_call
+[17/254] temp_16: pred=A gold=A OK via second_call
+[18/254] temp_17: pred=D gold=D OK via second_call
+[19/254] temp_18: pred=D gold=D OK via second_call
+[20/254] temp_19: pred=C gold=C OK via second_call
+[21/254] temp_20: pred=None gold=C wrong via second_call
+[22/254] temp_21: pred=A gold=A OK via second_call
+[23/254] temp_22: pred=E gold=E OK via second_call
+[24/254] temp_23: pred=A gold=A OK via second_call
+[25/254] temp_24: pred=D gold=D OK via second_call
+[26/254] temp_25: pred=D gold=D OK via second_call
+[27/254] temp_26: pred=C gold=C OK via second_call
+[28/254] temp_27: pred=A gold=A OK via second_call
+[29/254] temp_28: pred=B gold=B OK via second_call
+[30/254] temp_29: pred=A gold=A OK via second_call
+[31/254] temp_30: pred=B gold=B OK via second_call
+[32/254] temp_31: pred=A gold=A OK via second_call
+[33/254] temp_32: pred=None gold=B wrong via second_call
+[34/254] temp_33: pred=B gold=B OK via second_call
+[35/254] temp_34: pred=B gold=B OK via second_call
+[36/254] temp_35: pred=A gold=A OK via second_call
+[37/254] temp_36: pred=D gold=D OK via second_call
+[38/254] temp_37: pred=A gold=A OK via second_call
+[39/254] temp_38: pred=D gold=D OK via second_call
+[40/254] temp_39: pred=A gold=A OK via second_call
+[41/254] temp_40: pred=A gold=A OK via second_call
+[42/254] temp_41: pred=None gold=A wrong via second_call
+[43/254] temp_42: pred=C gold=C OK via second_call
+[44/254] temp_43: pred=A gold=A OK via second_call
+[45/254] temp_44: pred=B gold=B OK via second_call
+[46/254] temp_45: pred=B gold=B OK via second_call
+[47/254] temp_46: pred=E gold=E OK via second_call
+[48/254] temp_47: pred=A gold=A OK via second_call
+[49/254] temp_48: pred=None gold=D wrong via second_call
+[50/254] temp_49: pred=B gold=B OK via second_call
+[51/254] temp_50: pred=C gold=C OK via second_call
+[52/254] temp_51: pred=C gold=C OK via second_call
+[53/254] temp_52: pred=None gold=B wrong via second_call
+[54/254] temp_53: pred=A gold=A OK via second_call
+[55/254] temp_54: pred=D gold=D OK via second_call
+[56/254] temp_55: pred=A gold=A OK via second_call
+[57/254] temp_56: pred=A gold=A OK via second_call
+[58/254] temp_57: pred=D gold=D OK via second_call
+[59/254] temp_58: pred=D gold=D OK via second_call
+[60/254] temp_59: pred=None gold=C wrong via second_call
+[61/254] temp_60: pred=E gold=E OK via second_call
+[62/254] temp_61: pred=None gold=D wrong via second_call
+[63/254] temp_62: pred=B gold=B OK via second_call
+[64/254] temp_63: pred=C gold=C OK via second_call
+[65/254] temp_64: pred=B gold=D wrong via second_call
+[66/254] temp_65: pred=C gold=C OK via second_call
+[67/254] temp_66: pred=None gold=C wrong via second_call
+[68/254] temp_67: pred=B gold=B OK via second_call
+[69/254] temp_68: pred=A gold=A OK via second_call
+[70/254] temp_69: pred=None gold=C wrong via second_call
+[71/254] temp_70: pred=C gold=C OK via second_call
+[72/254] temp_71: pred=A gold=A OK via second_call
+[73/254] temp_72: pred=B gold=B OK via second_call
+[74/254] temp_73: pred=B gold=B OK via second_call
+[75/254] temp_74: pred=E gold=E OK via second_call
+[76/254] temp_75: pred=C gold=C OK via second_call
+[77/254] temp_76: pred=E gold=E OK via second_call
+[78/254] temp_77: pred=A gold=B wrong via second_call
+[79/254] temp_78: pred=A gold=A OK via second_call
+[80/254] temp_79: pred=D gold=D OK via second_call
+[81/254] temp_80: pred=B gold=B OK via second_call
+[82/254] temp_81: pred=A gold=A OK via second_call
+[83/254] temp_82: pred=None gold=A wrong via second_call
+[84/254] temp_83: pred=A gold=A OK via second_call
+[85/254] temp_84: pred=A gold=A OK via second_call
+[86/254] temp_85: pred=A gold=A OK via second_call
+[87/254] temp_86: pred=None gold=E wrong via second_call
+[88/254] temp_87: pred=B gold=B OK via second_call
+[89/254] temp_88: pred=B gold=B OK via second_call
+[90/254] temp_89: pred=B gold=B OK via second_call
+[91/254] temp_90: pred=B gold=B OK via second_call
+[92/254] temp_91: pred=B gold=B OK via second_call
+[93/254] temp_92: pred=A gold=A OK via second_call
+[94/254] temp_93: pred=D gold=D OK via second_call
+[95/254] temp_94: pred=A gold=A OK via second_call
+[96/254] temp_95: pred=A gold=A OK via second_call
+[97/254] temp_96: pred=C gold=C OK via second_call
+[98/254] temp_97: pred=E gold=E OK via second_call
+[99/254] temp_98: pred=D gold=D OK via second_call
+[100/254] temp_99: pred=E gold=E OK via second_call
+[101/254] temp_100: pred=A gold=A OK via second_call
+[102/254] temp_101: pred=C gold=C OK via second_call
+[103/254] temp_102: pred=D gold=D OK via second_call
+[104/254] temp_103: pred=E gold=E OK via second_call
+[105/254] temp_104: pred=E gold=A wrong via second_call
+[106/254] temp_105: pred=B gold=B OK via second_call
+[107/254] temp_106: pred=None gold=D wrong via second_call
+[108/254] temp_107: pred=B gold=B OK via second_call
+[109/254] temp_108: pred=A gold=D wrong via second_call
+[110/254] temp_109: pred=None gold=B wrong via second_call
+[111/254] temp_110: pred=A gold=A OK via second_call
+[112/254] temp_111: pred=D gold=D OK via second_call
+[113/254] temp_112: pred=None gold=C wrong via second_call
+[114/254] temp_113: pred=None gold=D wrong via second_call
+[115/254] temp_114: pred=None gold=D wrong via second_call
+[116/254] temp_115: pred=None gold=C wrong via second_call
+[117/254] temp_116: pred=None gold=B wrong via second_call
+[118/254] temp_117: pred=None gold=C wrong via second_call
+[119/254] temp_118: pred=None gold=A wrong via second_call
+[120/254] temp_119: pred=D gold=D OK via second_call
+[121/254] temp_120: pred=E gold=E OK via second_call
+[122/254] temp_121: pred=B gold=B OK via second_call
+[123/254] temp_122: pred=A gold=A OK via second_call
+[124/254] temp_123: pred=A gold=A OK via second_call
+[125/254] temp_124: pred=None gold=E wrong via second_call
+[126/254] temp_125: pred=None gold=A wrong via second_call
+[127/254] temp_126: pred=B gold=B OK via second_call
+[128/254] temp_127: pred=D gold=D OK via second_call
+[129/254] temp_128: pred=B gold=B OK via second_call
+[130/254] temp_129: pred=D gold=D OK via second_call
+[131/254] temp_130: pred=A gold=A OK via second_call
+[132/254] temp_131: pred=C gold=C OK via second_call
+[133/254] temp_132: pred=None gold=B wrong via second_call
+[134/254] temp_133: pred=E gold=E OK via second_call
+[135/254] temp_134: pred=C gold=C OK via second_call
+[136/254] temp_135: pred=D gold=D OK via second_call
+[137/254] temp_136: pred=C gold=C OK via second_call
+[138/254] temp_137: pred=E gold=E OK via second_call
+[139/254] temp_138: pred=C gold=C OK via second_call
+[140/254] temp_139: pred=None gold=E wrong via second_call
+[141/254] temp_140: pred=E gold=E OK via second_call
+[142/254] temp_141: pred=B gold=B OK via second_call
+[143/254] temp_142: pred=B gold=B OK via second_call
+[144/254] temp_143: pred=E gold=E OK via second_call
+[145/254] temp_144: pred=D gold=D OK via second_call
+[146/254] temp_145: pred=E gold=E OK via second_call
+[147/254] temp_146: pred=None gold=B wrong via second_call
+[148/254] temp_147: pred=A gold=A OK via second_call
+[149/254] temp_148: pred=A gold=A OK via second_call
+[150/254] temp_149: pred=None gold=D wrong via second_call
+[151/254] temp_150: pred=B gold=B OK via second_call
+  key1 reached its daily cap; switching to key2
+[152/254] temp_151: pred=None gold=E wrong via second_call
+[153/254] temp_152: pred=None gold=C wrong via second_call
+[154/254] temp_153: pred=D gold=D OK via second_call
+[155/254] temp_154: pred=C gold=C OK via second_call
+[156/254] temp_155: pred=E gold=E OK via second_call
+[157/254] temp_156: pred=D gold=D OK via second_call
+[158/254] temp_157: pred=None gold=D wrong via second_call
+[159/254] temp_158: pred=B gold=B OK via second_call
+[160/254] temp_159: pred=None gold=C wrong via second_call
+[161/254] temp_160: pred=None gold=D wrong via second_call
+[162/254] temp_161: pred=B gold=B OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[163/254] temp_162: pred=None gold=A wrong via second_call
+[164/254] temp_163: pred=D gold=D OK via second_call
+[165/254] temp_164: pred=None gold=C wrong via second_call
+[166/254] temp_165: pred=None gold=B wrong via second_call
+[167/254] temp_166: pred=C gold=C OK via second_call
+[168/254] temp_167: pred=A gold=A OK via second_call
+[169/254] temp_168: pred=A gold=A OK via second_call
+[170/254] temp_169: pred=None gold=A wrong via second_call
+[171/254] temp_170: pred=E gold=E OK via second_call
+[172/254] temp_171: pred=E gold=E OK via second_call
+[173/254] temp_172: pred=None gold=E wrong via second_call
+[174/254] temp_173: pred=C gold=C OK via second_call
+[175/254] temp_174: pred=D gold=D OK via second_call
+[176/254] temp_175: pred=None gold=B wrong via second_call
+[177/254] temp_176: pred=None gold=D wrong via second_call
+[178/254] temp_177: pred=D gold=D OK via second_call
+[179/254] temp_178: pred=C gold=C OK via second_call
+[180/254] temp_179: pred=B gold=B OK via second_call
+[181/254] temp_180: pred=D gold=D OK via second_call
+[182/254] temp_181: pred=None gold=A wrong via second_call
+[183/254] temp_182: pred=None gold=A wrong via second_call
+[184/254] temp_183: pred=D gold=D OK via second_call
+[185/254] temp_184: pred=None gold=D wrong via second_call
+[186/254] temp_185: pred=D gold=D OK via second_call
+[187/254] temp_186: pred=D gold=D OK via second_call
+[188/254] temp_187: pred=None gold=A wrong via second_call
+[189/254] temp_188: pred=None gold=D wrong via second_call
+[190/254] temp_189: pred=B gold=B OK via second_call
+[191/254] temp_190: pred=None gold=E wrong via second_call
+[192/254] temp_191: pred=B gold=B OK via second_call
+[193/254] temp_192: pred=B gold=B OK via second_call
+[194/254] temp_193: pred=None gold=D wrong via second_call
+[195/254] temp_194: pred=B gold=B OK via second_call
+[196/254] temp_195: pred=A gold=A OK via second_call
+[197/254] temp_196: pred=B gold=B OK via second_call
+[198/254] temp_197: pred=C gold=C OK via second_call
+[199/254] temp_198: pred=None gold=C wrong via second_call
+[200/254] temp_199: pred=None gold=A wrong via second_call
+[201/254] temp_200: pred=B gold=B OK via second_call
+[202/254] temp_201: pred=C gold=C OK via second_call
+[203/254] temp_202: pred=B gold=B OK via second_call
+[204/254] temp_203: pred=C gold=C OK via second_call
+[205/254] temp_204: pred=C gold=C OK via second_call
+[206/254] temp_205: pred=B gold=B OK via second_call
+[207/254] temp_206: pred=C gold=C OK via second_call
+[208/254] temp_207: pred=None gold=C wrong via second_call
+[209/254] temp_208: pred=E gold=E OK via second_call
+[210/254] temp_209: pred=C gold=C OK via second_call
+[211/254] temp_210: pred=E gold=E OK via second_call
+[212/254] temp_211: pred=A gold=A OK via second_call
+[213/254] temp_212: pred=A gold=A OK via second_call
+[214/254] temp_213: pred=None gold=B wrong via second_call
+[215/254] temp_214: pred=A gold=A OK via second_call
+[216/254] temp_215: pred=D gold=D OK via second_call
+[217/254] temp_216: pred=B gold=B OK via second_call
+[218/254] temp_217: pred=A gold=A OK via second_call
+[219/254] temp_218: pred=E gold=E OK via second_call
+[220/254] temp_219: pred=D gold=D OK via second_call
+[221/254] temp_220: pred=B gold=B OK via second_call
+[222/254] temp_221: pred=B gold=B OK via second_call
+[223/254] temp_222: pred=None gold=D wrong via second_call
+[224/254] temp_223: pred=E gold=E OK via second_call
+[225/254] temp_224: pred=C gold=C OK via second_call
+[226/254] temp_225: pred=B gold=B OK via second_call
+[227/254] temp_226: pred=A gold=A OK via second_call
+[228/254] temp_227: pred=None gold=A wrong via second_call
+[229/254] temp_228: pred=C gold=B wrong via second_call
+[230/254] temp_229: pred=A gold=A OK via second_call
+[231/254] temp_230: pred=D gold=D OK via second_call
+[232/254] temp_231: pred=C gold=C OK via second_call
+[233/254] temp_232: pred=None gold=E wrong via second_call
+[234/254] temp_233: pred=A gold=A OK via second_call
+[235/254] temp_234: pred=None gold=B wrong via second_call
+[236/254] temp_235: pred=A gold=A OK via second_call
+[237/254] temp_236: pred=None gold=C wrong via second_call
+[238/254] temp_237: pred=None gold=B wrong via second_call
+[239/254] temp_238: pred=None gold=C wrong via second_call
+[240/254] temp_239: pred=None gold=D wrong via second_call
+[241/254] temp_240: pred=B gold=B OK via second_call
+[242/254] temp_241: pred=C gold=C OK via second_call
+[243/254] temp_242: pred=A gold=A OK via second_call
+[244/254] temp_243: pred=D gold=D OK via second_call
+[245/254] temp_244: pred=C gold=C OK via second_call
+[246/254] temp_245: pred=B gold=E wrong via second_call
+[247/254] temp_246: pred=A gold=A OK via second_call
+[248/254] temp_247: pred=E gold=E OK via second_call
+[249/254] temp_248: pred=None gold=E wrong via second_call
+[250/254] temp_249: pred=D gold=D OK via second_call
+[251/254] temp_250: pred=None gold=E wrong via second_call
+[252/254] temp_251: pred=A gold=A OK via second_call
+[253/254] temp_252: pred=B gold=B OK via second_call
+[254/254] temp_253: pred=A gold=A OK via second_call
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 508; minutes: 74.8
+File now holds 254 answers, accuracy 72.4%
+100 questions, 20 already done, 80 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key2; calls today (Pacific) key1 480, key2 206; cap 480 per key
+[1/80] temp_18: pred=7.0 gold=7.0 OK via second_call
+[2/80] temp_23: pred=8.0 gold=8.0 OK via second_call
+[3/80] temp_50: pred=294.0 gold=294.0 OK via second_call
+[4/80] temp_51: pred=5.0 gold=5.0 OK via second_call
+[5/80] temp_67: pred=595.0 gold=595.0 OK via second_call
+[6/80] temp_100: pred=175.0 gold=175.0 OK via second_call
+[7/80] temp_156: pred=1400.0 gold=1400.0 OK via second_call
+[8/80] temp_183: pred=2.0 gold=2.0 OK via second_call
+[9/80] temp_185: pred=30.0 gold=30.0 OK via second_call
+[10/80] temp_200: pred=55.0 gold=55.0 OK via second_call
+[11/80] temp_238: pred=68.0 gold=68.0 OK via second_call
+[12/80] temp_249: pred=5600.0 gold=5600.0 OK via second_call
+[13/80] temp_264: pred=400.0 gold=400.0 OK via second_call
+[14/80] temp_288: pred=3.0 gold=3.0 OK via second_call
+[15/80] temp_291: pred=2.0 gold=2.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 240 s, try 3/4
+[16/80] temp_306: pred=5.0 gold=10.0 wrong via second_call
+[17/80] temp_414: pred=56.0 gold=56.0 OK via second_call
+[18/80] temp_430: pred=132.0 gold=132.0 OK via second_call
+[19/80] temp_459: pred=2.0 gold=2.0 OK via second_call
+[20/80] temp_468: pred=120.0 gold=120.0 OK via second_call
+[21/80] temp_514: pred=90000.0 gold=90000.0 OK via second_call
+[22/80] temp_515: pred=288.0 gold=160.0 wrong via second_call
+[23/80] temp_529: pred=11.0 gold=11.0 OK via second_call
+[24/80] temp_550: pred=27.0 gold=27.0 OK via second_call
+[25/80] temp_588: pred=52.0 gold=52.0 OK via second_call
+[26/80] temp_589: pred=15.0 gold=15.0 OK via second_call
+[27/80] temp_598: pred=69.0 gold=69.0 OK via second_call
+[28/80] temp_602: pred=5.0 gold=5.0 OK via second_call
+[29/80] temp_630: pred=10.0 gold=10.0 OK via second_call
+[30/80] temp_632: pred=45.0 gold=45.0 OK via second_call
+[31/80] temp_643: pred=840.0 gold=840.0 OK via second_call
+[32/80] temp_697: pred=27.0 gold=27.0 OK via second_call
+[33/80] temp_712: pred=14.0 gold=14.0 OK via second_call
+[34/80] temp_730: pred=8.0 gold=8.0 OK via second_call
+[35/80] temp_744: pred=4.0 gold=4.0 OK via second_call
+[36/80] temp_755: pred=7.0 gold=7.0 OK via second_call
+[37/80] temp_770: pred=4.0 gold=4.0 OK via second_call
+[38/80] temp_813: pred=7.0 gold=7.0 OK via second_call
+[39/80] temp_815: pred=4.0 gold=4.0 OK via second_call
+[40/80] temp_816: pred=4500.0 gold=4500.0 OK via second_call
+[41/80] temp_823: pred=18.0 gold=14.0 wrong via second_call
+[42/80] temp_860: pred=3.0 gold=3.0 OK via second_call
+[43/80] temp_864: pred=80.0 gold=80.0 OK via second_call
+[44/80] temp_871: pred=48.0 gold=48.0 OK via second_call
+[45/80] temp_879: pred=575.0 gold=575.0 OK via second_call
+[46/80] temp_886: pred=20.0 gold=20.0 OK via second_call
+[47/80] temp_920: pred=47.0 gold=47.0 OK via second_call
+[48/80] temp_935: pred=64800.0 gold=64800.0 OK via second_call
+[49/80] temp_936: pred=250.0 gold=250.0 OK via second_call
+[50/80] temp_938: pred=4.0 gold=4.0 OK via second_call
+[51/80] temp_944: pred=34.0 gold=34.0 OK via second_call
+[52/80] temp_961: pred=225.0 gold=225.0 OK via second_call
+[53/80] temp_962: pred=600.0 gold=1000.0 wrong via second_call
+[54/80] temp_980: pred=90.0 gold=90.0 OK via second_call
+[55/80] temp_981: pred=7.0 gold=7.0 OK via second_call
+[56/80] temp_987: pred=3.0 gold=3.0 OK via second_call
+[57/80] temp_1004: pred=8.0 gold=8.0 OK via second_call
+[58/80] temp_1020: pred=22.0 gold=22.0 OK via second_call
+[59/80] temp_1027: pred=12.0 gold=12.0 OK via second_call
+[60/80] temp_1037: pred=10.0 gold=10.0 OK via second_call
+[61/80] temp_1050: pred=655.0 gold=655.0 OK via second_call
+[62/80] temp_1051: pred=15.0 gold=15.0 OK via second_call
+[63/80] temp_1060: pred=31.0 gold=31.0 OK via second_call
+[64/80] temp_1071: pred=251.0 gold=251.0 OK via second_call
+[65/80] temp_1074: pred=750.0 gold=750.0 OK via second_call
+[66/80] temp_1101: pred=16.0 gold=16.0 OK via second_call
+[67/80] temp_1117: pred=9.0 gold=9.0 OK via second_call
+[68/80] temp_1122: pred=18.0 gold=18.0 OK via second_call
+[69/80] temp_1135: pred=32.0 gold=32.0 OK via second_call
+[70/80] temp_1141: pred=20.0 gold=20.0 OK via second_call
+[71/80] temp_1146: pred=16.0 gold=16.0 OK via second_call
+[72/80] temp_1155: pred=13.0 gold=13.0 OK via second_call
+[73/80] temp_1178: pred=17.0 gold=17.0 OK via second_call
+[74/80] temp_1182: pred=1800.0 gold=1800.0 OK via second_call
+[75/80] temp_1199: pred=2.0 gold=2.0 OK via second_call
+[76/80] temp_1223: pred=8.0 gold=8.0 OK via second_call
+[77/80] temp_1229: pred=36.0 gold=36.0 OK via second_call
+[78/80] temp_1274: pred=38.0 gold=38.0 OK via second_call
+[79/80] temp_1283: pred=60.0 gold=60.0 OK via second_call
+[80/80] temp_1306: pred=2.0 gold=2.0 OK via second_call
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 160; minutes: 28.9
+File now holds 100 answers, accuracy 95.0%
+100 questions, 20 already done, 80 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key2; calls today (Pacific) key1 480, key2 366; cap 480 per key
+[1/80] temp_18: pred=7.0 gold=7.0 OK via second_call
+[2/80] temp_23: pred=8.0 gold=8.0 OK via second_call
+[3/80] temp_50: pred=294.0 gold=294.0 OK via second_call
+[4/80] temp_51: pred=5.0 gold=5.0 OK via second_call
+[5/80] temp_67: pred=595.0 gold=595.0 OK via second_call
+[6/80] temp_100: pred=175.0 gold=175.0 OK via second_call
+[7/80] temp_156: pred=1400.0 gold=1400.0 OK via second_call
+[8/80] temp_183: pred=2.0 gold=2.0 OK via second_call
+[9/80] temp_185: pred=30.0 gold=30.0 OK via second_call
+[10/80] temp_200: pred=55.0 gold=55.0 OK via second_call
+[11/80] temp_238: pred=68.0 gold=68.0 OK via second_call
+[12/80] temp_249: pred=5600.0 gold=5600.0 OK via second_call
+[13/80] temp_264: pred=400.0 gold=400.0 OK via second_call
+[14/80] temp_288: pred=3.0 gold=3.0 OK via second_call
+[15/80] temp_291: pred=2.0 gold=2.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[16/80] temp_306: pred=5.0 gold=10.0 wrong via second_call
+[17/80] temp_414: pred=56.0 gold=56.0 OK via second_call
+[18/80] temp_430: pred=132.0 gold=132.0 OK via second_call
+[19/80] temp_459: pred=2.0 gold=2.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[20/80] temp_468: pred=120.0 gold=120.0 OK via second_call
+[21/80] temp_514: pred=90000.0 gold=90000.0 OK via second_call
+[22/80] temp_515: pred=288.0 gold=160.0 wrong via second_call
+[23/80] temp_529: pred=11.0 gold=11.0 OK via second_call
+[24/80] temp_550: pred=27.0 gold=27.0 OK via second_call
+[25/80] temp_588: pred=52.0 gold=52.0 OK via second_call
+[26/80] temp_589: pred=15.0 gold=15.0 OK via second_call
+[27/80] temp_598: pred=69.0 gold=69.0 OK via second_call
+[28/80] temp_602: pred=5.0 gold=5.0 OK via second_call
+[29/80] temp_630: pred=10.0 gold=10.0 OK via second_call
+[30/80] temp_632: pred=45.0 gold=45.0 OK via second_call
+[31/80] temp_643: pred=840.0 gold=840.0 OK via second_call
+[32/80] temp_697: pred=27.0 gold=27.0 OK via second_call
+[33/80] temp_712: pred=14.0 gold=14.0 OK via second_call
+[34/80] temp_730: pred=8.0 gold=8.0 OK via second_call
+[35/80] temp_744: pred=4.0 gold=4.0 OK via second_call
+[36/80] temp_755: pred=7.0 gold=7.0 OK via second_call
+[37/80] temp_770: pred=4.0 gold=4.0 OK via second_call
+[38/80] temp_813: pred=7.0 gold=7.0 OK via second_call
+[39/80] temp_815: pred=4.0 gold=4.0 OK via second_call
+[40/80] temp_816: pred=4500.0 gold=4500.0 OK via second_call
+[41/80] temp_823: pred=18.0 gold=14.0 wrong via second_call
+[42/80] temp_860: pred=3.0 gold=3.0 OK via second_call
+[43/80] temp_864: pred=80.0 gold=80.0 OK via second_call
+[44/80] temp_871: pred=48.0 gold=48.0 OK via second_call
+[45/80] temp_879: pred=575.0 gold=575.0 OK via second_call
+[46/80] temp_886: pred=20.0 gold=20.0 OK via second_call
+[47/80] temp_920: pred=47.0 gold=47.0 OK via second_call
+[48/80] temp_935: pred=64800.0 gold=64800.0 OK via second_call
+[49/80] temp_936: pred=250.0 gold=250.0 OK via second_call
+[50/80] temp_938: pred=4.0 gold=4.0 OK via second_call
+[51/80] temp_944: pred=34.0 gold=34.0 OK via second_call
+[52/80] temp_961: pred=225.0 gold=225.0 OK via second_call
+[53/80] temp_962: pred=600.0 gold=1000.0 wrong via second_call
+[54/80] temp_980: pred=90.0 gold=90.0 OK via second_call
+[55/80] temp_981: pred=7.0 gold=7.0 OK via second_call
+[56/80] temp_987: pred=3.0 gold=3.0 OK via second_call
+[57/80] temp_1004: pred=8.0 gold=8.0 OK via second_call
+
+Stopped: daily cap: fewer than 2 calls left today on every key; questions skipped on server errors: 0
+Resume after 2026-11-17 18:00 KST (01:00 Pacific; quota resets at midnight Pacific, plus 1 h margin)
+Calls this run: 114; minutes: 20.4
+File now holds 77 answers, accuracy 92.2%
+gemini-3.5-flash-lite: every key has reached its daily cap or a quota error today; resume after 2026-11-17 18:00 KST
+=== stopped for today
+=== day start 2026-11-16T13:10:01Z
+gemini-3.5-flash-lite: every key has reached its daily cap or a quota error today; resume after 2026-11-17 18:00 KST
+=== stopped for today
+=== day start 2026-11-17T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 253 already done, 1 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+[1/1] temp_176: pred=None gold=D wrong via second_call
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 2; minutes: 0.2
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 2, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 2, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 77 already done, 23 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 2, key2 0; cap 480 per key
+[1/23] temp_1020: pred=22.0 gold=22.0 OK via second_call
+[2/23] temp_1027: pred=12.0 gold=12.0 OK via second_call
+[3/23] temp_1037: pred=10.0 gold=10.0 OK via second_call
+[4/23] temp_1050: pred=655.0 gold=655.0 OK via second_call
+[5/23] temp_1051: pred=15.0 gold=15.0 OK via second_call
+[6/23] temp_1060: pred=31.0 gold=31.0 OK via second_call
+[7/23] temp_1071: pred=251.0 gold=251.0 OK via second_call
+[8/23] temp_1074: pred=750.0 gold=750.0 OK via second_call
+[9/23] temp_1101: pred=16.0 gold=16.0 OK via second_call
+[10/23] temp_1117: pred=9.0 gold=9.0 OK via second_call
+[11/23] temp_1122: pred=18.0 gold=18.0 OK via second_call
+[12/23] temp_1135: pred=32.0 gold=32.0 OK via second_call
+[13/23] temp_1141: pred=20.0 gold=20.0 OK via second_call
+[14/23] temp_1146: pred=16.0 gold=16.0 OK via second_call
+[15/23] temp_1155: pred=13.0 gold=13.0 OK via second_call
+[16/23] temp_1178: pred=17.0 gold=17.0 OK via second_call
+[17/23] temp_1182: pred=1800.0 gold=1800.0 OK via second_call
+[18/23] temp_1199: pred=2.0 gold=2.0 OK via second_call
+[19/23] temp_1223: pred=8.0 gold=8.0 OK via second_call
+[20/23] temp_1229: pred=36.0 gold=36.0 OK via second_call
+[21/23] temp_1274: pred=38.0 gold=38.0 OK via second_call
+[22/23] temp_1283: pred=60.0 gold=60.0 OK via second_call
+[23/23] temp_1306: pred=2.0 gold=2.0 OK via second_call
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 46; minutes: 6.5
+File now holds 100 answers, accuracy 94.0%
+100 questions, 20 already done, 80 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 48, key2 0; cap 480 per key
+[1/80] temp_18: pred=7.0 gold=7.0 OK via second_call
+[2/80] temp_23: pred=8.0 gold=8.0 OK via second_call
+[3/80] temp_50: pred=294.0 gold=294.0 OK via second_call
+[4/80] temp_51: pred=5.0 gold=5.0 OK via second_call
+[5/80] temp_67: pred=595.0 gold=595.0 OK via second_call
+[6/80] temp_100: pred=175.0 gold=175.0 OK via second_call
+[7/80] temp_156: pred=1400.0 gold=1400.0 OK via second_call
+[8/80] temp_183: pred=2.0 gold=2.0 OK via second_call
+[9/80] temp_185: pred=30.0 gold=30.0 OK via second_call
+[10/80] temp_200: pred=55.0 gold=55.0 OK via second_call
+[11/80] temp_238: pred=68.0 gold=68.0 OK via second_call
+[12/80] temp_249: pred=5600.0 gold=5600.0 OK via second_call
+[13/80] temp_264: pred=400.0 gold=400.0 OK via second_call
+[14/80] temp_288: pred=3.0 gold=3.0 OK via second_call
+[15/80] temp_291: pred=2.0 gold=2.0 OK via second_call
+[16/80] temp_306: pred=5.0 gold=10.0 wrong via second_call
+[17/80] temp_414: pred=56.0 gold=56.0 OK via second_call
+[18/80] temp_430: pred=132.0 gold=132.0 OK via second_call
+[19/80] temp_459: pred=2.0 gold=2.0 OK via second_call
+[20/80] temp_468: pred=120.0 gold=120.0 OK via second_call
+[21/80] temp_514: pred=90000.0 gold=90000.0 OK via second_call
+[22/80] temp_515: pred=288.0 gold=160.0 wrong via second_call
+[23/80] temp_529: pred=11.0 gold=11.0 OK via second_call
+[24/80] temp_550: pred=27.0 gold=27.0 OK via second_call
+[25/80] temp_588: pred=52.0 gold=52.0 OK via second_call
+[26/80] temp_589: pred=15.0 gold=15.0 OK via second_call
+[27/80] temp_598: pred=69.0 gold=69.0 OK via second_call
+[28/80] temp_602: pred=5.0 gold=5.0 OK via second_call
+[29/80] temp_630: pred=10.0 gold=10.0 OK via second_call
+[30/80] temp_632: pred=45.0 gold=45.0 OK via second_call
+[31/80] temp_643: pred=840.0 gold=840.0 OK via second_call
+[32/80] temp_697: pred=27.0 gold=27.0 OK via second_call
+[33/80] temp_712: pred=14.0 gold=14.0 OK via second_call
+[34/80] temp_730: pred=8.0 gold=8.0 OK via second_call
+[35/80] temp_744: pred=4.0 gold=4.0 OK via second_call
+[36/80] temp_755: pred=7.0 gold=7.0 OK via second_call
+[37/80] temp_770: pred=4.0 gold=4.0 OK via second_call
+[38/80] temp_813: pred=7.0 gold=7.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[39/80] temp_815: pred=4.0 gold=4.0 OK via second_call
+[40/80] temp_816: pred=4500.0 gold=4500.0 OK via second_call
+[41/80] temp_823: pred=18.0 gold=14.0 wrong via second_call
+[42/80] temp_860: pred=3.0 gold=3.0 OK via second_call
+[43/80] temp_864: pred=80.0 gold=80.0 OK via second_call
+[44/80] temp_871: pred=48.0 gold=48.0 OK via second_call
+[45/80] temp_879: pred=575.0 gold=575.0 OK via second_call
+[46/80] temp_886: pred=20.0 gold=20.0 OK via second_call
+[47/80] temp_920: pred=47.0 gold=47.0 OK via second_call
+[48/80] temp_935: pred=64800.0 gold=64800.0 OK via second_call
+[49/80] temp_936: pred=250.0 gold=250.0 OK via second_call
+[50/80] temp_938: pred=4.0 gold=4.0 OK via second_call
+[51/80] temp_944: pred=34.0 gold=34.0 OK via second_call
+[52/80] temp_961: pred=225.0 gold=225.0 OK via second_call
+[53/80] temp_962: pred=50.0 gold=1000.0 wrong via second_call
+[54/80] temp_980: pred=90.0 gold=90.0 OK via second_call
+[55/80] temp_981: pred=7.0 gold=7.0 OK via second_call
+[56/80] temp_987: pred=3.0 gold=3.0 OK via second_call
+[57/80] temp_1004: pred=8.0 gold=8.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[58/80] temp_1020: pred=22.0 gold=22.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[59/80] temp_1027: pred=12.0 gold=12.0 OK via second_call
+[60/80] temp_1037: pred=10.0 gold=10.0 OK via second_call
+[61/80] temp_1050: pred=655.0 gold=655.0 OK via second_call
+[62/80] temp_1051: pred=15.0 gold=15.0 OK via second_call
+[63/80] temp_1060: pred=31.0 gold=31.0 OK via second_call
+[64/80] temp_1071: pred=251.0 gold=251.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[65/80] temp_1074: pred=750.0 gold=750.0 OK via second_call
+[66/80] temp_1101: pred=16.0 gold=16.0 OK via second_call
+[67/80] temp_1117: pred=9.0 gold=9.0 OK via second_call
+[68/80] temp_1122: pred=18.0 gold=18.0 OK via second_call
+[69/80] temp_1135: pred=32.0 gold=32.0 OK via second_call
+[70/80] temp_1141: pred=20.0 gold=20.0 OK via second_call
+[71/80] temp_1146: pred=16.0 gold=16.0 OK via second_call
+[72/80] temp_1155: pred=13.0 gold=13.0 OK via second_call
+[73/80] temp_1178: pred=17.0 gold=17.0 OK via second_call
+[74/80] temp_1182: pred=1800.0 gold=1800.0 OK via second_call
+[75/80] temp_1199: pred=2.0 gold=2.0 OK via second_call
+[76/80] temp_1223: pred=8.0 gold=8.0 OK via second_call
+[77/80] temp_1229: pred=36.0 gold=36.0 OK via second_call
+[78/80] temp_1274: pred=38.0 gold=38.0 OK via second_call
+[79/80] temp_1283: pred=60.0 gold=60.0 OK via second_call
+Node execution failed with exception
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+Root node plan_and_solve failed.
+google.adk.workflow._errors.DynamicNodeFailError: Dynamic node plan_and_solve failed
+
+During handling of the above exception, another exception occurred:
+
+google.genai.errors.ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}
+  server error 503; waiting 120 s, try 2/4
+[80/80] temp_1306: pred=2.0 gold=2.0 OK via second_call
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 160; minutes: 33.4
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-17T09:45:11Z
+=== day start 2026-11-17T13:10:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 208, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 208, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 208, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 208, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 208, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 208, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-17T13:10:11Z
+=== day start 2026-11-18T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-18T09:05:11Z
+=== day start 2026-11-18T13:10:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-18T13:10:11Z
+=== day start 2026-11-19T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-19T09:05:12Z
+=== day start 2026-11-19T13:10:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-19T13:10:12Z
+=== day start 2026-11-20T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-20T09:05:11Z
+=== day start 2026-11-20T13:10:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-20T13:10:11Z
+=== day start 2026-11-21T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-21T09:05:12Z
+=== day start 2026-11-21T13:10:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-21T13:10:12Z
+=== day start 2026-11-22T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-22T09:05:11Z
+=== day start 2026-11-22T13:10:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-22T13:10:12Z
+=== day start 2026-11-23T09:05:01Z
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 76.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 74.8%
+254 questions, 254 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/aqua-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 254 answers, accuracy 72.4%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-101-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-201-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 94.0%
+100 questions, 100 already done, 0 to run -> <project>/src/results/runs/gemini-3.5-flash-lite/gsm8k-305-think_minimal.jsonl
+gemini-3.5-flash-lite: using key1; calls today (Pacific) key1 0, key2 0; cap 480 per key
+
+Stopped: finished; questions skipped on server errors: 0
+Calls this run: 0; minutes: 0.0
+File now holds 100 answers, accuracy 95.0%
+=== all Flash Lite runs finished 2026-11-23T09:05:11Z
