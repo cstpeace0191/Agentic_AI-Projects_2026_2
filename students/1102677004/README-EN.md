@@ -81,6 +81,7 @@ More options and expected output: [docs/run.md](docs/run.md).
 ## 🎬 Demo
 
 - Demo video: [others/demo_1.8x.mp4](others/demo_1.8x.mp4) (32 s, a recorded run replayed at 1.8x)
+- [YouTube demo video (1x speed)](https://youtu.be/1OGKIlbyK9U)
 - Example run (input → output), survey paper arXiv 2412.17481, 10-minute talk:
 
   ```text

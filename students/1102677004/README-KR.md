@@ -81,6 +81,7 @@ python run_pipeline.py papers/2412.17481.pdf --minutes 10    # 명령줄로 실�
 ## 🎬 데모
 
 - 데모 영상: [others/demo_1.8x.mp4](others/demo_1.8x.mp4) (32초, 녹화된 실행을 1.8배속으로 다시 보기)
+- [YouTube 데모 영상 (1배속)](https://youtu.be/1OGKIlbyK9U)
 - 실행 예시 (입력 → 출력), 서베이 논문 arXiv 2412.17481, 10분 발표:
 
   ```text
