@@ -7,7 +7,7 @@ The project is plain Python and runs from source. There is no compile step and n
 | Item | Version used |
 |---|---|
 | OS | macOS (the code has no macOS-only parts; Chrome is found on Windows/Linux through `PATH` or `CHROME_PATH`) |
-| Python | 3.13.5 (the code needs 3.10 or later) |
+| Python | 3.13.5 (dependencies require Python 3.11 or later) |
 | Google ADK | 2.14.1 |
 | PyMuPDF | 2.1 |
 | python-pptx | 1.0.2 |

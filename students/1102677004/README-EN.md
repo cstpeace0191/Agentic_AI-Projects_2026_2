@@ -55,11 +55,19 @@ mkdir -p papers
 curl -L -o papers/2412.17481.pdf https://arxiv.org/pdf/2412.17481
 
 python -m tests.test_offline     # no API key needed: runs the whole graph with a fake model
+```
 
+To replay the offline result, run `PA_EXTRA_RUNS="$PWD/.cache/test_runs" streamlit run app.py` and choose **지난 실행 (Recorded runs) → `a_rework` → 다시 보기 (Replay)**.
+
+To make a new deck with Gemini, set your API key in `.env` and choose the web UI or command line.
+
+```bash
 cp .env.example .env             # put your Gemini API key in .env (never commit .env)
 streamlit run app.py             # web UI
 python run_pipeline.py papers/2412.17481.pdf --minutes 10    # or the command line
 ```
+
+For unattended CLI runs, add `--auto-approve` to approve the design automatically.
 
 | Environment variable | Description |
 |---|---|

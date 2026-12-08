@@ -55,11 +55,19 @@ mkdir -p papers
 curl -L -o papers/2412.17481.pdf https://arxiv.org/pdf/2412.17481
 
 python -m tests.test_offline     # API 키 없이 가짜 모델로 그래프 전체를 확인
+```
 
+오프라인 테스트 결과를 보려면 `PA_EXTRA_RUNS="$PWD/.cache/test_runs" streamlit run app.py`를 실행하고 **지난 실행 → `a_rework` → 다시 보기**를 선택하세요.
+
+Gemini로 새 발표 자료를 만들려면 `.env`에 키를 설정한 뒤 화면 또는 명령줄 실행 방법을 선택하세요.
+
+```bash
 cp .env.example .env             # .env 에 본인 Gemini API 키 입력 (.env 는 절대 커밋 금지)
 streamlit run app.py             # 화면으로 실행
 python run_pipeline.py papers/2412.17481.pdf --minutes 10    # 명령줄로 실행
 ```
+
+자동 채점처럼 터미널 입력 없이 실행할 때는 명령줄 옵션에 `--auto-approve`를 추가하면 디자인을 자동 승인합니다.
 
 | 환경 변수 | 설명 |
 |---|---|
