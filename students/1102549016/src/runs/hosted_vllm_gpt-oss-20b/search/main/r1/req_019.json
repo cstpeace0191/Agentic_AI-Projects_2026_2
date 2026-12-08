@@ -1,0 +1,113 @@
+{
+ "answer": {
+  "status": "call",
+  "call": "scheduling_v1.read_priority_class(name=\"system-cluster-critical\")",
+  "operation_id": "readSchedulingV1PriorityClass",
+  "rationale": "Retrieves the named PriorityClass object with its priority and preemption policy."
+ },
+ "answer_text": "scheduling_v1.read_priority_class(name=\"system-cluster-critical\")",
+ "checks": [],
+ "trajectory": [
+  {
+   "t": 1.65,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "read priority class scheduling.k8s.io/v1"
+   }
+  },
+  {
+   "t": 1.66,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "readSchedulingV1PriorityClass",
+      "description": "Read a named cluster-scoped PriorityClass including its priority value and preemption policy.",
+      "python_method": "scheduling_v1.read_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "name"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "createSchedulingV1PriorityClass",
+      "description": "Create a cluster-scoped PriorityClass defining numeric priority, default selection, and preemption policy.",
+      "python_method": "scheduling_v1.create_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createResourceV1NamespacedResourceClaim",
+      "description": "Create a namespaced ResourceClaim describing requested devices and allocation constraints. Device allocation is performed separately by Kubernetes scheduling and the configured DRA system.",
+      "python_method": "resource_v1.create_namespaced_resource_claim",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "ResourceClaim",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "gpt-oss-20b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 2238,
+  "output_tokens": 465,
+  "thought_tokens": 211,
+  "tool_calls": 1,
+  "wall_s": 5.16
+ },
+ "error": null,
+ "request_id": "req_019",
+ "version": "search",
+ "set": "main",
+ "repeat": 1,
+ "model": "hosted_vllm/gpt-oss-20b",
+ "withheld_api": null,
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T14:32:37+00:00",
+ "code_commit": "7c4fec1c184d662468492af73ebb8f010f5369ff",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

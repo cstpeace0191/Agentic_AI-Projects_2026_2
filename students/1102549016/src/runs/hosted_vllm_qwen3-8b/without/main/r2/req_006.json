@@ -1,0 +1,55 @@
+{
+ "answer": null,
+ "answer_text": null,
+ "checks": [],
+ "trajectory": [],
+ "model_versions": [],
+ "model_errors": [
+  {
+   "code": "ValidationError",
+   "message": "1 validation error for ApiCallAnswer\n  Invalid JSON: EOF while parsing a string at line 1 column 4272 [type=json_invalid, input_value='{\"status\": \"call\", \"call...}}}}}}}}}}}}}}}}}}}}}}}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid",
+   "finish_reason": null
+  }
+ ],
+ "usage": {
+  "llm_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "thought_tokens": 0,
+  "tool_calls": 0,
+  "wall_s": 44.11
+ },
+ "error": {
+  "kind": "format",
+  "type": "ValidationError",
+  "code": null,
+  "message": "1 validation error for ApiCallAnswer\n  Invalid JSON: EOF while parsing a string at line 1 column 4272 [type=json_invalid, input_value='{\"status\": \"call\", \"call...}}}}}}}}}}}}}}}}}}}}}}}', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid"
+ },
+ "request_id": "req_006",
+ "version": "without",
+ "set": "main",
+ "repeat": 2,
+ "model": "hosted_vllm/qwen3-8b",
+ "withheld_api": null,
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T01:37:30+00:00",
+ "code_commit": "309f4899a57c968552422534455467183fe22dd0",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

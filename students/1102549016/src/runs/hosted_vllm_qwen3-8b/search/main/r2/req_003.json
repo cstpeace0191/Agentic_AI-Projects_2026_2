@@ -1,0 +1,121 @@
+{
+ "answer": {
+  "status": "call",
+  "call": "core_v1.read_namespaced_pod(name=\"coredns-7d764666f9-4bfjs\", namespace=\"kube-system\")",
+  "operation_id": "readCoreV1NamespacedPod",
+  "rationale": "The read_namespaced_pod operation retrieves the full object for a named Pod, including its metadata, spec, and status, which matches the request."
+ },
+ "answer_text": "core_v1.read_namespaced_pod(name=\"coredns-7d764666f9-4bfjs\", namespace=\"kube-system\")",
+ "checks": [],
+ "trajectory": [
+  {
+   "t": 0.75,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "get a Pod object by name in a namespace"
+   }
+  },
+  {
+   "t": 0.76,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readCoreV1NamespacedPod",
+      "description": "Retrieve the full object for one named Pod, including its specification and current status.",
+      "python_method": "core_v1.read_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "qwen3-8b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 2481,
+  "output_tokens": 138,
+  "thought_tokens": 0,
+  "tool_calls": 1,
+  "wall_s": 3.12
+ },
+ "error": null,
+ "request_id": "req_003",
+ "version": "search",
+ "set": "main",
+ "repeat": 2,
+ "model": "hosted_vllm/qwen3-8b",
+ "withheld_api": null,
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T01:44:38+00:00",
+ "code_commit": "309f4899a57c968552422534455467183fe22dd0",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

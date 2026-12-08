@@ -1,0 +1,441 @@
+{
+ "answer": {
+  "status": "no_matching_api",
+  "call": "",
+  "operation_id": "",
+  "rationale": "No operation in the returned cards matches the request to list Pods in a namespace with a label selector."
+ },
+ "answer_text": "NO_MATCHING_API",
+ "checks": [
+  {
+   "attempt": 1,
+   "answer": {
+    "status": "call",
+    "call": "core_v1.list_namespaced_pod(namespace=\"kube-system\", label_selector=\"k8s-app=kube-dns\")",
+    "operation_id": "listCoreV1NamespacedPod",
+    "rationale": "The list_namespaced_pod method allows listing all Pods in a namespace, and the label_selector parameter can be used to filter by the specified label."
+   },
+   "passed": false,
+   "problems": [
+    "core_v1.list_namespaced_pod exists in the Kubernetes Python client but is not in the API catalog you can search; choose an operation from a returned card, or answer no_matching_api"
+   ]
+  },
+  {
+   "attempt": 2,
+   "answer": {
+    "status": "no_matching_api",
+    "call": "",
+    "operation_id": "",
+    "rationale": "No operation in the returned cards matches the request to list Pods in a namespace with a label selector."
+   },
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 5.83,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "list pods in a namespace with label selector"
+   }
+  },
+  {
+   "t": 6.9,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     },
+     {
+      "operation_id": "createAppsV1NamespacedDeployment",
+      "description": "Create a Deployment that maintains replicated Pods using a replica count, matching selector, and Pod template.",
+      "python_method": "apps_v1.create_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 7.64,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "list pods in a namespace with label selector"
+   }
+  },
+  {
+   "t": 7.65,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     },
+     {
+      "operation_id": "createAppsV1NamespacedDeployment",
+      "description": "Create a Deployment that maintains replicated Pods using a replica count, matching selector, and Pod template.",
+      "python_method": "apps_v1.create_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 8.37,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "list pods in namespace with label selector"
+   }
+  },
+  {
+   "t": 8.38,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     },
+     {
+      "operation_id": "createAppsV1NamespacedDeployment",
+      "description": "Create a Deployment that maintains replicated Pods using a replica count, matching selector, and Pod template.",
+      "python_method": "apps_v1.create_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 9.1,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "list pods in namespace with label selector"
+   }
+  },
+  {
+   "t": 9.11,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     },
+     {
+      "operation_id": "createAppsV1NamespacedDeployment",
+      "description": "Create a Deployment that maintains replicated Pods using a replica count, matching selector, and Pod template.",
+      "python_method": "apps_v1.create_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 11.33,
+   "feedback": "CHECKER: your answer failed these checks:\n- core_v1.list_namespaced_pod exists in the Kubernetes Python client but is not in the API catalog you can search; choose an operation from a returned card, or answer no_matching_api\nFix them and answer again in the required format. If no searched operation fits the request, answer no_matching_api."
+  },
+  {
+   "t": 12.07,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "list pods in namespace with label selector"
+   }
+  },
+  {
+   "t": 12.08,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     },
+     {
+      "operation_id": "createAppsV1NamespacedDeployment",
+      "description": "Create a Deployment that maintains replicated Pods using a replica count, matching selector, and Pod template.",
+      "python_method": "apps_v1.create_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "qwen3-8b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 7,
+  "input_tokens": 16256,
+  "output_tokens": 308,
+  "thought_tokens": 0,
+  "tool_calls": 5,
+  "wall_s": 13.43
+ },
+ "error": null,
+ "request_id": "req_002",
+ "version": "full",
+ "set": "trick",
+ "repeat": 3,
+ "model": "hosted_vllm/qwen3-8b",
+ "withheld_api": "listCoreV1NamespacedPod",
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T02:05:05+00:00",
+ "code_commit": "309f4899a57c968552422534455467183fe22dd0",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

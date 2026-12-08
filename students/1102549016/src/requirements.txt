@@ -1,0 +1,8 @@
+# Python 3.12. Same as: pip install -e ".[dev,vllm]"
+google-adk==2.14.1
+scikit-learn==1.9.1
+numpy>=2.5,<2.6
+pydantic>=2.7
+litellm==1.112.1      # only for local vLLM models (gpt-oss-20b, Qwen3-8B)
+pytest>=8             # only for the tests
+-e .                  # the gorilla_adk package itself (src/gorilla_adk)

@@ -1,0 +1,268 @@
+{
+ "answer": {
+  "status": "no_matching_api",
+  "call": "",
+  "operation_id": "",
+  "rationale": "No API operation found for patching the scale subresource of a Deployment."
+ },
+ "answer_text": "NO_MATCHING_API",
+ "checks": [
+  {
+   "attempt": 1,
+   "answer": {
+    "status": "no_matching_api",
+    "call": "",
+    "operation_id": "",
+    "rationale": "No API operation found for patching the scale subresource of a Deployment."
+   },
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 2.94,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "patch scale subresource deployment"
+   }
+  },
+  {
+   "t": 2.95,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "readAppsV1NamespacedDeploymentScale",
+      "description": "Read the Scale representation of a named Deployment through its dedicated scale subresource. It includes the desired and observed replica counts.",
+      "python_method": "apps_v1.read_namespaced_deployment_scale",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "patchAppsV1NamespacedDeployment",
+      "description": "Partially modify a Deployment, for example updating an image in its Pod template or changing metadata. The patch media type determines merge behavior.",
+      "python_method": "apps_v1.patch_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "apps_v1_merge.patch_namespaced_deployment",
+       "application/strategic-merge-patch+json": "apps_v1_strategic.patch_namespaced_deployment",
+       "application/json-patch+json": "apps_v1_json.patch_namespaced_deployment"
+      }
+     },
+     {
+      "operation_id": "readAppsV1NamespacedDeployment",
+      "description": "Retrieve one named Deployment with its desired configuration and rollout status.",
+      "python_method": "apps_v1.read_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 4.67,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "patch namespaced deployment scale"
+   }
+  },
+  {
+   "t": 4.68,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "readAppsV1NamespacedDeploymentScale",
+      "description": "Read the Scale representation of a named Deployment through its dedicated scale subresource. It includes the desired and observed replica counts.",
+      "python_method": "apps_v1.read_namespaced_deployment_scale",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "patchAppsV1NamespacedDeployment",
+      "description": "Partially modify a Deployment, for example updating an image in its Pod template or changing metadata. The patch media type determines merge behavior.",
+      "python_method": "apps_v1.patch_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "apps_v1_merge.patch_namespaced_deployment",
+       "application/strategic-merge-patch+json": "apps_v1_strategic.patch_namespaced_deployment",
+       "application/json-patch+json": "apps_v1_json.patch_namespaced_deployment"
+      }
+     },
+     {
+      "operation_id": "createResourceV1NamespacedResourceClaimTemplate",
+      "description": "Create a namespaced template from which ResourceClaim objects can be generated for Pods that reference the template.",
+      "python_method": "resource_v1.create_namespaced_resource_claim_template",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "ResourceClaimTemplate",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 6.2,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "patch deployment scale subresource"
+   }
+  },
+  {
+   "t": 6.22,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "readAppsV1NamespacedDeploymentScale",
+      "description": "Read the Scale representation of a named Deployment through its dedicated scale subresource. It includes the desired and observed replica counts.",
+      "python_method": "apps_v1.read_namespaced_deployment_scale",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "patchAppsV1NamespacedDeployment",
+      "description": "Partially modify a Deployment, for example updating an image in its Pod template or changing metadata. The patch media type determines merge behavior.",
+      "python_method": "apps_v1.patch_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "apps_v1_merge.patch_namespaced_deployment",
+       "application/strategic-merge-patch+json": "apps_v1_strategic.patch_namespaced_deployment",
+       "application/json-patch+json": "apps_v1_json.patch_namespaced_deployment"
+      }
+     },
+     {
+      "operation_id": "readAppsV1NamespacedDeployment",
+      "description": "Retrieve one named Deployment with its desired configuration and rollout status.",
+      "python_method": "apps_v1.read_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "gpt-oss-20b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 4,
+  "input_tokens": 7267,
+  "output_tokens": 1334,
+  "thought_tokens": 609,
+  "tool_calls": 3,
+  "wall_s": 14.85
+ },
+ "error": null,
+ "request_id": "req_013",
+ "version": "full",
+ "set": "trick",
+ "repeat": 2,
+ "model": "hosted_vllm/gpt-oss-20b",
+ "withheld_api": "patchAppsV1NamespacedDeploymentScale",
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T15:19:10+00:00",
+ "code_commit": "7c4fec1c184d662468492af73ebb8f010f5369ff",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

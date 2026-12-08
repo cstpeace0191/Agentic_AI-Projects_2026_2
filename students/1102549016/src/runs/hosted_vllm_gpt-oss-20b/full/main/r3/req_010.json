@@ -1,0 +1,429 @@
+{
+ "answer": null,
+ "answer_text": null,
+ "checks": [],
+ "trajectory": [
+  {
+   "t": 2.2,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create a CronJob in namespace"
+   }
+  },
+  {
+   "t": 2.2,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createBatchV1NamespacedCronJob",
+      "description": "Create a CronJob defining a recurring schedule and a Job template for the controller to instantiate.",
+      "python_method": "batch_v1.create_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "listAppsV1NamespacedDeployment",
+      "description": "List Deployment objects in one namespace, optionally filtering the collection by labels or fields.",
+      "python_method": "apps_v1.list_namespaced_deployment",
+      "api_version": "apps/v1",
+      "resource_kind": "Deployment",
+      "required_arguments": [
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 3.43,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\":\"batch/v1\",\"kind\":\"CronJob\",\"metadata\":{\"name\":\"gorilla-audit-heartbeat\"},\"spec\":{\"schedule\":\"*/5 * * * *\",\"timezone\":\"Etc/UTC\",\"jobTemplate\":{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"worker\",\"image\":\"busybox:1.37.0\",\"command\":[\"date\"]}],\"restartPolicy\":\"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\")"
+   }
+  },
+  {
+   "t": 3.43,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (closing parenthesis ')' does not match opening parenthesis '{' (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 6.18,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\":\"batch/v1\",\"kind\":\"CronJob\",\"metadata\":{\"name\":\"gorilla-audit-heartbeat\"},\"spec\":{\"schedule\":\"*/5 * * * *\",\"timezone\":\"Etc/UTC\",\"jobTemplate\":{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"worker\",\"image\":\"busybox:1.37.0\",\"command\":[\"date\"]}],'\"restartPolicy\":\"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\")"
+   }
+  },
+  {
+   "t": 6.19,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (unterminated string literal (detected at line 1) (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 8.09,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\":\"batch/v1\",\"kind\":\"CronJob\",\"metadata\":{\"name\":\"gorilla-audit-heartbeat\"},\"spec\":{\"schedule\":\"*/5 * * * *\",\"timezone\":\"Etc/UTC\",\"jobTemplate\":{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"worker\",\"image\":\"busybox:1.37.0\",\"command\":[\"date\"]}],'\"restartPolicy\":\"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\")"
+   }
+  },
+  {
+   "t": 8.09,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (unterminated string literal (detected at line 1) (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 10.7,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\":\"batch/v1\",\"kind\":\"CronJob\",\"metadata\":{\"name\":\"gorilla-audit-heartbeat\"},\"spec\":{\"schedule\":\"*/5 * * * *\",\"timezone\":\"Etc/UTC\",\"jobTemplate\":{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"worker\",\"image\":\"busybox:1.37.0\",\"command\":[\"date\"]}],'\"restartPolicy\":\"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\")"
+   }
+  },
+  {
+   "t": 10.71,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (unterminated string literal (detected at line 1) (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 16.14,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\":\"batch/v1\",\"kind\":\"CronJob\",\"metadata\":{\"name\":\"gorilla-audit-heartbeat\"},\"spec\":{\"schedule\":\"*/5 * * * *\",\"timezone\":\"Etc/UTC\",\"jobTemplate\":{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"worker\",\"image\":\"busybox:1.37.0\",\"command\":[\"date\"]}],'\"restartPolicy\":\"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\")"
+   }
+  },
+  {
+   "t": 16.15,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (unterminated string literal (detected at line 1) (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 25.22,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\\\"default\\\", body={\\\"apiVersion\\\":\\\"batch/v1\\\",\\\"kind\\\":\\\"CronJob\\\",\\\"metadata\\\":{\\\"name\\\":\\\"gorilla-audit-heartbeat\\\"},\\\"spec\\\":{\\\"schedule\\\":\\\"*/5 * * * *\\\",\\\"timezone\\\":\\\"Etc/UTC\\\",\\\"jobTemplate\\\":{\\\"spec\\\":{\\\"template\\\":{\\\"spec\\\":{\\\"containers\\\":[{\\\"name\\\":\\\"worker\\\",\\\"image\\\":\\\"busybox:1.37.0\\\",\\\"command\\\":[\\\"date\\\"]}],\\\"restartPolicy\\\":\\\"Never\\\"}}}}}, dry_run=\\\"All\\\", field_validation=\\\"Strict\\\")"
+   }
+  },
+  {
+   "t": 25.22,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (unexpected character after line continuation character (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 30.6,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','kind':'CronJob','metadata':{'name':'gorilla-audit-heartbeat'},'spec':{'schedule':'*/5 * * * *','timezone':'Etc/UTC','jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker','image':'busybox:1.37.0','command':['date']}],'restartPolicy':'Never'}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 30.6,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (closing parenthesis ')' does not match opening parenthesis '{' (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 34.93,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1'}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 34.94,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 36.03,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','spec':{'schedule':'*/5 * * * *'}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 36.04,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 37.15,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','spec':{'jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker'}]}}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 37.15,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 40.63,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','kind':'CronJob','metadata':{'name':'gorilla-audit-heartbeat'},'spec':{'schedule':'*/5 * * * *','timezone':'Etc/UTC','jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker','image':'busybox:1.37.0','command':['date']}],'restartPolicy':'Never'}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 40.64,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (closing parenthesis ')' does not match opening parenthesis '{' (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 43.76,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','spec':{'jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker'}],'restartPolicy':'Never'}}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 43.77,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 44.99,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','spec':{'jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker','image':'busybox:1.37.0','command':['date']}],'restartPolicy':'Never'}}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 45.0,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 46.6,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','kind':'CronJob','metadata':{'name':'gorilla-audit-heartbeat'},'spec':{'schedule':'*/5 * * * *','timezone':'Etc/UTC','jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker','image':'busybox:1.37.0','command':['date']}],'restartPolicy':'Never'}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 46.6,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (closing parenthesis ')' does not match opening parenthesis '{' (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 48.04,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','metadata':{'name':'gorilla-audit-heartbeat'},'spec':{'schedule':'*/5 * * * *','timezone':'Etc/UTC','jobTemplate':{'spec':{'template':{'spec':{'containers':[{'name':'worker','image':'busybox:1.37.0','command':['date']}],'restartPolicy':'Never'}}}}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 48.04,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": false,
+    "problems": [
+     "not one client.method(...) call with literal keyword arguments (closing parenthesis ')' does not match opening parenthesis '{' (<unknown>, line 1))"
+    ]
+   }
+  },
+  {
+   "t": 49.01,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','metadata':{'name':'gorilla-audit-heartbeat'},'spec':{'schedule':'*/5 * * * *'}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 49.02,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 49.83,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','kind':'CronJob'}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 49.83,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 50.77,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','kind':'CronJob','metadata':{'name':'gorilla-audit-heartbeat'}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 50.78,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  },
+  {
+   "t": 51.88,
+   "tool": "check_api_call",
+   "args": {
+    "call": "batch_v1.create_namespaced_cron_job(namespace='default', body={'apiVersion':'batch/v1','kind':'CronJob','metadata':{'name':'gorilla-audit-heartbeat'},'spec':{'schedule':'*/5 * * * *'}}, dry_run='All', field_validation='Strict')"
+   }
+  },
+  {
+   "t": 51.89,
+   "result_of": "check_api_call",
+   "response": {
+    "passed": true,
+    "problems": []
+   }
+  }
+ ],
+ "model_versions": [
+  "gpt-oss-20b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 20,
+  "input_tokens": 115021,
+  "output_tokens": 12986,
+  "thought_tokens": 6320,
+  "tool_calls": 20,
+  "wall_s": 51.9
+ },
+ "error": {
+  "kind": "limit",
+  "type": "LlmCallsLimitExceededError",
+  "code": null,
+  "message": "Max number of llm calls limit of `20` exceeded"
+ },
+ "request_id": "req_010",
+ "version": "full",
+ "set": "main",
+ "repeat": 3,
+ "model": "hosted_vllm/gpt-oss-20b",
+ "withheld_api": null,
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T15:28:43+00:00",
+ "code_commit": "7c4fec1c184d662468492af73ebb8f010f5369ff",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

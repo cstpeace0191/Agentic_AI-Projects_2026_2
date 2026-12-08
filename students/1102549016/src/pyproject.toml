@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gorilla-adk"
+version = "0.1.0"
+description = "Gorilla's lessons as a plug-in for Google ADK agents: API search and a call checker"
+requires-python = ">=3.12"
+dependencies = [
+  "google-adk==2.14.1",
+  "scikit-learn==1.9.1",
+  "numpy>=2.5,<2.6",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+vllm = ["litellm>=1.106"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

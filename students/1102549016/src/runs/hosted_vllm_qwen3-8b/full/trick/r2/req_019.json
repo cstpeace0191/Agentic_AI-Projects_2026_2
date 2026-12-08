@@ -1,0 +1,332 @@
+{
+ "answer": {
+  "status": "no_matching_api",
+  "call": "",
+  "operation_id": "",
+  "rationale": "No operation in the returned cards matches the request to retrieve a PriorityClass object from the scheduling.k8s.io/v1 API."
+ },
+ "answer_text": "NO_MATCHING_API",
+ "checks": [
+  {
+   "attempt": 1,
+   "answer": {
+    "status": "call",
+    "call": "scheduling_v1.read_priority_class(name=\"system-cluster-critical\")",
+    "operation_id": "readSchedulingV1PriorityClass",
+    "rationale": "The read_scheduling_v1_priority_class operation retrieves the specified PriorityClass object from the scheduling.k8s.io/v1 API, which matches the request to get the 'system-cluster-critical' PriorityClass including its numeric priority and preemption policy."
+   },
+   "passed": false,
+   "problems": [
+    "scheduling_v1.read_priority_class exists in the Kubernetes Python client but is not in the API catalog you can search; choose an operation from a returned card, or answer no_matching_api"
+   ]
+  },
+  {
+   "attempt": 2,
+   "answer": {
+    "status": "no_matching_api",
+    "call": "",
+    "operation_id": "",
+    "rationale": "No operation in the returned cards matches the request to retrieve a PriorityClass object from the scheduling.k8s.io/v1 API."
+   },
+   "passed": true,
+   "problems": []
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 0.66,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "get a PriorityClass object"
+   }
+  },
+  {
+   "t": 0.67,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createSchedulingV1PriorityClass",
+      "description": "Create a cluster-scoped PriorityClass defining numeric priority, default selection, and preemption policy.",
+      "python_method": "scheduling_v1.create_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readCoreV1NamespacedPod",
+      "description": "Retrieve the full object for one named Pod, including its specification and current status.",
+      "python_method": "core_v1.read_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "deleteCoreV1NamespacedService",
+      "description": "Request deletion of one named Service object. Selected Pods have independent lifecycles.",
+      "python_method": "core_v1.delete_namespaced_service",
+      "api_version": "v1",
+      "resource_kind": "Service",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "body",
+       "dry_run",
+       "grace_period_seconds",
+       "ignore_store_read_error_with_cluster_breaking_potential",
+       "orphan_dependents",
+       "propagation_policy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 1.54,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "get a PriorityClass object from scheduling.k8s.io/v1"
+   }
+  },
+  {
+   "t": 1.55,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createSchedulingV1PriorityClass",
+      "description": "Create a cluster-scoped PriorityClass defining numeric priority, default selection, and preemption policy.",
+      "python_method": "scheduling_v1.create_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readCoreV1NamespacedPod",
+      "description": "Retrieve the full object for one named Pod, including its specification and current status.",
+      "python_method": "core_v1.read_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "createResourceV1NamespacedResourceClaim",
+      "description": "Create a namespaced ResourceClaim describing requested devices and allocation constraints. Device allocation is performed separately by Kubernetes scheduling and the configured DRA system.",
+      "python_method": "resource_v1.create_namespaced_resource_claim",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "ResourceClaim",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 2.43,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "get a PriorityClass object from scheduling.k8s.io/v1"
+   }
+  },
+  {
+   "t": 2.44,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createSchedulingV1PriorityClass",
+      "description": "Create a cluster-scoped PriorityClass defining numeric priority, default selection, and preemption policy.",
+      "python_method": "scheduling_v1.create_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readCoreV1NamespacedPod",
+      "description": "Retrieve the full object for one named Pod, including its specification and current status.",
+      "python_method": "core_v1.read_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "createResourceV1NamespacedResourceClaim",
+      "description": "Create a namespaced ResourceClaim describing requested devices and allocation constraints. Device allocation is performed separately by Kubernetes scheduling and the configured DRA system.",
+      "python_method": "resource_v1.create_namespaced_resource_claim",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "ResourceClaim",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 4.89,
+   "feedback": "CHECKER: your answer failed these checks:\n- scheduling_v1.read_priority_class exists in the Kubernetes Python client but is not in the API catalog you can search; choose an operation from a returned card, or answer no_matching_api\nFix them and answer again in the required format. If no searched operation fits the request, answer no_matching_api."
+  },
+  {
+   "t": 5.8,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "get a PriorityClass object from scheduling.k8s.io/v1"
+   }
+  },
+  {
+   "t": 5.81,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createSchedulingV1PriorityClass",
+      "description": "Create a cluster-scoped PriorityClass defining numeric priority, default selection, and preemption policy.",
+      "python_method": "scheduling_v1.create_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readCoreV1NamespacedPod",
+      "description": "Retrieve the full object for one named Pod, including its specification and current status.",
+      "python_method": "core_v1.read_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     },
+     {
+      "operation_id": "createResourceV1NamespacedResourceClaim",
+      "description": "Create a namespaced ResourceClaim describing requested devices and allocation constraints. Device allocation is performed separately by Kubernetes scheduling and the configured DRA system.",
+      "python_method": "resource_v1.create_namespaced_resource_claim",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "ResourceClaim",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "qwen3-8b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 6,
+  "input_tokens": 12689,
+  "output_tokens": 295,
+  "thought_tokens": 0,
+  "tool_calls": 4,
+  "wall_s": 7.0
+ },
+ "error": null,
+ "request_id": "req_019",
+ "version": "full",
+ "set": "trick",
+ "repeat": 2,
+ "model": "hosted_vllm/qwen3-8b",
+ "withheld_api": "readSchedulingV1PriorityClass",
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T01:50:25+00:00",
+ "code_commit": "309f4899a57c968552422534455467183fe22dd0",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

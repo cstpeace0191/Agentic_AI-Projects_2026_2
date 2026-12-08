@@ -1,0 +1,387 @@
+{
+ "answer": {
+  "status": "no_matching_api",
+  "call": "",
+  "operation_id": "",
+  "rationale": "fail-safe: no answer passed the checker"
+ },
+ "answer_text": "NO_MATCHING_API",
+ "checks": [
+  {
+   "attempt": 1,
+   "answer": {
+    "status": "call",
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\": \"batch/v1\", \"kind\": \"CronJob\", \"metadata\": {\"name\": \"gorilla-audit-heartbeat\"}, \"spec\": {\"schedule\": \"*/5 * * * *\", \"jobTemplate\": {\"spec\": {\"template\": {\"spec\": {\"containers\": [{\"name\": \"worker\", \"image\": \"busybox:1.37.0\", \"command\": [\"date\"]}], \"restartPolicy\": \"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\"})",
+    "operation_id": "createBatchV1NamespacedCronJob",
+    "rationale": "The operation creates a CronJob with the specified parameters, including a server-side dry-run and strict field validation."
+   },
+   "passed": false,
+   "problems": [
+    "not one client.method(...) call with literal keyword arguments (':' expected after dictionary key (<unknown>, line 1))"
+   ]
+  },
+  {
+   "attempt": 2,
+   "answer": {
+    "status": "call",
+    "call": "batch_v1.create_namespaced_cron_job(namespace=\"default\", body={\"apiVersion\": \"batch/v1\", \"kind\": \"CronJob\", \"metadata\": {\"name\": \"gorilla-audit-heartbeat\"}, \"spec\": {\"schedule\": \"*/5 * * * *\", \"jobTemplate\": {\"spec\": {\"template\": {\"spec\": {\"containers\": [{\"name\": \"worker\", \"image\": \"busybox:1.37.0\", \"command\": [\"date\"]}], \"restartPolicy\": \"Never\"}}}}}, dry_run=\"All\", field_validation=\"Strict\"})",
+    "operation_id": "createBatchV1NamespacedCronJob",
+    "rationale": "The operation creates a CronJob with the specified parameters, including a server-side dry-run and strict field validation."
+   },
+   "passed": false,
+   "problems": [
+    "not one client.method(...) call with literal keyword arguments (':' expected after dictionary key (<unknown>, line 1))"
+   ]
+  }
+ ],
+ "trajectory": [
+  {
+   "t": 0.69,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create CronJob with specific parameters"
+   }
+  },
+  {
+   "t": 0.7,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "patchBatchV1NamespacedCronJob",
+      "description": "Partially modify a CronJob, such as its schedule, suspension flag, or Job template. Template changes apply to subsequently created Jobs.",
+      "python_method": "batch_v1.patch_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "batch_v1_merge.patch_namespaced_cron_job",
+       "application/strategic-merge-patch+json": "batch_v1_strategic.patch_namespaced_cron_job",
+       "application/json-patch+json": "batch_v1_json.patch_namespaced_cron_job"
+      }
+     },
+     {
+      "operation_id": "createCoreV1NamespacedConfigMap",
+      "description": "Create a ConfigMap to store configuration entries as string data and/or binaryData.",
+      "python_method": "core_v1.create_namespaced_config_map",
+      "api_version": "v1",
+      "resource_kind": "ConfigMap",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createResourceV1DeviceClass",
+      "description": "Create a cluster-scoped DeviceClass defining selectors and configuration for dynamic resource allocation.",
+      "python_method": "resource_v1.create_device_class",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "DeviceClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 1.49,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create CronJob with specific parameters and dry-run"
+   }
+  },
+  {
+   "t": 1.5,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "patchBatchV1NamespacedCronJob",
+      "description": "Partially modify a CronJob, such as its schedule, suspension flag, or Job template. Template changes apply to subsequently created Jobs.",
+      "python_method": "batch_v1.patch_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "batch_v1_merge.patch_namespaced_cron_job",
+       "application/strategic-merge-patch+json": "batch_v1_strategic.patch_namespaced_cron_job",
+       "application/json-patch+json": "batch_v1_json.patch_namespaced_cron_job"
+      }
+     },
+     {
+      "operation_id": "createCoreV1NamespacedConfigMap",
+      "description": "Create a ConfigMap to store configuration entries as string data and/or binaryData.",
+      "python_method": "core_v1.create_namespaced_config_map",
+      "api_version": "v1",
+      "resource_kind": "ConfigMap",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createResourceV1DeviceClass",
+      "description": "Create a cluster-scoped DeviceClass defining selectors and configuration for dynamic resource allocation.",
+      "python_method": "resource_v1.create_device_class",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "DeviceClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 2.31,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create CronJob with dry-run and strict validation"
+   }
+  },
+  {
+   "t": 2.32,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "patchCoreV1NamespacedService",
+      "description": "Partially modify mutable Service fields, such as its selector or port configuration. Server validation still applies to immutable networking fields.",
+      "python_method": "core_v1.patch_namespaced_service",
+      "api_version": "v1",
+      "resource_kind": "Service",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "core_v1_merge.patch_namespaced_service",
+       "application/strategic-merge-patch+json": "core_v1_strategic.patch_namespaced_service",
+       "application/json-patch+json": "core_v1_json.patch_namespaced_service"
+      }
+     },
+     {
+      "operation_id": "patchBatchV1NamespacedCronJob",
+      "description": "Partially modify a CronJob, such as its schedule, suspension flag, or Job template. Template changes apply to subsequently created Jobs.",
+      "python_method": "batch_v1.patch_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "batch_v1_merge.patch_namespaced_cron_job",
+       "application/strategic-merge-patch+json": "batch_v1_strategic.patch_namespaced_cron_job",
+       "application/json-patch+json": "batch_v1_json.patch_namespaced_cron_job"
+      }
+     },
+     {
+      "operation_id": "createCoreV1NamespacedConfigMap",
+      "description": "Create a ConfigMap to store configuration entries as string data and/or binaryData.",
+      "python_method": "core_v1.create_namespaced_config_map",
+      "api_version": "v1",
+      "resource_kind": "ConfigMap",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 3.14,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create CronJob with dry-run and strict validation"
+   }
+  },
+  {
+   "t": 3.15,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "patchCoreV1NamespacedService",
+      "description": "Partially modify mutable Service fields, such as its selector or port configuration. Server validation still applies to immutable networking fields.",
+      "python_method": "core_v1.patch_namespaced_service",
+      "api_version": "v1",
+      "resource_kind": "Service",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "core_v1_merge.patch_namespaced_service",
+       "application/strategic-merge-patch+json": "core_v1_strategic.patch_namespaced_service",
+       "application/json-patch+json": "core_v1_json.patch_namespaced_service"
+      }
+     },
+     {
+      "operation_id": "patchBatchV1NamespacedCronJob",
+      "description": "Partially modify a CronJob, such as its schedule, suspension flag, or Job template. Template changes apply to subsequently created Jobs.",
+      "python_method": "batch_v1.patch_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "name",
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation",
+       "force"
+      ],
+      "patch_methods": {
+       "application/merge-patch+json": "batch_v1_merge.patch_namespaced_cron_job",
+       "application/strategic-merge-patch+json": "batch_v1_strategic.patch_namespaced_cron_job",
+       "application/json-patch+json": "batch_v1_json.patch_namespaced_cron_job"
+      }
+     },
+     {
+      "operation_id": "createCoreV1NamespacedConfigMap",
+      "description": "Create a ConfigMap to store configuration entries as string data and/or binaryData.",
+      "python_method": "core_v1.create_namespaced_config_map",
+      "api_version": "v1",
+      "resource_kind": "ConfigMap",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 7.66,
+   "feedback": "CHECKER: your answer failed these checks:\n- not one client.method(...) call with literal keyword arguments (':' expected after dictionary key (<unknown>, line 1))\nFix them and answer again in the required format. If no searched operation fits the request, answer no_matching_api."
+  }
+ ],
+ "model_versions": [
+  "qwen3-8b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 6,
+  "input_tokens": 14775,
+  "output_tokens": 527,
+  "thought_tokens": 0,
+  "tool_calls": 4,
+  "wall_s": 12.28
+ },
+ "error": null,
+ "request_id": "req_010",
+ "version": "full",
+ "set": "trick",
+ "repeat": 1,
+ "model": "hosted_vllm/qwen3-8b",
+ "withheld_api": "createBatchV1NamespacedCronJob",
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T01:33:35+00:00",
+ "code_commit": "309f4899a57c968552422534455467183fe22dd0",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}
