@@ -1,0 +1,8 @@
+# LitePersonal - evaluation and web demo (same file; nothing heavy, no GPU needed for Gemini)
+# pip install -r requirements.txt
+google-adk>=2.0            # Google Agent Development Kit: Agent, Runner, function tools, RunConfig(max_llm_calls)
+fastapi>=0.110             # web app (live agent + reasoning trace + experiment viewer)
+uvicorn>=0.29
+pytest>=8.0                # offline test suite
+# Optional, only for non-Gemini models (OpenAI, local Ollama) through ADK's LiteLlm wrapper:
+#   pip install "google-adk[extensions]"

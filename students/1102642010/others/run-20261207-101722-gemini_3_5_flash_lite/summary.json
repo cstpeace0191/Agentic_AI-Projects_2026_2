@@ -1,0 +1,208 @@
+{
+ "stateless": {
+  "success": {
+   "mean": 0.9,
+   "std": 0.09999999999999998,
+   "n": 10
+  },
+  "pref": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "calls_per_turn": {
+   "mean": 1.06,
+   "std": 0.09165151389911678,
+   "n": 10
+  },
+  "calls_per_request": {
+   "mean": 1.04,
+   "std": 0.07999999999999999,
+   "n": 10
+  },
+  "tokens_per_turn": {
+   "mean": 854.76,
+   "std": 78.77582370245328,
+   "n": 10
+  },
+  "tokens_per_request": {
+   "mean": 838.96,
+   "std": 66.52577244948006,
+   "n": 10
+  },
+  "calls_total": {
+   "mean": 10.6,
+   "std": 0.916515138991168,
+   "n": 10
+  },
+  "tokens_total": {
+   "mean": 8547.6,
+   "std": 787.7582370245328,
+   "n": 10
+  },
+  "errors": {
+   "mean": 0.1,
+   "std": 0.3,
+   "n": 10
+  },
+  "memory_accuracy": null,
+  "pref_acquire": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "pref_after_update": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "pref_retention": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "cases": 10,
+  "calls_sum": 106,
+  "tokens_sum": 85476
+ },
+ "static": {
+  "success": {
+   "mean": 0.9,
+   "std": 0.09999999999999998,
+   "n": 10
+  },
+  "pref": {
+   "mean": 0.5,
+   "std": 0.09999999999999998,
+   "n": 10
+  },
+  "calls_per_turn": {
+   "mean": 1.51,
+   "std": 0.030000000000000027,
+   "n": 10
+  },
+  "calls_per_request": {
+   "mean": 2.02,
+   "std": 0.06000000000000005,
+   "n": 10
+  },
+  "tokens_per_turn": {
+   "mean": 1622.04,
+   "std": 33.99800582387149,
+   "n": 10
+  },
+  "tokens_per_request": {
+   "mean": 2193.2,
+   "std": 67.95062913616032,
+   "n": 10
+  },
+  "calls_total": {
+   "mean": 15.1,
+   "std": 0.3,
+   "n": 10
+  },
+  "tokens_total": {
+   "mean": 16220.4,
+   "std": 339.98005823871495,
+   "n": 10
+  },
+  "errors": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "memory_accuracy": {
+   "mean": 0.3333333333333333,
+   "std": 0.0,
+   "n": 10
+  },
+  "pref_acquire": {
+   "mean": 0.8,
+   "std": 0.2449489742783178,
+   "n": 10
+  },
+  "pref_after_update": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "pref_retention": {
+   "mean": 0.9,
+   "std": 0.3,
+   "n": 10
+  },
+  "cases": 10,
+  "calls_sum": 151,
+  "tokens_sum": 162204
+ },
+ "adaptive": {
+  "success": {
+   "mean": 0.9,
+   "std": 0.09999999999999998,
+   "n": 10
+  },
+  "pref": {
+   "mean": 0.9,
+   "std": 0.09999999999999998,
+   "n": 10
+  },
+  "calls_per_turn": {
+   "mean": 1.08,
+   "std": 0.07483314773547882,
+   "n": 10
+  },
+  "calls_per_request": {
+   "mean": 1.16,
+   "std": 0.1496662954709576,
+   "n": 10
+  },
+  "tokens_per_turn": {
+   "mean": 1164.31,
+   "std": 84.2162745554563,
+   "n": 10
+  },
+  "tokens_per_request": {
+   "mean": 1259.1399999999999,
+   "std": 169.27747753319105,
+   "n": 10
+  },
+  "calls_total": {
+   "mean": 10.8,
+   "std": 0.7483314773547883,
+   "n": 10
+  },
+  "tokens_total": {
+   "mean": 11643.1,
+   "std": 842.1627455545632,
+   "n": 10
+  },
+  "errors": {
+   "mean": 0.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "memory_accuracy": {
+   "mean": 1.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "pref_acquire": {
+   "mean": 0.8,
+   "std": 0.2449489742783178,
+   "n": 10
+  },
+  "pref_after_update": {
+   "mean": 1.0,
+   "std": 0.0,
+   "n": 10
+  },
+  "pref_retention": {
+   "mean": 0.9,
+   "std": 0.3,
+   "n": 10
+  },
+  "cases": 10,
+  "calls_sum": 108,
+  "tokens_sum": 116431
+ }
+}

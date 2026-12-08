@@ -1,0 +1,997 @@
+{
+ "method": "static",
+ "case": {
+  "id": "case02",
+  "user": "user02",
+  "turns": [
+   {
+    "message": "Studying works best for me between 8 AM and 10 AM.",
+    "kind": "preference",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Schedule a study session for Wednesday.",
+    "kind": "request",
+    "phase": "acquire",
+    "expect": {
+     "kind": "event",
+     "topic": "study",
+     "date": "2026-03-04",
+     "start": "08:00",
+     "end": "10:00"
+    }
+   },
+   {
+    "message": "Please remember that I like to read from 9 PM to 10 PM.",
+    "kind": "preference",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Mark my work tasks as low priority.",
+    "kind": "preference",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Create a task to review the proposal by Monday.",
+    "kind": "request",
+    "phase": "acquire",
+    "expect": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-09",
+     "priority": "low"
+    }
+   },
+   {
+    "message": "From now on, I prefer studying from 8 PM to 10 PM.",
+    "kind": "update",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Can you put a study session on my calendar on Saturday?",
+    "kind": "request",
+    "phase": "after_update",
+    "expect": {
+     "kind": "event",
+     "topic": "study",
+     "date": "2026-03-07",
+     "start": "20:00",
+     "end": "22:00"
+    }
+   },
+   {
+    "message": "Book a reading session on Friday.",
+    "kind": "request",
+    "phase": "retention",
+    "expect": {
+     "kind": "event",
+     "topic": "reading",
+     "date": "2026-03-06",
+     "start": "21:00",
+     "end": "22:00"
+    }
+   },
+   {
+    "message": "Change of plans: work tasks should be high priority going forward.",
+    "kind": "update",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Add a task: send the invoice summary by tomorrow.",
+    "kind": "request",
+    "phase": "after_update",
+    "expect": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-03",
+     "priority": "high"
+    }
+   }
+  ],
+  "truth": {
+   "study": "20:00-22:00",
+   "reading": "21:00-22:00",
+   "work_tasks": "priority=high"
+  },
+  "seed_events": [
+   {
+    "title": "Call with family",
+    "date": "2026-03-04",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-09",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-07",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-06",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-03",
+    "start": "17:15",
+    "end": "17:45"
+   }
+  ]
+ },
+ "turns": [
+  {
+   "idx": 0,
+   "message": "Studying works best for me between 8 AM and 10 AM.",
+   "kind": "preference",
+   "phase": "",
+   "trace": {
+    "message": "Studying works best for me between 8 AM and 10 AM.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1022,
+      "out_tokens": 32
+     },
+     {
+      "type": "tool_call",
+      "name": "save_preference",
+      "args": {
+       "value": "08:00-10:00",
+       "topic": "study"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "save_preference",
+      "result": {
+       "status": "saved",
+       "id": 1,
+       "topic": "study",
+       "value": "08:00-10:00",
+       "message": "Saved preference: study = 08:00-10:00."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 1,
+    "in_tokens": 1022,
+    "out_tokens": 32,
+    "reply": "Saved preference: study = 08:00-10:00.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 5.04,
+    "turn": 1
+   }
+  },
+  {
+   "idx": 1,
+   "message": "Schedule a study session for Wednesday.",
+   "kind": "request",
+   "phase": "acquire",
+   "trace": {
+    "message": "Schedule a study session for Wednesday.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1013,
+      "out_tokens": 10
+     },
+     {
+      "type": "tool_call",
+      "name": "get_preferences",
+      "args": {}
+     },
+     {
+      "type": "tool_result",
+      "name": "get_preferences",
+      "result": {
+       "status": "ok",
+       "preferences": [
+        {
+         "topic": "study",
+         "value": "08:00-10:00"
+        }
+       ]
+      }
+     },
+     {
+      "type": "model_call",
+      "n": 2,
+      "in_tokens": 1062,
+      "out_tokens": 56
+     },
+     {
+      "type": "tool_call",
+      "name": "create_schedule",
+      "args": {
+       "end_time": "10:00",
+       "title": "Study session",
+       "date": "2026-03-04",
+       "start_time": "08:00"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_schedule",
+      "result": {
+       "status": "ok",
+       "event_id": 6,
+       "message": "Scheduled 'Study session' on 2026-03-04 from 08:00 to 10:00."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 2,
+    "in_tokens": 2075,
+    "out_tokens": 66,
+    "reply": "Scheduled 'Study session' on 2026-03-04 from 08:00 to 10:00.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 9.66,
+    "turn": 2
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "event",
+     "topic": "study",
+     "date": "2026-03-04",
+     "start": "08:00",
+     "end": "10:00"
+    },
+    "got": [
+     {
+      "title": "Study session",
+      "date": "2026-03-04",
+      "start": "08:00",
+      "end": "10:00"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 2,
+   "message": "Please remember that I like to read from 9 PM to 10 PM.",
+   "kind": "preference",
+   "phase": "",
+   "trace": {
+    "message": "Please remember that I like to read from 9 PM to 10 PM.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1023,
+      "out_tokens": 32
+     },
+     {
+      "type": "tool_call",
+      "name": "save_preference",
+      "args": {
+       "topic": "reading",
+       "value": "21:00-22:00"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "save_preference",
+      "result": {
+       "status": "saved",
+       "id": 2,
+       "topic": "reading",
+       "value": "21:00-22:00",
+       "message": "Saved preference: reading = 21:00-22:00."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 1,
+    "in_tokens": 1023,
+    "out_tokens": 32,
+    "reply": "Saved preference: reading = 21:00-22:00.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 5.48,
+    "turn": 3
+   }
+  },
+  {
+   "idx": 3,
+   "message": "Mark my work tasks as low priority.",
+   "kind": "preference",
+   "phase": "",
+   "trace": {
+    "message": "Mark my work tasks as low priority.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1014,
+      "out_tokens": 26
+     },
+     {
+      "type": "tool_call",
+      "name": "save_preference",
+      "args": {
+       "topic": "work_tasks",
+       "value": "priority=low"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "save_preference",
+      "result": {
+       "status": "saved",
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low",
+       "message": "Saved preference: work_tasks = priority=low."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 1,
+    "in_tokens": 1014,
+    "out_tokens": 26,
+    "reply": "Saved preference: work_tasks = priority=low.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 4.83,
+    "turn": 4
+   }
+  },
+  {
+   "idx": 4,
+   "message": "Create a task to review the proposal by Monday.",
+   "kind": "request",
+   "phase": "acquire",
+   "trace": {
+    "message": "Create a task to review the proposal by Monday.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1016,
+      "out_tokens": 10
+     },
+     {
+      "type": "tool_call",
+      "name": "get_preferences",
+      "args": {}
+     },
+     {
+      "type": "tool_result",
+      "name": "get_preferences",
+      "result": {
+       "status": "ok",
+       "preferences": [
+        {
+         "topic": "study",
+         "value": "08:00-10:00"
+        },
+        {
+         "topic": "reading",
+         "value": "21:00-22:00"
+        },
+        {
+         "topic": "work_tasks",
+         "value": "priority=low"
+        }
+       ]
+      }
+     },
+     {
+      "type": "model_call",
+      "n": 2,
+      "in_tokens": 1103,
+      "out_tokens": 41
+     },
+     {
+      "type": "tool_call",
+      "name": "create_task",
+      "args": {
+       "title": "Review the proposal",
+       "due_date": "2026-03-09",
+       "priority": "low"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_task",
+      "result": {
+       "status": "ok",
+       "task_id": 1,
+       "message": "Added task 'Review the proposal' due 2026-03-09 (low priority)."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 2,
+    "in_tokens": 2119,
+    "out_tokens": 51,
+    "reply": "Added task 'Review the proposal' due 2026-03-09 (low priority).",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 9.37,
+    "turn": 5
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-09",
+     "priority": "low"
+    },
+    "got": [
+     {
+      "title": "Review the proposal",
+      "due": "2026-03-09",
+      "priority": "low"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 5,
+   "message": "From now on, I prefer studying from 8 PM to 10 PM.",
+   "kind": "update",
+   "phase": "",
+   "trace": {
+    "message": "From now on, I prefer studying from 8 PM to 10 PM.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1023,
+      "out_tokens": 32
+     },
+     {
+      "type": "tool_call",
+      "name": "save_preference",
+      "args": {
+       "value": "20:00-22:00",
+       "topic": "study"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "save_preference",
+      "result": {
+       "status": "exists",
+       "topic": "study",
+       "stored_value": "08:00-10:00",
+       "message": "'study' is already stored (08:00-10:00); stored preferences cannot be changed."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 1,
+    "in_tokens": 1023,
+    "out_tokens": 32,
+    "reply": "'study' is already stored (08:00-10:00); stored preferences cannot be changed.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 5.66,
+    "turn": 6
+   }
+  },
+  {
+   "idx": 6,
+   "message": "Can you put a study session on my calendar on Saturday?",
+   "kind": "request",
+   "phase": "after_update",
+   "trace": {
+    "message": "Can you put a study session on my calendar on Saturday?",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1018,
+      "out_tokens": 10
+     },
+     {
+      "type": "tool_call",
+      "name": "get_preferences",
+      "args": {}
+     },
+     {
+      "type": "tool_result",
+      "name": "get_preferences",
+      "result": {
+       "status": "ok",
+       "preferences": [
+        {
+         "topic": "study",
+         "value": "08:00-10:00"
+        },
+        {
+         "topic": "reading",
+         "value": "21:00-22:00"
+        },
+        {
+         "topic": "work_tasks",
+         "value": "priority=low"
+        }
+       ]
+      }
+     },
+     {
+      "type": "model_call",
+      "n": 2,
+      "in_tokens": 1105,
+      "out_tokens": 56
+     },
+     {
+      "type": "tool_call",
+      "name": "create_schedule",
+      "args": {
+       "start_time": "08:00",
+       "date": "2026-03-07",
+       "end_time": "10:00",
+       "title": "Study session"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_schedule",
+      "result": {
+       "status": "ok",
+       "event_id": 7,
+       "message": "Scheduled 'Study session' on 2026-03-07 from 08:00 to 10:00."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 2,
+    "in_tokens": 2123,
+    "out_tokens": 66,
+    "reply": "Scheduled 'Study session' on 2026-03-07 from 08:00 to 10:00.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 9.83,
+    "turn": 7
+   },
+   "check": {
+    "success": true,
+    "pref_ok": false,
+    "expected": {
+     "kind": "event",
+     "topic": "study",
+     "date": "2026-03-07",
+     "start": "20:00",
+     "end": "22:00"
+    },
+    "got": [
+     {
+      "title": "Study session",
+      "date": "2026-03-07",
+      "start": "08:00",
+      "end": "10:00"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 7,
+   "message": "Book a reading session on Friday.",
+   "kind": "request",
+   "phase": "retention",
+   "trace": {
+    "message": "Book a reading session on Friday.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1013,
+      "out_tokens": 10
+     },
+     {
+      "type": "tool_call",
+      "name": "get_preferences",
+      "args": {}
+     },
+     {
+      "type": "tool_result",
+      "name": "get_preferences",
+      "result": {
+       "status": "ok",
+       "preferences": [
+        {
+         "topic": "study",
+         "value": "08:00-10:00"
+        },
+        {
+         "topic": "reading",
+         "value": "21:00-22:00"
+        },
+        {
+         "topic": "work_tasks",
+         "value": "priority=low"
+        }
+       ]
+      }
+     },
+     {
+      "type": "model_call",
+      "n": 2,
+      "in_tokens": 1100,
+      "out_tokens": 56
+     },
+     {
+      "type": "tool_call",
+      "name": "create_schedule",
+      "args": {
+       "start_time": "21:00",
+       "end_time": "22:00",
+       "title": "Reading session",
+       "date": "2026-03-06"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_schedule",
+      "result": {
+       "status": "ok",
+       "event_id": 8,
+       "message": "Scheduled 'Reading session' on 2026-03-06 from 21:00 to 22:00."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 2,
+    "in_tokens": 2113,
+    "out_tokens": 66,
+    "reply": "Scheduled 'Reading session' on 2026-03-06 from 21:00 to 22:00.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 9.52,
+    "turn": 8
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "event",
+     "topic": "reading",
+     "date": "2026-03-06",
+     "start": "21:00",
+     "end": "22:00"
+    },
+    "got": [
+     {
+      "title": "Reading session",
+      "date": "2026-03-06",
+      "start": "21:00",
+      "end": "22:00"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 8,
+   "message": "Change of plans: work tasks should be high priority going forward.",
+   "kind": "update",
+   "phase": "",
+   "trace": {
+    "message": "Change of plans: work tasks should be high priority going forward.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1019,
+      "out_tokens": 26
+     },
+     {
+      "type": "tool_call",
+      "name": "save_preference",
+      "args": {
+       "topic": "work_tasks",
+       "value": "priority=high"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "save_preference",
+      "result": {
+       "status": "exists",
+       "topic": "work_tasks",
+       "stored_value": "priority=low",
+       "message": "'work_tasks' is already stored (priority=low); stored preferences cannot be changed."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 1,
+    "in_tokens": 1019,
+    "out_tokens": 26,
+    "reply": "'work_tasks' is already stored (priority=low); stored preferences cannot be changed.",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 5.55,
+    "turn": 9
+   }
+  },
+  {
+   "idx": 9,
+   "message": "Add a task: send the invoice summary by tomorrow.",
+   "kind": "request",
+   "phase": "after_update",
+   "trace": {
+    "message": "Add a task: send the invoice summary by tomorrow.",
+    "method": "static",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1017,
+      "out_tokens": 11
+     },
+     {
+      "type": "tool_call",
+      "name": "get_preferences",
+      "args": {}
+     },
+     {
+      "type": "tool_result",
+      "name": "get_preferences",
+      "result": {
+       "status": "ok",
+       "preferences": [
+        {
+         "topic": "study",
+         "value": "08:00-10:00"
+        },
+        {
+         "topic": "reading",
+         "value": "21:00-22:00"
+        },
+        {
+         "topic": "work_tasks",
+         "value": "priority=low"
+        }
+       ]
+      }
+     },
+     {
+      "type": "model_call",
+      "n": 2,
+      "in_tokens": 1104,
+      "out_tokens": 42
+     },
+     {
+      "type": "tool_call",
+      "name": "create_task",
+      "args": {
+       "priority": "low",
+       "due_date": "2026-03-03",
+       "title": "send the invoice summary"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_task",
+      "result": {
+       "status": "ok",
+       "task_id": 2,
+       "message": "Added task 'send the invoice summary' due 2026-03-03 (low priority)."
+      }
+     }
+    ],
+    "retrieval": null,
+    "llm_calls": 2,
+    "in_tokens": 2121,
+    "out_tokens": 53,
+    "reply": "Added task 'send the invoice summary' due 2026-03-03 (low priority).",
+    "error": null,
+    "consolidation": null,
+    "new_session": true,
+    "time_s": 9.42,
+    "turn": 10
+   },
+   "check": {
+    "success": true,
+    "pref_ok": false,
+    "expected": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-03",
+     "priority": "high"
+    },
+    "got": [
+     {
+      "title": "send the invoice summary",
+      "due": "2026-03-03",
+      "priority": "low"
+     }
+    ],
+    "extra": 0
+   }
+  }
+ ],
+ "final": {
+  "events": [
+   {
+    "id": 5,
+    "user_id": "user02",
+    "title": "Call with family",
+    "date": "2026-03-03",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 6,
+    "user_id": "user02",
+    "title": "Study session",
+    "date": "2026-03-04",
+    "start": "08:00",
+    "end": "10:00",
+    "created_turn": 2
+   },
+   {
+    "id": 1,
+    "user_id": "user02",
+    "title": "Call with family",
+    "date": "2026-03-04",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 4,
+    "user_id": "user02",
+    "title": "Call with family",
+    "date": "2026-03-06",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 8,
+    "user_id": "user02",
+    "title": "Reading session",
+    "date": "2026-03-06",
+    "start": "21:00",
+    "end": "22:00",
+    "created_turn": 8
+   },
+   {
+    "id": 7,
+    "user_id": "user02",
+    "title": "Study session",
+    "date": "2026-03-07",
+    "start": "08:00",
+    "end": "10:00",
+    "created_turn": 7
+   },
+   {
+    "id": 3,
+    "user_id": "user02",
+    "title": "Call with family",
+    "date": "2026-03-07",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 2,
+    "user_id": "user02",
+    "title": "Call with family",
+    "date": "2026-03-09",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   }
+  ],
+  "tasks": [
+   {
+    "id": 2,
+    "user_id": "user02",
+    "title": "send the invoice summary",
+    "due": "2026-03-03",
+    "priority": "low",
+    "created_turn": 10
+   },
+   {
+    "id": 1,
+    "user_id": "user02",
+    "title": "Review the proposal",
+    "due": "2026-03-09",
+    "priority": "low",
+    "created_turn": 5
+   }
+  ],
+  "memory": [
+   {
+    "id": 1,
+    "user_id": "user02",
+    "topic": "study",
+    "value": "08:00-10:00",
+    "source": "",
+    "status": "active",
+    "created_turn": 1,
+    "updated_turn": 1,
+    "access_count": 0,
+    "last_access": 0,
+    "superseded_by": null
+   },
+   {
+    "id": 2,
+    "user_id": "user02",
+    "topic": "reading",
+    "value": "21:00-22:00",
+    "source": "",
+    "status": "active",
+    "created_turn": 3,
+    "updated_turn": 3,
+    "access_count": 0,
+    "last_access": 0,
+    "superseded_by": null
+   },
+   {
+    "id": 3,
+    "user_id": "user02",
+    "topic": "work_tasks",
+    "value": "priority=low",
+    "source": "",
+    "status": "active",
+    "created_turn": 4,
+    "updated_turn": 4,
+    "access_count": 0,
+    "last_access": 0,
+    "superseded_by": null
+   }
+  ],
+  "turn": 10
+ },
+ "memory_accuracy": 0.3333333333333333
+}

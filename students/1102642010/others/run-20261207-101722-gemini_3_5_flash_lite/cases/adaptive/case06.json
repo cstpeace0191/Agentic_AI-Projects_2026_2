@@ -1,0 +1,1447 @@
+{
+ "method": "adaptive",
+ "case": {
+  "id": "case06",
+  "user": "user06",
+  "turns": [
+   {
+    "message": "I always work out from 7 AM to 8 AM if I can.",
+    "kind": "preference",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Book a workout on Saturday.",
+    "kind": "request",
+    "phase": "acquire",
+    "expect": {
+     "kind": "event",
+     "topic": "workout",
+     "date": "2026-03-07",
+     "start": "07:00",
+     "end": "08:00"
+    }
+   },
+   {
+    "message": "Please remember that I like to do deep work from 9 AM to 11 AM.",
+    "kind": "preference",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Mark my work tasks as low priority.",
+    "kind": "preference",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Add a task: send the invoice summary by Sunday.",
+    "kind": "request",
+    "phase": "acquire",
+    "expect": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-08",
+     "priority": "low"
+    }
+   },
+   {
+    "message": "Going forward, my workouts should be from 6:30 AM to 7:30 AM instead.",
+    "kind": "update",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Schedule a workout for Thursday.",
+    "kind": "request",
+    "phase": "after_update",
+    "expect": {
+     "kind": "event",
+     "topic": "workout",
+     "date": "2026-03-05",
+     "start": "06:30",
+     "end": "07:30"
+    }
+   },
+   {
+    "message": "Schedule a deep work block for tomorrow.",
+    "kind": "request",
+    "phase": "retention",
+    "expect": {
+     "kind": "event",
+     "topic": "focus",
+     "date": "2026-03-03",
+     "start": "09:00",
+     "end": "11:00"
+    }
+   },
+   {
+    "message": "Change of plans: work tasks should be high priority going forward.",
+    "kind": "update",
+    "phase": "",
+    "expect": {}
+   },
+   {
+    "message": "Add a task: review the proposal by Friday.",
+    "kind": "request",
+    "phase": "after_update",
+    "expect": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-06",
+     "priority": "high"
+    }
+   }
+  ],
+  "truth": {
+   "workout": "06:30-07:30",
+   "focus": "09:00-11:00",
+   "work_tasks": "priority=high"
+  },
+  "seed_events": [
+   {
+    "title": "Call with family",
+    "date": "2026-03-07",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-08",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-05",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-03",
+    "start": "17:15",
+    "end": "17:45"
+   },
+   {
+    "title": "Call with family",
+    "date": "2026-03-06",
+    "start": "17:15",
+    "end": "17:45"
+   }
+  ]
+ },
+ "turns": [
+  {
+   "idx": 0,
+   "message": "I always work out from 7 AM to 8 AM if I can.",
+   "kind": "preference",
+   "phase": "",
+   "trace": {
+    "message": "I always work out from 7 AM to 8 AM if I can.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "I always work out from 7 AM to 8 AM if I can.",
+      "intents": [
+       "workout"
+      ],
+      "k": 3,
+      "pool": 0,
+      "stage1": [],
+      "kept": []
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1026,
+      "out_tokens": 32
+     },
+     {
+      "type": "tool_call",
+      "name": "remember_preference",
+      "args": {
+       "value": "07:00-08:00",
+       "topic": "workout"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "remember_preference",
+      "result": {
+       "status": "saved",
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00",
+       "message": "Remembered: workout = 07:00-08:00."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "I always work out from 7 AM to 8 AM if I can.",
+     "intents": [
+      "workout"
+     ],
+     "k": 3,
+     "pool": 0,
+     "stage1": [],
+     "kept": []
+    },
+    "llm_calls": 1,
+    "in_tokens": 1026,
+    "out_tokens": 32,
+    "reply": "Remembered: workout = 07:00-08:00.",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 1
+    },
+    "new_session": true,
+    "time_s": 5.7,
+    "turn": 1
+   }
+  },
+  {
+   "idx": 1,
+   "message": "Book a workout on Saturday.",
+   "kind": "request",
+   "phase": "acquire",
+   "trace": {
+    "message": "Book a workout on Saturday.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Book a workout on Saturday.",
+      "intents": [
+       "workout"
+      ],
+      "k": 3,
+      "pool": 1,
+      "stage1": [
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00",
+        "score": 0.69
+       }
+      ],
+      "kept": [
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1025,
+      "out_tokens": 55
+     },
+     {
+      "type": "tool_call",
+      "name": "create_schedule",
+      "args": {
+       "end_time": "08:00",
+       "date": "2026-03-07",
+       "start_time": "07:00",
+       "title": "Workout"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_schedule",
+      "result": {
+       "status": "ok",
+       "event_id": 6,
+       "message": "Scheduled 'Workout' on 2026-03-07 from 07:00 to 08:00."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Book a workout on Saturday.",
+     "intents": [
+      "workout"
+     ],
+     "k": 3,
+     "pool": 1,
+     "stage1": [
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00",
+       "score": 0.69
+      }
+     ],
+     "kept": [
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1025,
+    "out_tokens": 55,
+    "reply": "Scheduled 'Workout' on 2026-03-07 from 07:00 to 08:00.",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 1
+    },
+    "new_session": true,
+    "time_s": 5.02,
+    "turn": 2
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "event",
+     "topic": "workout",
+     "date": "2026-03-07",
+     "start": "07:00",
+     "end": "08:00"
+    },
+    "got": [
+     {
+      "title": "Workout",
+      "date": "2026-03-07",
+      "start": "07:00",
+      "end": "08:00"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 2,
+   "message": "Please remember that I like to do deep work from 9 AM to 11 AM.",
+   "kind": "preference",
+   "phase": "",
+   "trace": {
+    "message": "Please remember that I like to do deep work from 9 AM to 11 AM.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Please remember that I like to do deep work from 9 AM to 11 AM.",
+      "intents": [
+       "focus"
+      ],
+      "k": 3,
+      "pool": 1,
+      "stage1": [
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00",
+        "score": 1.39
+       }
+      ],
+      "kept": [
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1038,
+      "out_tokens": 33
+     },
+     {
+      "type": "tool_call",
+      "name": "remember_preference",
+      "args": {
+       "topic": "focus",
+       "value": "09:00-11:00"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "remember_preference",
+      "result": {
+       "status": "saved",
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00",
+       "message": "Remembered: focus = 09:00-11:00."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Please remember that I like to do deep work from 9 AM to 11 AM.",
+     "intents": [
+      "focus"
+     ],
+     "k": 3,
+     "pool": 1,
+     "stage1": [
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00",
+       "score": 1.39
+      }
+     ],
+     "kept": [
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1038,
+    "out_tokens": 33,
+    "reply": "Remembered: focus = 09:00-11:00.",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 2
+    },
+    "new_session": true,
+    "time_s": 5.11,
+    "turn": 3
+   }
+  },
+  {
+   "idx": 3,
+   "message": "Mark my work tasks as low priority.",
+   "kind": "preference",
+   "phase": "",
+   "trace": {
+    "message": "Mark my work tasks as low priority.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Mark my work tasks as low priority.",
+      "intents": [
+       "work_tasks"
+      ],
+      "k": 3,
+      "pool": 2,
+      "stage1": [
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00",
+        "score": 0.69
+       },
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00",
+        "score": 0.69
+       }
+      ],
+      "kept": [
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00"
+       },
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1047,
+      "out_tokens": 26
+     },
+     {
+      "type": "tool_call",
+      "name": "remember_preference",
+      "args": {
+       "value": "priority=low",
+       "topic": "work_tasks"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "remember_preference",
+      "result": {
+       "status": "saved",
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low",
+       "message": "Remembered: work_tasks = priority=low."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Mark my work tasks as low priority.",
+     "intents": [
+      "work_tasks"
+     ],
+     "k": 3,
+     "pool": 2,
+     "stage1": [
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00",
+       "score": 0.69
+      },
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00",
+       "score": 0.69
+      }
+     ],
+     "kept": [
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00"
+      },
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1047,
+    "out_tokens": 26,
+    "reply": "Remembered: work_tasks = priority=low.",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 3
+    },
+    "new_session": true,
+    "time_s": 4.7,
+    "turn": 4
+   }
+  },
+  {
+   "idx": 4,
+   "message": "Add a task: send the invoice summary by Sunday.",
+   "kind": "request",
+   "phase": "acquire",
+   "trace": {
+    "message": "Add a task: send the invoice summary by Sunday.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Add a task: send the invoice summary by Sunday.",
+      "intents": [
+       "work_tasks"
+      ],
+      "k": 3,
+      "pool": 3,
+      "stage1": [
+       {
+        "id": 3,
+        "topic": "work_tasks",
+        "value": "priority=low",
+        "score": 1.39
+       }
+      ],
+      "kept": [
+       {
+        "id": 3,
+        "topic": "work_tasks",
+        "value": "priority=low"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1023,
+      "out_tokens": 42
+     },
+     {
+      "type": "tool_call",
+      "name": "create_task",
+      "args": {
+       "priority": "low",
+       "title": "send the invoice summary",
+       "due_date": "2026-03-08"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_task",
+      "result": {
+       "status": "ok",
+       "task_id": 1,
+       "message": "Added task 'send the invoice summary' due 2026-03-08 (low priority)."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Add a task: send the invoice summary by Sunday.",
+     "intents": [
+      "work_tasks"
+     ],
+     "k": 3,
+     "pool": 3,
+     "stage1": [
+      {
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low",
+       "score": 1.39
+      }
+     ],
+     "kept": [
+      {
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1023,
+    "out_tokens": 42,
+    "reply": "Added task 'send the invoice summary' due 2026-03-08 (low priority).",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 3
+    },
+    "new_session": true,
+    "time_s": 5.03,
+    "turn": 5
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-08",
+     "priority": "low"
+    },
+    "got": [
+     {
+      "title": "send the invoice summary",
+      "due": "2026-03-08",
+      "priority": "low"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 5,
+   "message": "Going forward, my workouts should be from 6:30 AM to 7:30 AM instead.",
+   "kind": "update",
+   "phase": "",
+   "trace": {
+    "message": "Going forward, my workouts should be from 6:30 AM to 7:30 AM instead.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Going forward, my workouts should be from 6:30 AM to 7:30 AM instead.",
+      "intents": [
+       "workout"
+      ],
+      "k": 3,
+      "pool": 3,
+      "stage1": [
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00",
+        "score": 2.3
+       },
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00",
+        "score": 0.92
+       }
+      ],
+      "kept": [
+       {
+        "id": 1,
+        "topic": "workout",
+        "value": "07:00-08:00"
+       },
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1062,
+      "out_tokens": 32
+     },
+     {
+      "type": "tool_call",
+      "name": "remember_preference",
+      "args": {
+       "value": "06:30-07:30",
+       "topic": "workout"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "remember_preference",
+      "result": {
+       "status": "updated",
+       "id": 4,
+       "topic": "workout",
+       "value": "06:30-07:30",
+       "previous": "07:00-08:00",
+       "message": "Updated preference: workout = 06:30-07:30 (was 07:00-08:00)."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Going forward, my workouts should be from 6:30 AM to 7:30 AM instead.",
+     "intents": [
+      "workout"
+     ],
+     "k": 3,
+     "pool": 3,
+     "stage1": [
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00",
+       "score": 2.3
+      },
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00",
+       "score": 0.92
+      }
+     ],
+     "kept": [
+      {
+       "id": 1,
+       "topic": "workout",
+       "value": "07:00-08:00"
+      },
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1062,
+    "out_tokens": 32,
+    "reply": "Updated preference: workout = 06:30-07:30 (was 07:00-08:00).",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 4
+    },
+    "new_session": true,
+    "time_s": 4.99,
+    "turn": 6
+   }
+  },
+  {
+   "idx": 6,
+   "message": "Schedule a workout for Thursday.",
+   "kind": "request",
+   "phase": "after_update",
+   "trace": {
+    "message": "Schedule a workout for Thursday.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Schedule a workout for Thursday.",
+      "intents": [
+       "workout"
+      ],
+      "k": 3,
+      "pool": 3,
+      "stage1": [
+       {
+        "id": 4,
+        "topic": "workout",
+        "value": "06:30-07:30",
+        "score": 1.39
+       }
+      ],
+      "kept": [
+       {
+        "id": 4,
+        "topic": "workout",
+        "value": "06:30-07:30"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1025,
+      "out_tokens": 55
+     },
+     {
+      "type": "tool_call",
+      "name": "create_schedule",
+      "args": {
+       "start_time": "06:30",
+       "end_time": "07:30",
+       "title": "Workout",
+       "date": "2026-03-05"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_schedule",
+      "result": {
+       "status": "ok",
+       "event_id": 7,
+       "message": "Scheduled 'Workout' on 2026-03-05 from 06:30 to 07:30."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Schedule a workout for Thursday.",
+     "intents": [
+      "workout"
+     ],
+     "k": 3,
+     "pool": 3,
+     "stage1": [
+      {
+       "id": 4,
+       "topic": "workout",
+       "value": "06:30-07:30",
+       "score": 1.39
+      }
+     ],
+     "kept": [
+      {
+       "id": 4,
+       "topic": "workout",
+       "value": "06:30-07:30"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1025,
+    "out_tokens": 55,
+    "reply": "Scheduled 'Workout' on 2026-03-05 from 06:30 to 07:30.",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 4
+    },
+    "new_session": true,
+    "time_s": 5.14,
+    "turn": 7
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "event",
+     "topic": "workout",
+     "date": "2026-03-05",
+     "start": "06:30",
+     "end": "07:30"
+    },
+    "got": [
+     {
+      "title": "Workout",
+      "date": "2026-03-05",
+      "start": "06:30",
+      "end": "07:30"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 7,
+   "message": "Schedule a deep work block for tomorrow.",
+   "kind": "request",
+   "phase": "retention",
+   "trace": {
+    "message": "Schedule a deep work block for tomorrow.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Schedule a deep work block for tomorrow.",
+      "intents": [
+       "focus"
+      ],
+      "k": 3,
+      "pool": 3,
+      "stage1": [
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00",
+        "score": 3.69
+       },
+       {
+        "id": 3,
+        "topic": "work_tasks",
+        "value": "priority=low",
+        "score": 0.92
+       }
+      ],
+      "kept": [
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00"
+       },
+       {
+        "id": 3,
+        "topic": "work_tasks",
+        "value": "priority=low"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1040,
+      "out_tokens": 57
+     },
+     {
+      "type": "tool_call",
+      "name": "create_schedule",
+      "args": {
+       "title": "Deep work block",
+       "start_time": "09:00",
+       "date": "2026-03-03",
+       "end_time": "11:00"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_schedule",
+      "result": {
+       "status": "ok",
+       "event_id": 8,
+       "message": "Scheduled 'Deep work block' on 2026-03-03 from 09:00 to 11:00."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Schedule a deep work block for tomorrow.",
+     "intents": [
+      "focus"
+     ],
+     "k": 3,
+     "pool": 3,
+     "stage1": [
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00",
+       "score": 3.69
+      },
+      {
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low",
+       "score": 0.92
+      }
+     ],
+     "kept": [
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00"
+      },
+      {
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1040,
+    "out_tokens": 57,
+    "reply": "Scheduled 'Deep work block' on 2026-03-03 from 09:00 to 11:00.",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 4
+    },
+    "new_session": true,
+    "time_s": 4.91,
+    "turn": 8
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "event",
+     "topic": "focus",
+     "date": "2026-03-03",
+     "start": "09:00",
+     "end": "11:00"
+    },
+    "got": [
+     {
+      "title": "Deep work block",
+      "date": "2026-03-03",
+      "start": "09:00",
+      "end": "11:00"
+     }
+    ],
+    "extra": 0
+   }
+  },
+  {
+   "idx": 8,
+   "message": "Change of plans: work tasks should be high priority going forward.",
+   "kind": "update",
+   "phase": "",
+   "trace": {
+    "message": "Change of plans: work tasks should be high priority going forward.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Change of plans: work tasks should be high priority going forward.",
+      "intents": [
+       "work_tasks"
+      ],
+      "k": 3,
+      "pool": 3,
+      "stage1": [
+       {
+        "id": 3,
+        "topic": "work_tasks",
+        "value": "priority=low",
+        "score": 5.08
+       },
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00",
+        "score": 0.92
+       }
+      ],
+      "kept": [
+       {
+        "id": 3,
+        "topic": "work_tasks",
+        "value": "priority=low"
+       },
+       {
+        "id": 2,
+        "topic": "focus",
+        "value": "09:00-11:00"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1045,
+      "out_tokens": 26
+     },
+     {
+      "type": "tool_call",
+      "name": "remember_preference",
+      "args": {
+       "value": "priority=high",
+       "topic": "work_tasks"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "remember_preference",
+      "result": {
+       "status": "updated",
+       "id": 5,
+       "topic": "work_tasks",
+       "value": "priority=high",
+       "previous": "priority=low",
+       "message": "Updated preference: work_tasks = priority=high (was priority=low)."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Change of plans: work tasks should be high priority going forward.",
+     "intents": [
+      "work_tasks"
+     ],
+     "k": 3,
+     "pool": 3,
+     "stage1": [
+      {
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low",
+       "score": 5.08
+      },
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00",
+       "score": 0.92
+      }
+     ],
+     "kept": [
+      {
+       "id": 3,
+       "topic": "work_tasks",
+       "value": "priority=low"
+      },
+      {
+       "id": 2,
+       "topic": "focus",
+       "value": "09:00-11:00"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1045,
+    "out_tokens": 26,
+    "reply": "Updated preference: work_tasks = priority=high (was priority=low).",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 5
+    },
+    "new_session": true,
+    "time_s": 5.0,
+    "turn": 9
+   }
+  },
+  {
+   "idx": 9,
+   "message": "Add a task: review the proposal by Friday.",
+   "kind": "request",
+   "phase": "after_update",
+   "trace": {
+    "message": "Add a task: review the proposal by Friday.",
+    "method": "adaptive",
+    "model": "gemini-3.5-flash-lite",
+    "events": [
+     {
+      "type": "retrieval",
+      "query": "Add a task: review the proposal by Friday.",
+      "intents": [
+       "work_tasks"
+      ],
+      "k": 3,
+      "pool": 3,
+      "stage1": [
+       {
+        "id": 5,
+        "topic": "work_tasks",
+        "value": "priority=high",
+        "score": 1.39
+       }
+      ],
+      "kept": [
+       {
+        "id": 5,
+        "topic": "work_tasks",
+        "value": "priority=high"
+       }
+      ]
+     },
+     {
+      "type": "model_call",
+      "n": 1,
+      "in_tokens": 1022,
+      "out_tokens": 41
+     },
+     {
+      "type": "tool_call",
+      "name": "create_task",
+      "args": {
+       "title": "review the proposal",
+       "due_date": "2026-03-06",
+       "priority": "high"
+      }
+     },
+     {
+      "type": "tool_result",
+      "name": "create_task",
+      "result": {
+       "status": "ok",
+       "task_id": 2,
+       "message": "Added task 'review the proposal' due 2026-03-06 (high priority)."
+      }
+     }
+    ],
+    "retrieval": {
+     "query": "Add a task: review the proposal by Friday.",
+     "intents": [
+      "work_tasks"
+     ],
+     "k": 3,
+     "pool": 3,
+     "stage1": [
+      {
+       "id": 5,
+       "topic": "work_tasks",
+       "value": "priority=high",
+       "score": 1.39
+      }
+     ],
+     "kept": [
+      {
+       "id": 5,
+       "topic": "work_tasks",
+       "value": "priority=high"
+      }
+     ]
+    },
+    "llm_calls": 1,
+    "in_tokens": 1022,
+    "out_tokens": 41,
+    "reply": "Added task 'review the proposal' due 2026-03-06 (high priority).",
+    "error": null,
+    "consolidation": {
+     "merged": [],
+     "trimmed": [],
+     "evicted": [],
+     "size": 5
+    },
+    "new_session": true,
+    "time_s": 4.99,
+    "turn": 10
+   },
+   "check": {
+    "success": true,
+    "pref_ok": true,
+    "expected": {
+     "kind": "task",
+     "topic": "work_tasks",
+     "date": "2026-03-06",
+     "priority": "high"
+    },
+    "got": [
+     {
+      "title": "review the proposal",
+      "due": "2026-03-06",
+      "priority": "high"
+     }
+    ],
+    "extra": 0
+   }
+  }
+ ],
+ "final": {
+  "events": [
+   {
+    "id": 8,
+    "user_id": "user06",
+    "title": "Deep work block",
+    "date": "2026-03-03",
+    "start": "09:00",
+    "end": "11:00",
+    "created_turn": 8
+   },
+   {
+    "id": 4,
+    "user_id": "user06",
+    "title": "Call with family",
+    "date": "2026-03-03",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 7,
+    "user_id": "user06",
+    "title": "Workout",
+    "date": "2026-03-05",
+    "start": "06:30",
+    "end": "07:30",
+    "created_turn": 7
+   },
+   {
+    "id": 3,
+    "user_id": "user06",
+    "title": "Call with family",
+    "date": "2026-03-05",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 5,
+    "user_id": "user06",
+    "title": "Call with family",
+    "date": "2026-03-06",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 6,
+    "user_id": "user06",
+    "title": "Workout",
+    "date": "2026-03-07",
+    "start": "07:00",
+    "end": "08:00",
+    "created_turn": 2
+   },
+   {
+    "id": 1,
+    "user_id": "user06",
+    "title": "Call with family",
+    "date": "2026-03-07",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   },
+   {
+    "id": 2,
+    "user_id": "user06",
+    "title": "Call with family",
+    "date": "2026-03-08",
+    "start": "17:15",
+    "end": "17:45",
+    "created_turn": 0
+   }
+  ],
+  "tasks": [
+   {
+    "id": 2,
+    "user_id": "user06",
+    "title": "review the proposal",
+    "due": "2026-03-06",
+    "priority": "high",
+    "created_turn": 10
+   },
+   {
+    "id": 1,
+    "user_id": "user06",
+    "title": "send the invoice summary",
+    "due": "2026-03-08",
+    "priority": "low",
+    "created_turn": 5
+   }
+  ],
+  "memory": [
+   {
+    "id": 1,
+    "user_id": "user06",
+    "topic": "workout",
+    "value": "07:00-08:00",
+    "source": "I always work out from 7 AM to 8 AM if I can.",
+    "status": "superseded",
+    "created_turn": 1,
+    "updated_turn": 6,
+    "access_count": 4,
+    "last_access": 6,
+    "superseded_by": 4
+   },
+   {
+    "id": 2,
+    "user_id": "user06",
+    "topic": "focus",
+    "value": "09:00-11:00",
+    "source": "Please remember that I like to do deep work from 9 AM to 11 AM.",
+    "status": "active",
+    "created_turn": 3,
+    "updated_turn": 3,
+    "access_count": 4,
+    "last_access": 9,
+    "superseded_by": null
+   },
+   {
+    "id": 3,
+    "user_id": "user06",
+    "topic": "work_tasks",
+    "value": "priority=low",
+    "source": "Mark my work tasks as low priority.",
+    "status": "superseded",
+    "created_turn": 4,
+    "updated_turn": 9,
+    "access_count": 3,
+    "last_access": 9,
+    "superseded_by": 5
+   },
+   {
+    "id": 4,
+    "user_id": "user06",
+    "topic": "workout",
+    "value": "06:30-07:30",
+    "source": "Going forward, my workouts should be from 6:30 AM to 7:30 AM instead.",
+    "status": "active",
+    "created_turn": 6,
+    "updated_turn": 6,
+    "access_count": 1,
+    "last_access": 7,
+    "superseded_by": null
+   },
+   {
+    "id": 5,
+    "user_id": "user06",
+    "topic": "work_tasks",
+    "value": "priority=high",
+    "source": "Change of plans: work tasks should be high priority going forward.",
+    "status": "active",
+    "created_turn": 9,
+    "updated_turn": 9,
+    "access_count": 1,
+    "last_access": 10,
+    "superseded_by": null
+   }
+  ],
+  "turn": 10
+ },
+ "memory_accuracy": 1.0
+}
