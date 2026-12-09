@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko" data-default-feed="toss">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en="Ticklab · Paper trading">Ticklab · 모의투자 워크스페이스</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/home.css">
+  <link rel="stylesheet" href="/static/orders.css">
+  <link rel="stylesheet" href="/static/council.css">
+  <script defer src="/static/language.js"></script>
+  <script defer src="/static/messages.js"></script>
+  <script defer src="/static/app.js"></script>
+  <script defer src="/static/instrument.js"></script>
+  <script defer src="/static/security.js"></script>
+  <script defer src="/static/home.js"></script>
+  <script defer src="/static/orders.js"></script>
+  <script defer src="/static/council.js"></script>
+  <script defer src="/static/automation.js"></script>
+  <script defer src="/static/operations.js"></script>
+  <script defer src="/static/us-stock.js"></script>
+</head>
+<body>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M6 3.5h13v17H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2ZM8 7h7m-7 4h7m-7 4h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v6l-6.1 9.1A1.9 1.9 0 0 0 5.5 21h13a1.9 1.9 0 0 0 1.6-2.9L14 9V3M7.6 14h8.8"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7a1.2 1.2 0 0 1 1.8-1l13 7.3a1.2 1.2 0 0 1 0 2l-13 7.3a1.2 1.2 0 0 1-1.8-1Z"/></symbol>
+  <symbol id="i-step" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7V5Zm14 0v14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-nodes" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m7.2 10.8 8.6-4.6M7.2 13.2l8.6 4.6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 8V5H6a3 3 0 0 0 0 6h14v9H6a3 3 0 0 1-3-3V8m13 7h4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.7-4 7.8-8 9-4-1.2-8-4.3-8-9V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.5-5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V4m7 16V9"/></symbol>
+  <symbol id="i-curve" viewBox="0 0 24 24"><path d="m3 16 5-6 4 4 8-9m-5 0h5v5"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M5.5 12h1m11 0h1"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="1.5"/><path d="M8 21h8m-4-3v3"/></symbol>
+
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1.1 6.1-5.5-2.9-5.5 2.9 1.1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-candles" viewBox="0 0 24 24"><path d="M8 3v4m0 7v6m8-16v5m0 8v4"/><rect x="5.5" y="7" width="5" height="7" rx="1"/><rect x="13.5" y="9" width="5" height="8" rx="1"/></symbol>
+</svg>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+<header class="global-header">
+  <div class="header-inner">
+    <a class="brand" href="/home" data-nav="home" aria-label="Ticklab 홈" data-en-aria="Ticklab home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Ticklab</a>
+    <nav class="nav" aria-label="주요 메뉴" data-en-aria="Main navigation">
+      <a href="/home" class="active" data-nav="home" data-en="Home">홈</a>
+      <a href="/workspace" data-nav="workspace" data-en="Stock details">종목 상세</a>
+      <a href="/account" data-nav="account" data-en="Accounts">내 계좌</a>
+      <a href="/council" data-nav="council" data-en="AI Strategy Desk">AI 투자전략실</a>
+    </nav>
+    <button id="symbol-search" class="search-launch" aria-haspopup="dialog" type="button" disabled><svg aria-hidden="true"><use href="#i-search"/></svg><span data-en="Search stocks">종목 검색</span><kbd>/</kbd></button>
+    <span class="paper-label" data-en="Paper trading"><svg aria-hidden="true"><use href="#i-shield"/></svg>모의투자</span>
+  </div>
+</header>
+<main id="main" class="content" tabindex="-1">
+  <div id="notice" class="notice" role="alert" hidden></div>
+  <div class="page-meta">
+    <div class="crumb"><button id="page-back" type="button" disabled data-en="Back"><svg aria-hidden="true"><use href="#i-chevron"/></svg>뒤로가기</button><b id="breadcrumb" data-en="Home">홈</b></div>
+    <div class="page-tools">
+      <div id="ui-feed" role="radiogroup" aria-label="시세 데이터" data-en-aria="Market data source">
+        <label><input type="radio" name="feed" value="toss"><span data-en="Toss">토스 시세</span></label>
+        <label><input type="radio" name="feed" value="sample"><span data-en="Sample data">시연용 데이터</span></label>
+      </div>
+      <div id="ui-language" role="radiogroup" aria-label="화면 언어" data-en-aria="Display language">
+        <label lang="ko"><input type="radio" name="language" value="ko" checked><span>한국어</span></label>
+        <label lang="en"><input type="radio" name="language" value="en"><span>English</span></label>
+      </div>
+      <div class="clock"><svg aria-hidden="true"><use href="#i-clock"/></svg><span id="clock"></span> KST</div>
+    </div>
+  </div>
+  <p id="stock-switch-status" role="status" hidden></p>
+  <header class="page-heading" hidden><h1 id="page-title" data-en="Trading desk">주식 데스크</h1><p id="page-subtitle"></p></header>
+  <section class="view" id="home-view" data-page="home" aria-label="증권 홈" data-en-aria="Markets"></section>
+  <section class="view" id="council-view" data-page="council" aria-label="AI 투자전략실" hidden data-en-aria="AI Strategy Desk"></section>
+  <section class="view" id="paper-account" data-page="account" aria-label="내 모의투자 계좌" hidden data-en-aria="My paper trading accounts"></section>
+  <section class="view" data-page="workspace" aria-label="주식 데스크" hidden data-en-aria="Trading desk">
+    <section class="stock-hero" aria-labelledby="instrument">
+      <div class="stock-overview">
+        <span id="hero-badge" class="hero-badge" aria-hidden="true"></span>
+        <div class="stock-identity"><div class="stock-name"><h1 id="instrument" data-en="Loading stock">종목 불러오는 중</h1><span id="ticker"></span><span id="hero-source" class="source-label">—</span></div>
+          <div class="current-price"><strong id="last-price">—</strong><small data-en="KRW">원</small></div><span id="price-change" class="flat"></span>
+          <div class="stock-trade-actions"><button type="button" id="detail-favorite" aria-pressed="false" data-en="♡ Watchlist">♡ 관심</button><button type="button" id="stock-report-link" data-en="Company report">기업 리포트</button><button type="button" data-order-side="BUY" data-en="Buy">매수</button><button type="button" data-order-side="SELL" data-en="Sell">매도</button></div>
+        </div>
+      </div>
+      <div class="session-stats" aria-label="최근 마감한 5분봉" data-en-aria="Latest closed 5-minute bar">
+        <div class="stats-caption"><svg aria-hidden="true"><use href="#i-candles"/></svg><span id="period-caption" data-en="Latest closed 5-minute bar">최근 마감한 5분봉</span></div>
+        <dl class="ohlcv"><div><dt data-en="Open">시가</dt><dd id="bar-open">—</dd></div><div><dt data-en="High">고가</dt><dd id="bar-high">—</dd></div><div><dt data-en="Low">저가</dt><dd id="bar-low">—</dd></div><div><dt data-en="Volume">거래량</dt><dd id="bar-volume">—</dd></div></dl>
+      </div>
+    </section>
+    <nav class="security-tabs" aria-label="종목 화면" data-en-aria="Stock sections"><button type="button" data-security="chart" aria-pressed="true" data-en="Chart &amp; quotes">차트 · 호가</button><button type="button" data-security="company" aria-pressed="false" data-en="Company">종목정보</button><button type="button" data-security="news" aria-pressed="false" data-en="News &amp; filings">뉴스 · 공시</button><button type="button" data-security="trading" aria-pressed="false" data-en="Trading activity">거래현황</button><button type="button" data-security="community" aria-pressed="false" data-en="Community">커뮤니티</button></nav>
+    <div class="desk-grid" id="stock-workspace">
+      <div class="primary-column">
+        <section class="panel research" id="research" aria-label="종목 자료" hidden data-en-aria="Stock research">
+          <div class="research-nav" id="research-nav" aria-label="정보 항목" data-en-aria="Research topics"></div>
+          <div class="research-body"><div class="research-heading"><div><div id="research-eyebrow" class="research-eyebrow"></div><h2 id="research-title"></h2></div><div class="research-actions"><a id="toss-original" class="original-link" target="_blank" rel="noopener noreferrer" hidden data-en="View on Toss Securities ↗">토스증권에서 보기 ↗</a><button type="button" id="research-retry" class="refresh-research" hidden data-en="Refresh">다시 조회</button></div></div>
+          <p id="research-status" class="research-status" role="status"></p><div id="research-content"></div></div>
+        </section>
+        <section class="panel chart-card" aria-labelledby="chart-title">
+          <header class="panel-head"><div class="section-title"><svg class="blue-icon" aria-hidden="true"><use href="#i-candles"/></svg><h2 id="chart-title" data-en="Price chart">주가 차트</h2></div><span class="source-label" id="chart-source">—</span></header>
+          <div class="period-row" role="group" aria-label="봉 시간 단위" data-en-aria="Bar interval"><span data-en="Interval">봉 단위</span><button type="button" data-interval="5m" aria-pressed="true" data-en="5m">5분</button><button type="button" data-interval="30m" aria-pressed="false" data-en="30m">30분</button><button type="button" data-interval="60m" aria-pressed="false" data-en="60m">60분</button><button type="button" data-interval="120m" aria-pressed="false" data-en="120m">120분</button><button type="button" data-interval="1d" aria-pressed="false" data-en="Daily">일봉</button><button type="button" data-interval="1w" aria-pressed="false" data-en="Weekly">주봉</button><button type="button" data-interval="1mo" aria-pressed="false" data-en="Monthly">월봉</button></div>
+          <div class="chart-toolbar"><div class="chart-ranges" role="group" aria-label="표시할 봉 개수" data-en-aria="Number of bars"><button type="button" data-chart-count="32" aria-pressed="false" data-en="32 bars">32봉</button><button type="button" data-chart-count="64" class="selected" aria-pressed="true" data-en="64 bars">64봉</button><button type="button" data-chart-count="120" aria-pressed="false" data-en="120 bars">120봉</button></div>
+            <div class="chart-layers" role="group" aria-label="차트 표시 항목" data-en-aria="Chart overlays"><button class="selected" type="button" data-layer="levels" aria-pressed="true" data-en="Support &amp; resistance">지지·저항</button><button class="selected" type="button" data-layer="events" aria-pressed="true" data-en="Trades">매매 기록</button></div>
+          </div>
+          <div class="chart-message" id="chart-message" role="status" hidden></div>
+          <div class="plot-wrap"><canvas id="chart" tabindex="0" aria-label="5분봉 차트" data-en-aria="5-minute chart"></canvas><div id="tooltip" class="tooltip" hidden></div></div>
+          <div class="chart-footer"><div class="chart-legend"><span data-en="Up"><i class="line-up"></i>상승</span><span data-en="Down"><i class="line-down"></i>하락</span><span data-en="Fills"><i class="legend-dot"></i>체결</span></div><span id="candle-state" data-en="5-minute bars · KST">5분봉 · KST</span></div>
+          <div class="chart-stats"><div><span>RSI <small>(14)</small></span><strong id="rsi">—</strong></div><div><span data-en="Relative volume">상대 거래량</span><strong id="rvol">—</strong></div><div><span data-en="Support">지지 가격 <small data-en="(KRW)">(원)</small></span><strong id="support">—</strong></div></div>
+        </section>
+      </div>
+      <aside class="rail" aria-label="모의주문과 시세" data-en-aria="Paper orders and quotes">
+        <div class="feed-connection" id="feed-connection" hidden><span id="feed-state"></span><button type="button" class="refresh-research" id="retry-feed" data-en="Reconnect market data">시세 다시 연결</button></div>
+        <section id="manual-ticket" class="panel" aria-label="모의주문" data-en-aria="Paper order"></section>
+        <section class="panel quote-panel" aria-labelledby="quote-heading">
+          <div class="panel-head"><div class="section-title"><svg class="blue-icon" aria-hidden="true"><use href="#i-bars"/></svg><h2 id="quote-heading" data-en="Best quotes">최우선 호가</h2></div><span class="quiet" id="quote-time">—</span></div>
+          <dl class="quote-list"><div class="ask-row"><dt data-en="Best ask">매도 1호가</dt><dd id="ask-price">—</dd></div><div class="bid-row"><dt data-en="Best bid">매수 1호가</dt><dd id="bid-price">—</dd></div></dl>
+          <div class="quote-spread"><span data-en="Bid–ask spread">호가 차이</span><b id="quote-spread">—</b></div>
+        </section>
+        <section class="panel watch-panel"><div class="panel-head"><div class="section-title"><svg class="watch-star" aria-hidden="true"><use href="#i-star"/></svg><h2 data-en="Stock shortcuts">종목 바로가기</h2></div><button type="button" class="refresh-research" id="browse-stocks" aria-haspopup="dialog" data-en="Search all stocks">전체 종목 검색</button></div><div id="watch-items"></div><p id="switch-hint" class="mode-note" hidden></p></section>
+      </aside>
+    </div>
+  </section>
+  <section class="view" id="us-stock" data-page="us" hidden aria-label="미국 종목 상세" data-en-aria="US stock details"></section>
+</main>
+<dialog id="stock-dialog" aria-labelledby="search-title">
+  <div class="dialog-head"><h2 id="search-title" data-en="Search Korean stocks">국내 종목 검색</h2><button id="search-close" type="button" aria-label="검색 닫기" data-en-aria="Close search"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="search-field"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="stock-query" type="search" autocomplete="off" placeholder="종목명 또는 종목 코드" aria-label="종목명 또는 종목 코드" data-en-placeholder="Company name or ticker" data-en-aria="Company name or ticker"></div>
+  <div class="search-tools"><span id="search-count" role="status"></span><select id="stock-market" aria-label="검색할 시장" data-en-aria="Market to search"><option value="" data-en="All markets">전체 시장</option><option value="KOSPI" data-en="KOSPI">코스피</option><option value="KOSDAQ" data-en="KOSDAQ">코스닥</option><option value="KR_ETC" data-en="Other Korean listings">기타 국내</option></select></div>
+  <p id="directory-note" class="mode-note" hidden></p><div id="search-results"></div>
+  <button type="button" class="refresh-research" id="more-stocks" hidden data-en="Show more">더 보기</button>
+</dialog>
+</body></html>

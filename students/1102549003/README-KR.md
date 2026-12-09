@@ -1,61 +1,40 @@
-# 프로젝트 이름
+# Ticklab · 에이전트의 판단에서 모의체결까지
 
-> 한 줄 소개: 이 에이전트가 무엇을 하는지 한 문장으로 적어 주세요.
+에이전틱 AI 텀 프로젝트 · 학번 **1102549003** · [English](README-EN.md)
 
-- **학번**: 1102549003
-- **GitHub ID**: @your-github-id
-- **이름**: (선택)
+같은 종목을 보고 매수 담당은 진입을, 매도 담당은 관망을 주장할 때 어떤 근거와 주문 조건이 남을까? Ticklab은 두 담당의 첫 제안과 반론을 기록하고, 투자전략가가 선택한 계획이 이후 호가에서 얼마만큼 체결되는지 보여주는 국내·미국 주식 모의투자 앱이다.
 
-## 📌 프로젝트 개요
+## 바로 실행
 
-- **문제 정의**: 어떤 문제를 해결하나요?
-- **에이전트의 역할**: 에이전트가 스스로 계획하고 판단하고 도구를 쓰는 부분은 무엇인가요?
-- **차별점**: 단순 챗봇이나 규칙 기반 방법과 비교해 무엇이 나은가요?
+Python 3.12가 설치된 컴퓨터에서 저장소를 받은 뒤 다음 명령을 실행한다. 첫 실행에는 의존성을 내려받을 인터넷 연결이 필요하다.
 
-## 🏗️ 시스템 구조
-
-- 사용한 LLM / 프레임워크: (예: Claude API, LangGraph, Google ADK, OpenAI Agents SDK ...)
-- 에이전트 구성: (단일 / 멀티 에이전트, 각 에이전트의 역할)
-- 사용한 도구(Tools) / 외부 API / MCP 서버:
-- 메모리 / RAG 구성:
-
-![architecture](docs/architecture.png)
-
-## ⚙️ 실행 방법
-
-```bash
-cd src
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env              # .env 에 본인 API 키 입력 (.env 는 절대 커밋 금지)
-python main.py
+```sh
+cd students/1102549003
+python3.12 execution_files/run.py
 ```
 
-| 환경 변수 | 설명 |
+Windows에서는 `py -3.12 execution_files/run.py`를 사용한다. **시연용 데이터**에서는 키 없이 차트와 수동 모의주문을 체험할 수 있다. 세 가지 AI 기능을 사용하려면 처음 한 번 `src/.env.example`을 같은 폴더에 `.env`라는 이름으로 복사하고 `OPENAI_API_KEY`를 입력한다. 이미 `src/.env`가 있으면 그 파일을 편집한다. 서버가 실행 중이었다면 다시 시작한 뒤 **AI 투자전략실**을 연다. [첫 실행과 API 키 설정](docs/run.md) · [시연용 전략실 열기](http://127.0.0.1:8768/council?data=sample)
+
+## 에이전트가 하는 일
+
+| 기능 | 판단 과정과 결과 |
 |---|---|
-| `ANTHROPIC_API_KEY` | 예시 |
+| 자동매매 | 기술·거래흐름 분석 → 매수·매도 양측 제안 → 상호 반론 → 투자전략가의 최종 판단. 서버가 가용 자금, 보유량, 주문 조건과 새 호가를 검사해 모의체결한다. |
+| 1분 단기투자 | 전담 에이전트가 최근 확정 분봉, 호가, 세션 예산과 잔여 시간으로 매수·관망·매도 및 비중을 결정한다. |
+| 기업 리포트 | 기술·거래흐름·정보 분석을 종합하고 기업 자료의 출처를 표시한 PDF를 생성한다. |
 
-## 🎬 데모
+시연용 시세와 토스 시세에서 같은 앱과 일곱 역할별 스킬을 사용한다. AI 기능에는 개인 OpenAI API 키가 필요하다. 수동·자동·단기투자 계좌는 데이터 모드별로 각각 분리된다. 실행 결과는 로컬 SQLite에 남는다.
 
-- 데모 영상: (YouTube / Google Drive 링크)
-- 실행 예시 (입력 → 출력):
+처음 시연할 때는 엔비디아 자동매매 설정, 10분 단기투자 세션 시작, 애플 기업 리포트 PDF 생성 순서로 따라갈 수 있다. [세 기능 사용법](docs/features.md)
 
-## 📊 결과 및 평가
+## 평가와 제출물
 
-- 평가 방법, 결과, 한계점
-
-## 📂 제출물
+포함된 회귀 테스트 36개가 모두 통과했다. 역할별 지침 전달, 주문 조건 검증, 시연 계좌 분리, PDF 생성을 검증했다. 테스트는 시세와 모델 응답을 통제해 시스템 동작을 확인한다. 전략 수익률과 실제 시장의 체결 품질은 평가 범위 밖이다.
 
 | 항목 | 위치 |
 |---|---|
-| 소스 코드 | [`src/`](src/) |
-| 발표 자료 (PPTX, PDF) | [`presentation/`](presentation/) |
-| 문서 (기능, SW 구조, 컴파일·실행 방법, 참고 문헌) | [`docs/`](docs/) |
-| 실행 파일 | [`execution_files/`](execution_files/) |
-| 기타 파일 (압축 파일 등) | [`others/`](others/) |
-
-## 📚 참고 자료
-
--
+| 소스 및 의존성 | [src](src/) · [requirements.txt](src/requirements.txt) |
+| 실행 파일 | [run.py](execution_files/run.py) |
+| 설명 문서 | [첫 실행·API 키](docs/run.md) · [세 기능 사용법](docs/features.md) · [SW 구조도·에이전트와 스킬](docs/architecture.md) · [폴더와 파일별 역할](docs/source-map.md) · [설치·테스트](docs/build.md) · [참고 자료](docs/references.md) |
+| 발표 자료 | [최종 발표 PPTX](presentation/1102549003_final.pptx) · [최종 발표 PDF](presentation/1102549003_final.pdf) |
+| 기타 자료 | [others](others/) |

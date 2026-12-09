@@ -1,0 +1,13 @@
+# Runtime dependencies tested together with CPython 3.12.
+google-adk[openai]==2.14.0
+google-genai==2.34.0
+openai==2.54.0
+fastapi==0.165.0
+starlette==1.10.0
+pydantic==2.14.4
+httpx==0.29.0
+websockets==15.0.1
+uvicorn==0.55.0
+python-dotenv==1.2.4
+reportlab==4.5.1
+tzdata==2025.2; sys_platform == "win32"
