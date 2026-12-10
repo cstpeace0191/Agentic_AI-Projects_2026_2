@@ -1,0 +1,7 @@
+# Packages needed by the ROMANCER hotline demo and by the scripts in this folder.
+# Tested with Python 3.13 and the versions in comments.
+numpy        # 2.5.5
+matplotlib   # 3.11.2
+scipy        # 1.18.1
+networkx     # 3.7
+dill         # 0.4.1
