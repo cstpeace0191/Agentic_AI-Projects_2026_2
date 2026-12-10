@@ -1,0 +1,1028 @@
+{
+ "prompts": {
+  "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+  "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+  "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+  "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+  "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+  "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+ },
+ "s1": {
+  "rounds": [
+   {
+    "round": 0,
+    "kind": "baseline",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+    "brief": "## Mock predictor\n1. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n2. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n3. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n4. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "prioritized": 0.28,
+     "specific": 0.4,
+     "score": 0.436,
+     "raw": "{\"covered\": [0, 1, 1, 0, 1, 1, 0, 0], \"prioritized\": 0.28, \"specific\": 0.4}"
+    },
+    "score": 0.436,
+    "accepted": true,
+    "prev_best": null
+   },
+   {
+    "round": 1,
+    "kind": "proposal",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+    "brief": "## Mock predictor\n1. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n2. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "prioritized": 0.43,
+     "specific": 0.4,
+     "score": 0.541,
+     "raw": "{\"covered\": [1, 1, 1, 0, 1, 1, 0, 0], \"prioritized\": 0.43, \"specific\": 0.4}"
+    },
+    "score": 0.541,
+    "accepted": true,
+    "prev_best": 0.436
+   },
+   {
+    "round": 2,
+    "kind": "proposal",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Be concise: list at most 3 issues. (bad)",
+    "brief": "## Mock predictor\n1. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n2. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "prioritized": 0.37,
+     "specific": 0.4,
+     "score": 0.379,
+     "raw": "{\"covered\": [0, 1, 1, 0, 0, 1, 0, 0], \"prioritized\": 0.37, \"specific\": 0.4}"
+    },
+    "score": 0.379,
+    "accepted": false,
+    "prev_best": 0.541
+   },
+   {
+    "round": 3,
+    "kind": "proposal",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+    "brief": "## Mock predictor\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; investigate first\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n6. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "prioritized": 0.96,
+     "specific": 0.4,
+     "score": 0.722,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 0, 0], \"prioritized\": 0.96, \"specific\": 0.4}"
+    },
+    "score": 0.722,
+    "accepted": true,
+    "prev_best": 0.541
+   }
+  ],
+  "versions": [
+   {
+    "v": 0,
+    "round": 0,
+    "score": 0.436,
+    "accepted": true,
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking."
+   },
+   {
+    "v": 1,
+    "round": 1,
+    "score": 0.541,
+    "accepted": true,
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt)"
+   },
+   {
+    "v": 2,
+    "round": 2,
+    "score": 0.379,
+    "accepted": false,
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Be concise: list at most 3 issues. (bad)"
+   },
+   {
+    "v": 3,
+    "round": 3,
+    "score": 0.722,
+    "accepted": true,
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)"
+   }
+  ],
+  "best": {
+   "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+   "score": 0.722,
+   "round": 3,
+   "judge": {
+    "covered": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "prioritized": 0.96,
+    "specific": 0.4,
+    "score": 0.722,
+    "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 0, 0], \"prioritized\": 0.96, \"specific\": 0.4}"
+   }
+  }
+ },
+ "s2": {
+  "candidates": [
+   {
+    "id": "s0t0r0d0w1",
+    "label": "Predict",
+    "config": {
+     "summarize": 0,
+     "tools": 0,
+     "reflect": 0,
+     "debate": 0,
+     "aggregate": 1
+    },
+    "n_agents": 1,
+    "n_llm": 1,
+    "requests": 2,
+    "score": 0.722,
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "prioritized": 0.96,
+     "specific": 0.4,
+     "score": 0.722,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 0, 0], \"prioritized\": 0.96, \"specific\": 0.4}"
+    },
+    "brief": "## Mock predictor\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; investigate first\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n6. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n⟦R⟧",
+    "graph": {
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Customer feedback",
+       "role": "INPUT",
+       "group": "input",
+       "block": null,
+       "x": 90,
+       "y": 60.0,
+       "layer": 0
+      },
+      {
+       "id": "predictor_1",
+       "label": "Predictor",
+       "role": "PREDICT",
+       "group": "final",
+       "block": "Predict",
+       "x": 266,
+       "y": 60.0,
+       "layer": 1
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "predictor_1",
+       "kind": "flow"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Predict",
+       "x": 188.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      }
+     ],
+     "width": 356,
+     "height": 120,
+     "node_w": 132,
+     "node_h": 46,
+     "layers": [
+      [
+       "input"
+      ],
+      [
+       "predictor_1"
+      ]
+     ],
+     "explain": [
+      "One analyst drafts the brief."
+     ]
+    },
+    "prompts": {
+     "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+     "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+     "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+     "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+     "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+     "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+    }
+   },
+   {
+    "id": "s0t1r0d0w1",
+    "label": "Tools → Predict",
+    "config": {
+     "summarize": 0,
+     "tools": 1,
+     "reflect": 0,
+     "debate": 0,
+     "aggregate": 1
+    },
+    "n_agents": 2,
+    "n_llm": 1,
+    "requests": 2,
+    "score": 0.805,
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "prioritized": 1.0,
+     "specific": 0.4,
+     "score": 0.805,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 0], \"prioritized\": 1.0, \"specific\": 0.4}"
+    },
+    "brief": "## Mock predictor\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; investigate first\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n⟦R⟧",
+    "graph": {
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Customer feedback",
+       "role": "INPUT",
+       "group": "input",
+       "block": null,
+       "x": 90,
+       "y": 60.0,
+       "layer": 0
+      },
+      {
+       "id": "feedback_tools",
+       "label": "Feedback tools",
+       "role": "TOOL (no LLM)",
+       "group": "tool",
+       "block": "Tools",
+       "x": 266,
+       "y": 60.0,
+       "layer": 1
+      },
+      {
+       "id": "predictor_1",
+       "label": "Predictor",
+       "role": "PREDICT",
+       "group": "final",
+       "block": "Predict",
+       "x": 442,
+       "y": 60.0,
+       "layer": 2
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "feedback_tools",
+       "kind": "flow"
+      },
+      {
+       "from": "feedback_tools",
+       "to": "predictor_1",
+       "kind": "flow"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Tools",
+       "x": 188.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Predict",
+       "x": 364.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      }
+     ],
+     "width": 532,
+     "height": 120,
+     "node_w": 132,
+     "node_h": 46,
+     "layers": [
+      [
+       "input"
+      ],
+      [
+       "feedback_tools"
+      ],
+      [
+       "predictor_1"
+      ]
+     ],
+     "explain": [
+      "A deterministic tool tags every line (category, severity) and hands the evidence to the analysts.",
+      "One analyst drafts the brief."
+     ]
+    },
+    "prompts": {
+     "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+     "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+     "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+     "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+     "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+     "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+    }
+   },
+   {
+    "id": "s1t1r1d0w1",
+    "label": "Summarize → Tools → Predict → Reflect×1",
+    "config": {
+     "summarize": 1,
+     "tools": 1,
+     "reflect": 1,
+     "debate": 0,
+     "aggregate": 1
+    },
+    "n_agents": 5,
+    "n_llm": 4,
+    "requests": 5,
+    "score": 0.894,
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 1.0,
+     "specific": 0.47,
+     "score": 0.894,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 1], \"prioritized\": 1.0, \"specific\": 0.47}"
+    },
+    "brief": "## Mock refiner\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; owner/KPI: Security lead; 0 cross-account reads\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n8. **Issue:** [App Store] Face ID login fails every other time. — **Action:** fix the biometric retry flow; investigate first\n9. **Issue:** [Social] Please add dark mode. — **Action:** schedule dark mode; investigate first\n⟦R⟧",
+    "graph": {
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Customer feedback",
+       "role": "INPUT",
+       "group": "input",
+       "block": null,
+       "x": 90,
+       "y": 60.0,
+       "layer": 0
+      },
+      {
+       "id": "summarizer",
+       "label": "Summarizer",
+       "role": "SUMMARIZE",
+       "group": "sequential",
+       "block": "Summarize",
+       "x": 266,
+       "y": 60.0,
+       "layer": 1
+      },
+      {
+       "id": "feedback_tools",
+       "label": "Feedback tools",
+       "role": "TOOL (no LLM)",
+       "group": "tool",
+       "block": "Tools",
+       "x": 442,
+       "y": 60.0,
+       "layer": 2
+      },
+      {
+       "id": "predictor_1",
+       "label": "Predictor",
+       "role": "PREDICT",
+       "group": "sequential",
+       "block": "Predict",
+       "x": 618,
+       "y": 60.0,
+       "layer": 3
+      },
+      {
+       "id": "critic_r1_1",
+       "label": "Critic r1",
+       "role": "REFLECT",
+       "group": "sequential",
+       "block": "Reflect round 1",
+       "x": 794,
+       "y": 60.0,
+       "layer": 4
+      },
+      {
+       "id": "refiner_r1_1",
+       "label": "Refiner r1",
+       "role": "REVISE",
+       "group": "final",
+       "block": "Reflect round 1",
+       "x": 970,
+       "y": 60.0,
+       "layer": 5
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "summarizer",
+       "kind": "flow"
+      },
+      {
+       "from": "summarizer",
+       "to": "feedback_tools",
+       "kind": "flow"
+      },
+      {
+       "from": "feedback_tools",
+       "to": "predictor_1",
+       "kind": "flow"
+      },
+      {
+       "from": "predictor_1",
+       "to": "critic_r1_1",
+       "kind": "chain"
+      },
+      {
+       "from": "critic_r1_1",
+       "to": "refiner_r1_1",
+       "kind": "chain"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Summarize",
+       "x": 188.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Tools",
+       "x": 364.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Predict",
+       "x": 540.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Reflect round 1",
+       "x": 716.0,
+       "y": 15.0,
+       "w": 332.0,
+       "h": 80.0
+      }
+     ],
+     "width": 1060,
+     "height": 120,
+     "node_w": 132,
+     "node_h": 46,
+     "layers": [
+      [
+       "input"
+      ],
+      [
+       "summarizer"
+      ],
+      [
+       "feedback_tools"
+      ],
+      [
+       "predictor_1"
+      ],
+      [
+       "critic_r1_1"
+      ],
+      [
+       "refiner_r1_1"
+      ]
+     ],
+     "explain": [
+      "A summarizer first condenses the raw feedback.",
+      "A deterministic tool tags every line (category, severity) and hands the evidence to the analysts.",
+      "One analyst drafts the brief.",
+      "Reflect round 1: each draft is critiqued, then rewritten by a refiner."
+     ]
+    },
+    "prompts": {
+     "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+     "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+     "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+     "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+     "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+     "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+    }
+   },
+   {
+    "id": "s0t0r0d0w3",
+    "label": "Predict×3 → Aggregate",
+    "config": {
+     "summarize": 0,
+     "tools": 0,
+     "reflect": 0,
+     "debate": 0,
+     "aggregate": 3
+    },
+    "n_agents": 4,
+    "n_llm": 4,
+    "requests": 5,
+    "score": 0.73,
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+     ],
+     "prioritized": 1.0,
+     "specific": 0.4,
+     "score": 0.73,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 0, 0], \"prioritized\": 1.0, \"specific\": 0.4}"
+    },
+    "brief": "## Mock aggregator\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; investigate first\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n⟦R⟧",
+    "graph": {
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Customer feedback",
+       "role": "INPUT",
+       "group": "input",
+       "block": null,
+       "x": 90,
+       "y": 124.0,
+       "layer": 0
+      },
+      {
+       "id": "predictor_1",
+       "label": "Predictor 1",
+       "role": "PREDICT",
+       "group": "parallel",
+       "block": "Parallel analysts",
+       "x": 266,
+       "y": 60.0,
+       "layer": 1
+      },
+      {
+       "id": "predictor_2",
+       "label": "Predictor 2",
+       "role": "PREDICT",
+       "group": "parallel",
+       "block": "Parallel analysts",
+       "x": 266,
+       "y": 124.0,
+       "layer": 1
+      },
+      {
+       "id": "predictor_3",
+       "label": "Predictor 3",
+       "role": "PREDICT",
+       "group": "parallel",
+       "block": "Parallel analysts",
+       "x": 266,
+       "y": 188.0,
+       "layer": 1
+      },
+      {
+       "id": "aggregator",
+       "label": "Aggregator",
+       "role": "AGGREGATE",
+       "group": "final",
+       "block": "Aggregate",
+       "x": 442,
+       "y": 124.0,
+       "layer": 2
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "predictor_1",
+       "kind": "flow"
+      },
+      {
+       "from": "input",
+       "to": "predictor_2",
+       "kind": "flow"
+      },
+      {
+       "from": "input",
+       "to": "predictor_3",
+       "kind": "flow"
+      },
+      {
+       "from": "predictor_1",
+       "to": "aggregator",
+       "kind": "flow"
+      },
+      {
+       "from": "predictor_2",
+       "to": "aggregator",
+       "kind": "flow"
+      },
+      {
+       "from": "predictor_3",
+       "to": "aggregator",
+       "kind": "flow"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Parallel analysts",
+       "x": 188.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 208.0
+      },
+      {
+       "label": "Aggregate",
+       "x": 364.0,
+       "y": 79.0,
+       "w": 156.0,
+       "h": 80.0
+      }
+     ],
+     "width": 532,
+     "height": 248,
+     "node_w": 132,
+     "node_h": 46,
+     "layers": [
+      [
+       "input"
+      ],
+      [
+       "predictor_1",
+       "predictor_2",
+       "predictor_3"
+      ],
+      [
+       "aggregator"
+      ]
+     ],
+     "explain": [
+      "3 analysts draft a brief independently, in parallel.",
+      "An aggregator merges all answers into the final brief."
+     ]
+    },
+    "prompts": {
+     "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+     "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+     "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+     "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+     "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+     "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+    }
+   },
+   {
+    "id": "s0t1r1d0w1",
+    "label": "Tools → Predict → Reflect×1",
+    "config": {
+     "summarize": 0,
+     "tools": 1,
+     "reflect": 1,
+     "debate": 0,
+     "aggregate": 1
+    },
+    "n_agents": 4,
+    "n_llm": 3,
+    "requests": 4,
+    "score": 0.896,
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 1.0,
+     "specific": 0.48,
+     "score": 0.896,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 1], \"prioritized\": 1.0, \"specific\": 0.48}"
+    },
+    "brief": "## Mock refiner\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; owner/KPI: Security lead; 0 cross-account reads\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n8. **Issue:** [App Store] Face ID login fails every other time. — **Action:** fix the biometric retry flow; investigate first\n⟦R⟧",
+    "graph": {
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Customer feedback",
+       "role": "INPUT",
+       "group": "input",
+       "block": null,
+       "x": 90,
+       "y": 60.0,
+       "layer": 0
+      },
+      {
+       "id": "feedback_tools",
+       "label": "Feedback tools",
+       "role": "TOOL (no LLM)",
+       "group": "tool",
+       "block": "Tools",
+       "x": 266,
+       "y": 60.0,
+       "layer": 1
+      },
+      {
+       "id": "predictor_1",
+       "label": "Predictor",
+       "role": "PREDICT",
+       "group": "sequential",
+       "block": "Predict",
+       "x": 442,
+       "y": 60.0,
+       "layer": 2
+      },
+      {
+       "id": "critic_r1_1",
+       "label": "Critic r1",
+       "role": "REFLECT",
+       "group": "sequential",
+       "block": "Reflect round 1",
+       "x": 618,
+       "y": 60.0,
+       "layer": 3
+      },
+      {
+       "id": "refiner_r1_1",
+       "label": "Refiner r1",
+       "role": "REVISE",
+       "group": "final",
+       "block": "Reflect round 1",
+       "x": 794,
+       "y": 60.0,
+       "layer": 4
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "feedback_tools",
+       "kind": "flow"
+      },
+      {
+       "from": "feedback_tools",
+       "to": "predictor_1",
+       "kind": "flow"
+      },
+      {
+       "from": "predictor_1",
+       "to": "critic_r1_1",
+       "kind": "chain"
+      },
+      {
+       "from": "critic_r1_1",
+       "to": "refiner_r1_1",
+       "kind": "chain"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Tools",
+       "x": 188.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Predict",
+       "x": 364.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Reflect round 1",
+       "x": 540.0,
+       "y": 15.0,
+       "w": 332.0,
+       "h": 80.0
+      }
+     ],
+     "width": 884,
+     "height": 120,
+     "node_w": 132,
+     "node_h": 46,
+     "layers": [
+      [
+       "input"
+      ],
+      [
+       "feedback_tools"
+      ],
+      [
+       "predictor_1"
+      ],
+      [
+       "critic_r1_1"
+      ],
+      [
+       "refiner_r1_1"
+      ]
+     ],
+     "explain": [
+      "A deterministic tool tags every line (category, severity) and hands the evidence to the analysts.",
+      "One analyst drafts the brief.",
+      "Reflect round 1: each draft is critiqued, then rewritten by a refiner."
+     ]
+    },
+    "prompts": {
+     "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+     "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+     "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+     "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+     "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+     "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+    }
+   }
+  ],
+  "selected": "s0t1r1d0w1"
+ },
+ "s3": {
+  "id": "s0t1r1d0w1",
+  "cfg": {
+   "summarize": 0,
+   "tools": 1,
+   "reflect": 1,
+   "debate": 0,
+   "aggregate": 1
+  },
+  "label": "Tools → Predict → Reflect×1",
+  "prompts": {
+   "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+   "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+   "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+   "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue. Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+   "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+   "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+  },
+  "score": 0.934,
+  "base_score": 0.896,
+  "brief": "## Mock refiner\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; owner/KPI: Security lead; 0 cross-account reads\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; owner/KPI: Payments ops; refund SLA <= 2 days\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; owner/KPI: Payments; <0.5% unknown-state payments\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; owner/KPI: CTO; report ready for partner\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n8. **Issue:** [App Store] Face ID login fails every other time. — **Action:** fix the biometric retry flow; investigate first\n9. **Issue:** [Social] Please add dark mode. — **Action:** schedule dark mode; investigate first\n⟦R⟧",
+  "judge": {
+   "covered": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "prioritized": 1.0,
+   "specific": 0.67,
+   "score": 0.934,
+   "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 1], \"prioritized\": 1.0, \"specific\": 0.67}"
+  },
+  "rounds": [
+   {
+    "role": "critic",
+    "parent_prompt": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+    "prompt": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific. Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+    "brief": "## Mock refiner\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; owner/KPI: Security lead; 0 cross-account reads\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n8. **Issue:** [App Store] Face ID login fails every other time. — **Action:** fix the biometric retry flow; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 1.0,
+     "specific": 0.48,
+     "score": 0.896,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 1], \"prioritized\": 1.0, \"specific\": 0.48}"
+    },
+    "score": 0.896,
+    "before": 0.896,
+    "accepted": false,
+    "context": "WORKFLOW CONTEXT: Tools → Predict → Reflect×1. This agent (critic): it reads from: predictor; its output goes to: refiner. Make the instruction fit that interplay. METRIC FEEDBACK: covered 8/8 gold issues, prioritization 1.0, specificity 0.48."
+   },
+   {
+    "role": "predictor",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt)",
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking. Rank by user impact: put security/privacy and money-loss issues first. (opt) Merge duplicate reports, ignore praise, cite the channel and give one concrete action each. (opt) Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+    "brief": "## Mock refiner\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; owner/KPI: Security lead; 0 cross-account reads\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; investigate first\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; investigate first\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; investigate first\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n8. **Issue:** [App Store] Face ID login fails every other time. — **Action:** fix the biometric retry flow; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 1.0,
+     "specific": 0.48,
+     "score": 0.896,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 1], \"prioritized\": 1.0, \"specific\": 0.48}"
+    },
+    "score": 0.896,
+    "before": 0.896,
+    "accepted": false,
+    "context": "WORKFLOW CONTEXT: Tools → Predict → Reflect×1. This agent (predictor): it reads from: tools; its output goes to: critic. Make the instruction fit that interplay. METRIC FEEDBACK: covered 8/8 gold issues, prioritization 1.0, specificity 0.48."
+   },
+   {
+    "role": "refiner",
+    "parent_prompt": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+    "prompt": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue. Rank by user impact: put security/privacy and money-loss issues first. (opt)",
+    "brief": "## Mock refiner\n1. **Issue:** [Support] Ticket #4471: after switching between her two accounts, a user saw a transaction list that wasn't hers (screenshot attached). — **Action:** hotfix the account-switch session bug and notify affected users; owner/KPI: Security lead; 0 cross-account reads\n2. **Issue:** [App Store] Charged twice for one transfer fee, still waiting for my money back. — **Action:** auto-reverse duplicate charges within 24h; owner/KPI: Payments ops; refund SLA <= 2 days\n3. **Issue:** [Social] \"App froze on the pay screen, no idea if I was charged\" (320 likes) — **Action:** make payment status idempotent and always show a result screen; owner/KPI: Payments; <0.5% unknown-state payments\n4. **Issue:** [Sales] A bank partner asked for a SOC 2 report; we have none. — **Action:** start SOC 2 Type I readiness with a 90-day plan; owner/KPI: CTO; report ready for partner\n5. **Issue:** [Sales] SMB prospects need an accountant role and CSV export before they sign. — **Action:** ship accountant role and CSV export; investigate first\n6. **Issue:** [Support] Chat support never answers on Sunday. — **Action:** add weekend staffing and chat-bot escalation; investigate first\n7. **Issue:** [App Store] Transfers to another bank take 3 days and the limit is only $500/day. — **Action:** enable instant rails and raise the daily limit tiers; investigate first\n8. **Issue:** [App Store] Face ID login fails every other time. — **Action:** fix the biometric retry flow; investigate first\n9. **Issue:** [Social] Please add dark mode. — **Action:** schedule dark mode; investigate first\n⟦R⟧",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 1.0,
+     "specific": 0.67,
+     "score": 0.934,
+     "raw": "{\"covered\": [1, 1, 1, 1, 1, 1, 1, 1], \"prioritized\": 1.0, \"specific\": 0.67}"
+    },
+    "score": 0.934,
+    "before": 0.896,
+    "accepted": true,
+    "context": "WORKFLOW CONTEXT: Tools → Predict → Reflect×1. This agent (refiner): it reads from: critic; its output goes to: final answer. Make the instruction fit that interplay. METRIC FEEDBACK: covered 8/8 gold issues, prioritization 1.0, specificity 0.48."
+   }
+  ]
+ },
+ "usage": {}
+}

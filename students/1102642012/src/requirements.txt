@@ -1,0 +1,6 @@
+google-adk>=2.0
+fastapi
+uvicorn
+python-dotenv
+pytest
+httpx
