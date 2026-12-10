@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MASPO-lite &middot; ADK Multi-Agent Demo</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --panel: #121622;
+    --panel-2: #171c2b;
+    --border: #262c3f;
+    --text: #e8ebf3;
+    --muted: #8a92ab;
+    --accent: #6ea8fe;
+    --ok: #35d08a;
+    --bad: #ff6b6b;
+    --pending: #3a4258;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    padding: 28px 32px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  main {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 24px 40px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  section.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  section.card h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=text], button {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+  }
+  input[type=text] { flex: 1; min-width: 200px; }
+  .question-preview {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  button {
+    cursor: pointer;
+    background: var(--accent);
+    color: #0b0e14;
+    font-weight: 600;
+    border: none;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.secondary {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.ok { color: var(--ok); border-color: var(--ok); }
+  .pill.bad { color: var(--bad); border-color: var(--bad); }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    padding: 4px 2px 10px;
+  }
+  .flow-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    justify-content: center;
+  }
+  .flow-node {
+    flex: 0 0 150px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .flow-node.endpoint {
+    flex-basis: 96px;
+    background: transparent;
+    border-style: dashed;
+    justify-content: center;
+  }
+  .flow-node .flow-icon { font-size: 22px; line-height: 1; }
+  .flow-node .flow-title { font-weight: 700; font-size: 12.5px; }
+  .flow-node .flow-role { font-size: 10.5px; color: var(--muted); line-height: 1.3; min-height: 26px; }
+  .flow-node .flow-status {
+    margin-top: 2px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pending);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .flow-node .flow-status .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pending);
+    flex: none;
+  }
+  .flow-node.running {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(110, 168, 254, 0.18);
+    transform: translateY(-2px);
+  }
+  .flow-node.running .flow-status { color: var(--accent); }
+  .flow-node.running .flow-status .dot {
+    background: var(--accent);
+    animation: pulse-dot 1s ease-in-out infinite;
+  }
+  .flow-node.done { border-color: var(--ok); }
+  .flow-node.done .flow-status { color: var(--ok); }
+  .flow-node.done .flow-status .dot { background: var(--ok); animation: none; }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(1.5); }
+  }
+  .flow-arrow {
+    flex: 1 1 28px;
+    min-width: 20px;
+    align-self: center;
+    position: relative;
+    height: 2px;
+    background: var(--border);
+    margin: 0 2px;
+  }
+  .flow-arrow::after {
+    content: "";
+    position: absolute;
+    right: -1px;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 7px solid var(--border);
+    transform: translateY(-50%);
+  }
+  .flow-arrow.active { background: var(--accent); animation: flow-pulse 1s ease-in-out infinite; }
+  .flow-arrow.active::after { border-left-color: var(--accent); }
+  .flow-arrow.done { background: var(--ok); }
+  .flow-arrow.done::after { border-left-color: var(--ok); }
+  @keyframes flow-pulse {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  .details-label {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 18px 0 10px;
+  }
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 900px) {
+    .pipeline { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  }
+  .agent-card {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .agent-card .title { font-weight: 600; font-size: 13px; }
+  .agent-card .status {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--pending);
+  }
+  .agent-card.running .status { color: var(--accent); }
+  .agent-card.done .status { color: var(--ok); }
+  .agent-card .output {
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: pre-wrap;
+    max-height: 220px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .agent-card.done .output { color: var(--text); }
+
+  .final-banner {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(53, 208, 138, 0.1);
+    border: 1px solid var(--ok);
+  }
+  .final-banner.show { display: flex; }
+  .final-banner .label { color: var(--muted); font-size: 13px; }
+  .final-banner .value { font-size: 20px; font-weight: 700; color: var(--ok); }
+
+  pre.prompt-view {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    max-height: 260px;
+    overflow-y: auto;
+    margin: 0;
+  }
+  details summary { cursor: pointer; font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+  .prompt-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .prompt-compare .col-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .prompt-compare pre.prompt-view.optimized { border-color: var(--ok); }
+  @media (max-width: 720px) {
+    .prompt-compare { grid-template-columns: 1fr; }
+  }
+
+  .solve-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 18px;
+  }
+  .solve-columns.compare { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) {
+    .solve-columns.compare { grid-template-columns: 1fr; }
+  }
+  .solve-column .col-heading {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .solve-column.optimized .col-heading { color: var(--ok); }
+  .final-banner.correct { border-color: var(--ok); }
+  .final-banner.incorrect { border-color: var(--bad); background: rgba(255, 107, 107, 0.1); }
+  .final-banner.incorrect .value { color: var(--bad); }
+  .final-banner .verdict { font-size: 13px; font-weight: 600; margin-left: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MASPO-lite &middot; Google ADK Multi-Agent Demo</h1>
+  <p>Analyze &rarr; 3 parallel specialists &rarr; Aggregate, with MASPO-style prompt optimization (arXiv:2605.06623).</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Prompts <span class="pill" id="optimized-pill" style="display:none;"></span></h2>
+    <details style="margin-top: 12px;">
+      <summary id="prompts-summary">View current prompts</summary>
+      <div id="prompts-view"></div>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Solve a question</h2>
+    <div class="row">
+      <input type="text" id="question-input" list="sample-questions" placeholder="Pick a sample question or type your own..." />
+      <datalist id="sample-questions"></datalist>
+      <button id="solve-btn">Solve</button>
+    </div>
+    <div class="question-preview" id="question-preview" style="display:none;"></div>
+    <div class="pill" id="expected-pill" style="display:none; margin-top: 10px;"></div>
+    <div class="solve-columns" id="solve-columns"></div>
+  </section>
+</main>
+
+<script>
+let TOPOLOGY = null;          // descriptor from /api/topology
+let HAS_OPTIMIZED = false;
+let SOURCES = ["current"];    // which solve column(s) to run: ["current"] or ["default","optimized"]
+let ANSWER_BY_QUESTION = new Map();
+const runState = {};          // per-source { currentGroupIndex, pendingInGroup }
+
+function roleOf(key) {
+  return (TOPOLOGY && TOPOLOGY.roles[key]) || { icon: "⚙️", title: key, description: "" };
+}
+
+function makeArrow(id) {
+  const a = document.createElement("div");
+  a.className = "flow-arrow";
+  a.id = id;
+  return a;
+}
+
+function normalizeAnswer(text) {
+  let s = text || "";
+  s = s.replace(/\\(?:d|t)?frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1/$2");
+  s = s.replace(/(?<=\d),(?=\d)/g, ""); // 270,725 -> 270725 (thousands separator)
+  return s.replace(/[^0-9a-zA-Z./-]/g, "").toLowerCase();
+}
+
+const SOURCE_LABELS = { current: "Prompts", default: "Default prompts", optimized: "Optimized prompts" };
+
+function buildSolveColumns() {
+  const container = document.getElementById("solve-columns");
+  container.innerHTML = "";
+  container.className = "solve-columns" + (SOURCES.length > 1 ? " compare" : "");
+
+  for (const source of SOURCES) {
+    runState[source] = { currentGroupIndex: 0, pendingInGroup: new Set() };
+
+    const col = document.createElement("div");
+    col.className = "solve-column" + (source === "optimized" ? " optimized" : "");
+    col.id = `col-${source}`;
+    col.innerHTML = `
+      ${SOURCES.length > 1 ? `<div class="col-heading">${SOURCE_LABELS[source]}</div>` : ""}
+      <div class="flow" id="flow-${source}"></div>
+      <div class="final-banner" id="final-banner-${source}">
+        <span class="label">Final answer</span>
+        <span class="value" id="final-value-${source}"></span>
+        <span class="verdict" id="final-verdict-${source}"></span>
+      </div>
+      <div class="details-label">Full agent outputs</div>
+      <div class="pipeline" id="pipeline-${source}"></div>
+    `;
+    container.appendChild(col);
+
+    buildFlow(source);
+    buildPipelineCards(source);
+  }
+}
+
+function buildFlow(source) {
+  const el = document.getElementById(`flow-${source}`);
+  el.innerHTML = "";
+
+  const start = document.createElement("div");
+  start.className = "flow-node endpoint";
+  start.innerHTML = `<div class="flow-icon">&#10067;</div><div class="flow-title">Question</div>`;
+  el.appendChild(start);
+
+  TOPOLOGY.parallel_groups.forEach((group, i) => {
+    el.appendChild(makeArrow(`arrow-${source}-${i}`));
+    const stage = document.createElement("div");
+    stage.className = "flow-stage";
+    for (const key of group) {
+      const role = roleOf(key);
+      const node = document.createElement("div");
+      node.className = "flow-node";
+      node.id = `flow-${source}-${key}`;
+      node.innerHTML = `
+        <div class="flow-icon">${role.icon}</div>
+        <div class="flow-title">${role.title}</div>
+        <div class="flow-role">${role.description}</div>
+        <div class="flow-status"><span class="dot"></span><span class="label">pending</span></div>
+      `;
+      stage.appendChild(node);
+    }
+    el.appendChild(stage);
+  });
+
+  el.appendChild(makeArrow(`arrow-${source}-${TOPOLOGY.parallel_groups.length}`));
+  const end = document.createElement("div");
+  end.className = "flow-node endpoint";
+  end.innerHTML = `<div class="flow-icon">&#127937;</div><div class="flow-title">Answer</div>`;
+  el.appendChild(end);
+}
+
+function buildPipelineCards(source) {
+  const el = document.getElementById(`pipeline-${source}`);
+  el.innerHTML = "";
+  for (const key of TOPOLOGY.agent_order) {
+    const role = roleOf(key);
+    const card = document.createElement("div");
+    card.className = "agent-card";
+    card.id = `card-${source}-${key}`;
+    card.innerHTML = `
+      <div class="title">${role.icon} ${role.title}</div>
+      <div class="status">pending</div>
+      <div class="output"></div>
+    `;
+    el.appendChild(card);
+  }
+}
+
+async function loadTopology() {
+  const res = await fetch(`/api/topology`);
+  TOPOLOGY = await res.json();
+}
+
+async function refreshPromptSource() {
+  const res = await fetch(`/api/prompts`);
+  const data = await res.json();
+  HAS_OPTIMIZED = data.has_optimized;
+  SOURCES = ["current"]; // single pipeline run, using whichever prompts are active (optimized if present)
+  const pill = document.getElementById("optimized-pill");
+  pill.style.display = data.has_optimized ? "inline-flex" : "none";
+  pill.textContent = "optimized";
+  pill.className = "pill ok";
+  document.getElementById("prompts-summary").textContent = data.has_optimized
+    ? "Compare default vs. optimized prompts"
+    : "View current prompts";
+  renderPrompts(data);
+  buildSolveColumns();
+}
+
+function renderPrompts(data) {
+  const view = document.getElementById("prompts-view");
+  view.innerHTML = "";
+  for (const key of data.agent_order) {
+    const h = document.createElement("div");
+    h.style.fontWeight = "600";
+    h.style.fontSize = "13px";
+    h.style.marginTop = "14px";
+    h.textContent = roleOf(key).title;
+    view.appendChild(h);
+
+    if (data.has_optimized) {
+      const row = document.createElement("div");
+      row.className = "prompt-compare";
+      row.innerHTML = `
+        <div>
+          <div class="col-label">Default</div>
+          <pre class="prompt-view"></pre>
+        </div>
+        <div>
+          <div class="col-label">Optimized</div>
+          <pre class="prompt-view optimized"></pre>
+        </div>
+      `;
+      row.querySelectorAll("pre")[0].textContent = data.default_prompts[key] || "";
+      row.querySelectorAll("pre")[1].textContent = data.optimized_prompts[key] || "";
+      view.appendChild(row);
+    } else {
+      const pre = document.createElement("pre");
+      pre.className = "prompt-view";
+      pre.textContent = data.prompts[key] || "";
+      view.appendChild(pre);
+    }
+  }
+}
+
+async function loadSampleQuestions() {
+  const res = await fetch("/api/questions");
+  const items = await res.json();
+  ANSWER_BY_QUESTION = new Map(items.map((item) => [item.question, item.answer]));
+  const datalist = document.getElementById("sample-questions");
+  datalist.innerHTML = "";
+  for (const item of items) {
+    const opt = document.createElement("option");
+    opt.value = item.question;
+    datalist.appendChild(opt);
+  }
+
+  const input = document.getElementById("question-input");
+  const expectedPill = document.getElementById("expected-pill");
+  const preview = document.getElementById("question-preview");
+
+  input.addEventListener("input", () => {
+    const value = input.value.trim();
+    if (value) {
+      preview.textContent = value;
+      preview.style.display = "block";
+    } else {
+      preview.style.display = "none";
+    }
+    if (ANSWER_BY_QUESTION.has(value)) {
+      expectedPill.textContent = `Expected answer: ${ANSWER_BY_QUESTION.get(value)}`;
+      expectedPill.style.display = "inline-flex";
+    } else {
+      expectedPill.style.display = "none";
+    }
+  });
+}
+
+function setCardState(source, key, state, output) {
+  const card = document.getElementById(`card-${source}-${key}`);
+  if (!card) return;
+  card.classList.remove("running", "done");
+  if (state) card.classList.add(state);
+  card.querySelector(".status").textContent = state || "pending";
+  if (output !== undefined) card.querySelector(".output").textContent = output;
+}
+
+function setFlowStatus(source, key, state) {
+  const node = document.getElementById(`flow-${source}-${key}`);
+  if (!node) return;
+  node.classList.remove("running", "done");
+  if (state) node.classList.add(state);
+  const label = node.querySelector(".flow-status .label");
+  if (label) label.textContent = state || "pending";
+}
+
+function setArrowStatus(source, index, state) {
+  const arrow = document.getElementById(`arrow-${source}-${index}`);
+  if (!arrow) return;
+  arrow.classList.remove("active", "done");
+  if (state) arrow.classList.add(state);
+}
+
+function resetPipelineUI(source) {
+  for (const key of TOPOLOGY.agent_order) {
+    setCardState(source, key, "", "");
+    setFlowStatus(source, key, "");
+  }
+  for (let i = 0; i <= TOPOLOGY.parallel_groups.length; i++) setArrowStatus(source, i, "");
+  const banner = document.getElementById(`final-banner-${source}`);
+  banner.classList.remove("show", "correct", "incorrect");
+  document.getElementById(`final-verdict-${source}`).textContent = "";
+}
+
+function startGroup(source, index) {
+  const state = runState[source];
+  state.currentGroupIndex = index;
+  const group = TOPOLOGY.parallel_groups[index];
+  state.pendingInGroup = new Set(group);
+  setArrowStatus(source, index, "active");
+  for (const key of group) {
+    setFlowStatus(source, key, "running");
+    setCardState(source, key, "running");
+  }
+}
+
+function markAgentDone(source, key, output) {
+  setFlowStatus(source, key, "done");
+  setCardState(source, key, "done", output);
+  const state = runState[source];
+  state.pendingInGroup.delete(key);
+  if (state.pendingInGroup.size === 0) {
+    setArrowStatus(source, state.currentGroupIndex, "done");
+    const next = state.currentGroupIndex + 1;
+    if (next < TOPOLOGY.parallel_groups.length) startGroup(source, next);
+  }
+}
+
+function runSolve(source, question, expected, onDone) {
+  resetPipelineUI(source);
+  startGroup(source, 0);
+
+  const url = `/api/solve/stream?question=${encodeURIComponent(question)}&source=${source}`;
+  const es = new EventSource(url);
+  es.onmessage = (ev) => {
+    const data = JSON.parse(ev.data);
+    if (data.agent === "final") {
+      setArrowStatus(source, TOPOLOGY.parallel_groups.length, "done");
+      document.getElementById(`final-value-${source}`).textContent = data.output;
+      const banner = document.getElementById(`final-banner-${source}`);
+      banner.classList.add("show");
+      if (expected) {
+        const isCorrect = normalizeAnswer(data.output) === normalizeAnswer(expected);
+        banner.classList.add(isCorrect ? "correct" : "incorrect");
+        document.getElementById(`final-verdict-${source}`).textContent = isCorrect ? "✓ matches expected" : "✗ expected " + expected;
+      }
+      es.close();
+      onDone();
+    } else if (data.agent === "error") {
+      alert(`Error (${SOURCE_LABELS[source]}): ` + data.output);
+      es.close();
+      onDone();
+    } else {
+      markAgentDone(source, data.agent, data.output);
+    }
+  };
+  es.onerror = () => {
+    es.close();
+    onDone();
+  };
+}
+
+document.getElementById("solve-btn").addEventListener("click", () => {
+  const question = document.getElementById("question-input").value.trim();
+  if (!question) return;
+  const expected = ANSWER_BY_QUESTION.get(question);
+  const btn = document.getElementById("solve-btn");
+  btn.disabled = true;
+
+  let remaining = SOURCES.length;
+  const onDone = () => {
+    remaining -= 1;
+    if (remaining <= 0) btn.disabled = false;
+  };
+  for (const source of SOURCES) runSolve(source, question, expected, onDone);
+});
+
+(async function init() {
+  await loadTopology();
+  await refreshPromptSource();
+  await loadSampleQuestions();
+})();
+</script>
+</body>
+</html>
