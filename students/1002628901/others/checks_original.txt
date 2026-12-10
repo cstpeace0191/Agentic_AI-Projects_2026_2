@@ -1,0 +1,8 @@
+ROMANCER copy: /tmp/rw/original
+[4] defaults: P0=0.0001, H=38400, Pmax=1.0, theta=1.0
+[4] after 96 stimuli of +0.5: max P = 1.0000; dominant responses seen = {None}
+    (the code needs P > theta, but P can never exceed Pmax = theta = 1.0; this default is left as it is: RAND's experiments set theta below 1)
+[6] at Peace, precedent 3 -> 1, moderate distance: next rung = -1 -> ladder[-1] = 'Nuclear War'
+[6] a 1 -> 0 de-escalation keeps next_rung in its slots? False
+[10] public message with deadline: AttributeError: 'DeterrentThreat' object has no attribute 'class_of'
+[10] private message is delivered as HotlinePublicROMANCERMessage (PUBLIC)

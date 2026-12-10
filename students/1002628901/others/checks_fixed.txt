@@ -1,0 +1,8 @@
+ROMANCER copy: /tmp/rw/fixed
+[4] defaults: P0=0.0001, H=38400, Pmax=1.0, theta=1.0
+[4] after 96 stimuli of +0.5: max P = 1.0000; dominant responses seen = {None}
+    (the code needs P > theta, but P can never exceed Pmax = theta = 1.0; this default is left as it is: RAND's experiments set theta below 1)
+[6] at Peace, precedent 3 -> 1, moderate distance: next rung = 0 -> ladder[0] = 'Peace'
+[6] a 1 -> 0 de-escalation keeps next_rung in its slots? True
+[10] public message with deadline: ok, deadline = 1500.0
+[10] private message is delivered as HotlinePrivateROMANCERMessage (private)
