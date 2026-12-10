@@ -3,8 +3,8 @@
 > A calendar-and-task agent that remembers your preferences, applies them when it acts, and updates them when you change your mind, while spending almost no extra LLM calls on memory.
 
 - **Student ID**: 1102642010
-- **GitHub ID**: @your-github-id
-- **Name**: (optional)
+- **GitHub ID**: @nWoWolfpac
+- **Name**: Ha Vu Minh Duc
 
 ## 📌 Overview
 
