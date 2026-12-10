@@ -1,0 +1,7 @@
+.env
+.venv/
+.adk/
+__pycache__/
+*.py[cod]
+.DS_Store
+/src/Linked/*.jsonl
