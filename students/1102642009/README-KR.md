@@ -4,7 +4,7 @@
 
 - **학번**: 1102642009
 - **GitHub ID**: @JohnnysGithubAccount
-- **이름**: (선택)
+- **이름**: LE THANH TAI
 
 ## 📌 프로젝트 개요
 
