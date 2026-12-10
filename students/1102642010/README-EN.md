@@ -51,7 +51,7 @@ Other commands: `python main.py chat --method adaptive` (terminal chat), `python
 
 ## 🎬 Demo
 
-- Demo video: (YouTube / Google Drive link)
+- Demo video: https://drive.google.com/file/d/1FpJf52PraNQOVy9pfmFCIXPCDCDw05i9/view?usp=sharing
 - Example run (input → output):
 
 ```
