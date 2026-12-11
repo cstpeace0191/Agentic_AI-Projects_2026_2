@@ -1,0 +1,2 @@
+{"id": "multiple_0", "ground_truth": [{"get_stock_price": {"symbol": ["005930.KS"]}}]}
+{"id": "multiple_1", "ground_truth": [{"book_flight": {"origin": ["Seoul", "ICN"], "destination": ["Tokyo"], "date": ["2026-12-24"], "passengers": [1, ""]}}]}

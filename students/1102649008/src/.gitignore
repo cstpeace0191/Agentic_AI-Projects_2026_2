@@ -1,0 +1,8 @@
+.env
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+data/bfcl/
+results_mock/
+results_pilot/

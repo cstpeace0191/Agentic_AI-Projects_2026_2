@@ -1,0 +1,2 @@
+{"id": "live_simple_0-0-0", "ground_truth": [{"set_temperature": {"temperature": [22], "room": ["bedroom"]}}]}
+{"id": "live_simple_1-1-0", "ground_truth": [{"play_music": {"query": ["lo-fi jazz", "lofi jazz"], "shuffle": [true], "tags": [["jazz"], ["lo-fi", "jazz"], ""]}}]}
