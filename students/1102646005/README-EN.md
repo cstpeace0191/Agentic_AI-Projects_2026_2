@@ -230,3 +230,9 @@ The system evaluates mixing quality using the following measurements:
 
    - [Research Paper (arXiv)](https://arxiv.org/abs/2405.18092)
    - [Original Research Implementation](https://github.com/YuchenXia/LLMDrivenSimulation)
+   
+  Test Results (Updated):
+
+After updating the test data to match the current code format, all 3 unit tests passed successfully.
+
+![Unit Test Results](docs/images/test_results.png)
