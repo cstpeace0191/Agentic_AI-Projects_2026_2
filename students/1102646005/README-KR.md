@@ -167,7 +167,7 @@ python app.py
 
 ## 데모 (Demo)
 
-- **시연 영상 (Google Drive)**: [시연 영상 보기](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=drivesdk)
+- **시연 영상 (Google Drive)**: [시연 영상 보기](https://drive.google.com/file/d/1p_ODf5Wf06mlAaJ029-Oo4QGa-OPKwr-/view?usp=sharing)
 - **애플리케이션 스크린샷**: [화면 보기](docs/images/project.png)
 - **소스 코드**: [GitHub 프로젝트 폴더 보기](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2/tree/main/students/1102646005)
 - **발표 자료**: [PPTX 및 PDF 폴더 보기](presentation/)
@@ -247,3 +247,9 @@ python app.py
 
    - [연구 논문 (arXiv)](https://arxiv.org/abs/2405.18092)
    - [원본 연구 구현 코드 (GitHub)](https://github.com/YuchenXia/LLMDrivenSimulation)
+   
+## 테스트 결과 (업데이트)
+
+현재 코드 형식에 맞게 테스트 데이터를 수정한 후, 총 3개의 단위 테스트가 모두 성공적으로 통과했습니다.
+
+![단위 테스트 결과](docs/images/test_results.png)

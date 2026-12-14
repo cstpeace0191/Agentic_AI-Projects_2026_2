@@ -83,10 +83,3 @@ These file names are recommended. Write in Korean or English, whichever you pref
 
 Ask questions on the course board or in this repository's [Issues](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2/issues) tab.
 
-## Test Results
-
-All 3 unit tests passed successfully after updating the test data to match the current code format.## Test Results
-
-All 3 unit tests passed successfully after updating the test data to match the current code format.
-
-![Test Results](docs/images/test_results.png)

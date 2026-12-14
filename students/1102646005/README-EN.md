@@ -162,9 +162,9 @@ Open the application locally:
 
 ## Demo
 
-- **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=drivesdk)
+- **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1p_ODf5Wf06mlAaJ029-Oo4QGa-OPKwr-/view?usp=sharing)
 - **Application screenshot**: [View Screenshot](docs/images/project.png)
-- **Source code**: [GitHub Repository](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
+- **Source code**: [GitHub Repository](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2/tree/main/students/1102646005)
 
 ### Example run (input → output)
 
