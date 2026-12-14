@@ -10,7 +10,7 @@ Ticklab은 내 컴퓨터에서 실행하는 모의투자 앱이다. **시연용 
 | AI 자동매매, AI 단기투자 | OpenAI 키 | 토스 시세 키 2개와 OpenAI 키 |
 | 기업 리포트 PDF | OpenAI 키. 동봉한 기업 자료를 사용 | 토스 시세 키 2개와 OpenAI 키. 뉴스·공시 수집은 아래 선택 설정 사용 |
 
-Google ADK는 에이전트를 실행하고 모델 호출은 OpenAI가 처리한다. Google API 키 없이 위 기능들을 사용할 수 있다. OpenAI의 모델 호출은 API 계정의 한도와 요금이 적용된다. PDF에는 한글 TrueType 글꼴도 필요하다.
+Google ADK는 에이전트를 실행하고 모델 호출은 OpenAI가 처리한다. Google API 키 없이 위 기능들을 사용할 수 있다. OpenAI의 모델 호출은 API 계정의 한도와 요금이 적용된다. 한글 글꼴이 없는 Linux에서도 기업 리포트 PDF는 프로젝트에 동봉된 나눔고딕으로 생성된다.
 
 ## 2. 저장소를 받고 환경 설정하기
 
@@ -95,13 +95,13 @@ if (-not (Test-Path src/.env)) { Copy-Item src/.env.example src/.env }
 | `OPENDART_API_KEY` | 토스 모드에서 한국 기업의 공식 재무공시를 조회할 때 사용하는 OpenDART 키. |
 | `SEC_USER_AGENT` | 미국 SEC에 보내는 요청의 식별 문구. 예를 들어 `Ticklab contact@example.com`에서 이메일을 본인 연락처로 바꾼다. 미국 공시 조회에 실패해도 Perplexity에서 확보한 자료가 있으면 리포트에 출처와 한계를 표시한다. |
 | `PAPER_PORT`, `TICKLAB_DATA_DIR` | 로컬 포트와 저장 위치. 기본값은 포트 8768과 `src/data/`다. 시연 장부는 그 안의 `sample/`에 보관한다. |
-| `TICKLAB_KOREAN_FONT` | PDF에 임베드할 한글 TrueType 글꼴 파일의 절대 경로. macOS AppleGothic, Linux NanumGothic, Windows 맑은 고딕 표준 경로도 자동 탐색한다. |
+| `TICKLAB_KOREAN_FONT` | PDF에 사용할 한글 TrueType 글꼴을 직접 선택할 때 파일의 절대 경로를 입력한다. 앱은 지정한 파일, 운영체제의 기본 경로(AppleGothic·NanumGothic·맑은 고딕), 동봉된 나눔고딕 순으로 찾아 PDF에 임베드한다. |
 
 ## 실행 중 확인할 점
 
 - **포트가 이미 사용 중이다** — 기존 앱이 열려 있는지 확인한다. 다른 포트를 쓰려면 학번 폴더에서 macOS·Linux는 `PAPER_PORT=8769 python3.12 execution_files/run.py`, Windows PowerShell은 `$env:PAPER_PORT="8769"`를 설정한 후 실행한다. 브라우저 주소에도 같은 포트를 넣는다. 동일한 장부는 서버 하나가 사용한다.
 - **토스 시세가 비었다** — 키, 허용 공인 IP, 거래소 운영 시간을 확인한다. 교수자용 시연은 대시보드 상단의 데이터 토글로 전환할 수 있다. 모드 전환 후에도 각 모드의 감시는 독립적으로 계속된다.
-- **PDF 생성이 실패했다** — 전략실의 실패 사유에서 모델 권한·API 한도와 글꼴을 확인한다. 특히 최소 설치 Linux에서는 설치된 한글 TTF 파일을 `TICKLAB_KOREAN_FONT`로 지정할 수 있다. 장시간 사용하지 않을 때는 활성화한 자동·단기투자 감시를 종료한다.
+- **PDF 생성이 실패했다** — 전략실의 실패 사유를 확인한다. 모델 오류이면 API 권한과 한도를, 글꼴 오류이면 [동봉된 나눔고딕 파일](../src/trader/reports/fonts/NanumGothic-Regular.ttf)이 있는지 확인한다. 장시간 사용하지 않을 때는 활성화한 자동·단기투자 감시를 종료한다.
 
 ## 수업 저장소에 올리기
 

@@ -22,25 +22,32 @@ from .council_research import public_link
 from .sample_evidence import ARCHIVE_KIND
 
 _LOCK = threading.Lock()
+_FONT_NAME = 'TicklabKorean'
+_SYSTEM_FONT_PATHS = (
+    '/System/Library/Fonts/Supplemental/AppleGothic.ttf',
+    '/usr/share/fonts/truetype/nanum/NanumGothic.ttf',
+    'C:/Windows/Fonts/malgun.ttf',
+)
+_BUNDLED_FONT_PATH = Path(__file__).resolve().parent / 'fonts' / 'NanumGothic-Regular.ttf'
 _INK = colors.HexColor('#182D39')
 _MUTED = colors.HexColor('#516671')
 _ACCENT = colors.HexColor('#137A70')
 
 
 def _korean_font():
-    paths = [os.getenv('TICKLAB_KOREAN_FONT'), '/System/Library/Fonts/Supplemental/AppleGothic.ttf',
-             '/usr/share/fonts/truetype/nanum/NanumGothic.ttf', 'C:/Windows/Fonts/malgun.ttf']
+    paths = (os.getenv('TICKLAB_KOREAN_FONT'), *_SYSTEM_FONT_PATHS, _BUNDLED_FONT_PATH)
     with _LOCK:
-        if 'TicklabKorean' in pdfmetrics.getRegisteredFontNames():
-            return 'TicklabKorean'
+        if _FONT_NAME in pdfmetrics.getRegisteredFontNames():
+            return _FONT_NAME
         for path in paths:
-            if path and Path(path).is_file():
-                try:
-                    pdfmetrics.registerFont(TTFont('TicklabKorean',path))
-                    return 'TicklabKorean'
-                except TTFError:
-                    continue
-    raise ValueError('TICKLAB_KOREAN_FONT에 한글 TrueType 글꼴 경로를 설정해 주세요.')
+            if not path or not Path(path).is_file():
+                continue
+            try:
+                pdfmetrics.registerFont(TTFont(_FONT_NAME, str(path)))
+                return _FONT_NAME
+            except TTFError:
+                continue
+    raise ValueError('TICKLAB_KOREAN_FONT에 한글 TrueType 글꼴을 지정하거나 동봉된 NanumGothic-Regular.ttf 파일을 복원해 주세요.')
 
 
 def _text(value):

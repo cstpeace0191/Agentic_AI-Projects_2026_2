@@ -120,7 +120,10 @@ class SampleRuntimeTests(unittest.IsolatedAsyncioTestCase):
                 "role":"assistant","status":"completed","content":[{"type":"output_text","text":json.dumps(out),"annotations":[]}]}],
                 "usage":{"input_tokens":8,"output_tokens":6,"total_tokens":14}})
 
-        self.enterContext(patch.dict(os.environ,OPENAI_API_KEY="local-test"))
+        self.enterContext(patch.dict(os.environ, OPENAI_API_KEY="local-test", TICKLAB_KOREAN_FONT=""))
+        self.enterContext(patch("trader.reports.council_pdf._SYSTEM_FONT_PATHS", ()))
+        # ReportLab caches registrations by name across tests in the same process.
+        self.enterContext(patch("trader.reports.council_pdf._FONT_NAME", "TicklabBundledFontTest"))
         self.enterContext(patch("trader.agents.llm.openai_client",new=lambda: AsyncOpenAI(api_key="local-test",
                                http_client=httpx.AsyncClient(transport=httpx.MockTransport(respond)))))
         live_research = [self.enterContext(patch(f"trader.reports.council_research.{name}",new_callable=AsyncMock))
@@ -139,6 +142,8 @@ class SampleRuntimeTests(unittest.IsolatedAsyncioTestCase):
         await asyncio.wait_for(sample_app.state.reports.wait(job),timeout=20)
         pdf = await self.client.get(path+"/reports/"+job+"/pdf")
         self.assertTrue(pdf.content.startswith(b"%PDF"),(await self.client.get(path+"/reports/"+job)).json())
+        self.assertTrue(b"+NanumGothic" in pdf.content, "Expected the bundled Korean font in the downloaded report")
+        self.assertTrue(b"/FontFile2" in pdf.content, "Expected an embedded TrueType font in the downloaded report")
         async with asyncio.timeout(20):
             while True:
                 state = (await self.client.get(path+"/state")).json()

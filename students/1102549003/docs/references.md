@@ -24,6 +24,7 @@ Xiao, Y., Sun, E., Luo, D., & Wang, W. (2024, 개정 2025). *TradingAgents: Mult
 | [HTTPX](https://github.com/encode/httpx) · [websockets](https://github.com/python-websockets/websockets) | 비동기 HTTP 조회, 시세 스트림 | BSD-3-Clause |
 | [python-dotenv](https://github.com/theskumar/python-dotenv) | 로컬 환경 설정 읽기 | BSD-3-Clause |
 | [ReportLab Toolkit](https://www.reportlab.com/dev/opensource/) | 기업 리포트 차트 및 PDF 생성 | BSD 계열, 배포본의 LICENSE 참조 |
+| [Nanum Gothic Regular](https://github.com/google/fonts/tree/1c96438dec81b2b5078557d91315e31fb29b9462/ofl/nanumgothic) | 시스템 한글 글꼴이 없을 때 PDF에 임베드하는 동봉 글꼴 | [SIL Open Font License 1.1](../src/trader/reports/fonts/OFL.txt) |
 
 ## AI 도구 활용 범위
 
