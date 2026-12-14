@@ -1,0 +1,2 @@
+{"id": "parallel_0", "ground_truth": [{"get_weather": {"city": ["Seoul"], "unit": ["celsius", ""]}}, {"get_weather": {"city": ["Busan"], "unit": ["celsius", ""]}}]}
+{"id": "parallel_1", "ground_truth": [{"math.factorial": {"number": [3]}}, {"math.factorial": {"number": [7]}}]}

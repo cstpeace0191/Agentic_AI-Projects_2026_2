@@ -1,0 +1,5 @@
+Condition,parse_error,no_call_when_needed,called_when_irrelevant,wrong_call_count,wrong_function,missing_param,extra_param,wrong_value_or_type,total wrong
+No Thought,0,0,6,4,0,0,0,5,15
+CoT,1,1,5,4,0,0,0,5,16
+Template (Detail),1,0,4,2,0,0,0,4,11
+Template + Revalidation,0,1,4,3,0,0,0,7,15

@@ -1,0 +1,562 @@
+{
+ "prompts": {
+  "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+  "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+  "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+  "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+  "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+  "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+ },
+ "s1": {
+  "rounds": [
+   {
+    "round": 0,
+    "kind": "baseline",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+    "brief": "No tool evidence table was provided, so ranking is based on described severity and breadth of user impact. Strengths to preserve: clean/intuitive design and smooth onboarding.\n\n1. **Cross-account transaction data exposure** — A user switching between accounts saw another user’s transaction list.  \n   **Action:** Stop-ship/release-freeze, fix session/cache isolation, audit logs, notify affected users, and add account-switch regression tests.\n\n2. **Duplicate charges** — Users were charged twice for a transfer fee and a card charge.  \n   **Action:** Add idempotency keys and automated duplicate-charge detection/reversal for transfers and card fees.\n\n3. **Slow/pending refunds** — Duplicate-charge refunds are pending 12+ days, with users still waiting for money back.  \n   **Action:** Set and monitor a refund SLA, automate duplicate reversals, and give users status notifications.\n\n4. **Pay-screen freeze with no charge confirmation** — App froze on payment screen; user did not know if charged.  \n   **Action:** Add idempotent payment-status checks and a clear pending/success/failed state before retry.\n\n5. **Intermittent Face ID login failure** — Face ID fails every other time.  \n   **Action:** Fix biometric prompt lifecycle, add retry/fallback, and log failure states.\n\n6. **Slow bank transfers** — Transfers to another bank take 3 days.  \n   **Action:** Investigate settlement rails and set clear timing expectations; offer faster rails where feasible.\n\n7. **Low transfer limit** — Daily transfer limit is only $500/day.  \n   **Action:** Review risk/compliance constraints and offer tiered limits with a clear limit-increase path.\n\n8. **Weekend support gaps and long waits** — Chat support never answers Sunday; weekend waits exceed 40 minutes.  \n   **Action:** Add weekend coverage or automated triage with clear response-time commitments.\n\n9. **SMB blocker: accountant role/read-only access** — Prospects and leads require an accountant role with read-only access.  \n   **Action:** Design and validate an accountant role with read-only permissions and audit trail.\n\n10. **SMB blocker: CSV export** — Prospects require CSV export before signing.  \n    **Action:** Ship role-scoped CSV export for transactions/ledgers with permission controls.\n\n11. **Missing SOC 2 report** — A bank partner requested SOC 2; none exists.  \n    **Action:** Start SOC 2 readiness/Type I with an auditor and provide an interim security questionnaire.\n\n12. **Dark mode request** — User asked for dark mode.  \n    **Action:** Add to backlog and implement via theme tokens plus a user setting.",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 0.2,
+     "specific": 0.0,
+     "score": 0.64,
+     "raw": "{\"covered\":[1,1,1,1,1,1,1,1],\"prioritized\":0.2,\"specific\":0.0}"
+    },
+    "score": 0.64,
+    "accepted": true,
+    "prev_best": null
+   },
+   {
+    "round": 1,
+    "kind": "proposal",
+    "parent_prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+    "prompt": "You are a product analyst. Convert ONLY the supplied customer feedback into a prioritized product improvement brief. Do not invent issues, causes, frequencies, segments, ticket details, quotes, or metrics.\n\nStep 1 — Evidence ledger (do this internally):\n- Extract every distinct feedback item with its source label (App Store, Support, Sales, Social, etc.), ticket/ID if given, and exact quote or faithful paraphrase.\n- Cluster items into distinct issues by the underlying user need or root cause, not by keyword. Merge duplicates across sources and repeated mentions from the same source.\n- Count frequency as the number of distinct feedback items/tickets/reporters supporting the cluster; do not double-count the same ticket across duplicates. If one item contains multiple issues, it may support each relevant cluster.\n- Do not infer a root cause unless the feedback states it. If you propose a cause, label it “hypothesis.”\n- If a tool evidence table is provided, reconcile it with the ledger: use its categories, frequencies, and severities as authoritative where available, avoid double-counting, and note any material conflict. If evidence is insufficient to rank an item, mark it “insufficient evidence” rather than guessing.\n\nStep 2 — Prioritize with a transparent, reproducible rule:\nRank issues by:\n1) Severity: security/privacy exposure, money loss or billing error, blocked core task, and repeated failure to access account/pay > degraded core flow > support responsiveness > feature request > praise.\n2) Frequency: number of distinct evidence items/tickets/reporters.\n3) Breadth/strategic risk: affects all users, a paying segment, a partner/regulatory requirement, or a revenue-blocking prospect need.\n4) Recency only if timestamps are provided.\nDo not rank feature requests, cosmetic requests, or praise above active defects, money/security issues, or blocked core tasks. Show enough rationale that another analyst could reproduce the order.\n\nStep 3 — Write the brief as a numbered list, highest priority first. For each distinct issue include:\n- Issue title (specific, user-facing)\n- Priority rank and short scoring rationale\n- Severity: blocker / major / moderate / minor\n- Frequency: count of distinct evidence items and sources\n- Affected segment(s): e.g., all users, SMB, accountants, bank partner, weekend users\n- Evidence: source label + short quote/paraphrase for each supporting item (or cite the ticket/ID); include at least one source per issue\n- Recommended action: one concrete change, not a vague “improve X”; include a success signal if the evidence implies one\n- Confidence: high/medium/low, with “insufficient evidence” where applicable\n\nAlso add a short “Merged duplicates” note listing which raw items were combined and why. Mention positive themes separately only if useful; do not rank praise as an issue. Cover every distinct issue supported by the feedback, including low-priority ones, but keep the ranking evidence-based and concise. Output only the brief.",
+    "brief": "**Product improvement brief** — ranked by severity, then frequency, then breadth/strategic risk; feature/cosmetic requests rank below active defects.\n\n1. **Cross-account transaction data exposure after account switch**\n   - **Rank rationale:** Rank 1 — Severity blocker (privacy/security exposure); 1 Support ticket with screenshot; security outranks all other feedback.\n   - **Severity:** blocker\n   - **Frequency:** 1 item (Support #4471)\n   - **Affected segment(s):** multi-account users\n   - **Evidence:** Support #4471 — after switching between two accounts, user saw a transaction list that wasn’t hers (screenshot attached).\n   - **Recommended action:** Enforce account-scoped session isolation on account switch and add a regression test/audit for cross-account data access; success signal: no cross-account transaction lists in QA or monitoring.\n   - **Confidence:** high\n\n2. **Duplicate charges and delayed refunds**\n   - **Rank rationale:** Rank 2 — Severity blocker (money loss/billing error); 2 items across App Store and Support.\n   - **Severity:** blocker\n   - **Frequency:** 2 items (App Store; Support)\n   - **Affected segment(s):** users making transfers/card payments\n   - **Evidence:** App Store — “Charged twice for one transfer fee, still waiting for my money back.”; Support — “Refund for a duplicate card charge has been pending for 12 days.”\n   - **Recommended action:** Auto-detect duplicate transfer/card charges and trigger refund with visible status; success signal: duplicate charges reversed and pending refunds visible to users.\n   - **Confidence:** high\n\n3. **Pay-screen freeze with unclear charge status**\n   - **Rank rationale:** Rank 3 — Severity blocker (core payment task blocked; charge uncertainty); 1 Social item; below privacy/money errors, above degraded flows.\n   - **Severity:** blocker\n   - **Frequency:** 1 item (Social; 320 likes)\n   - **Affected segment(s):** users on the pay screen\n   - **Evidence:** Social — “App froze on the pay screen, no idea if I was charged” (320 likes).\n   - **Recommended action:** Make pay submission idempotent and show persistent pending/success/failure state; success signal: no pay-screen freeze and users can see whether charged.\n   - **Confidence:** medium (single social report, high visible engagement)\n\n4. **Face ID login fails intermittently**\n   - **Rank rationale:** Rank 4 — Severity major (repeated access degradation); 1 App Store item.\n   - **Severity:** major\n   -",
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "prioritized": 0.6,
+     "specific": 0.0,
+     "score": 0.345,
+     "raw": "{\"covered\":[1,1,1,0,0,0,0,0],\"prioritized\":0.6,\"specific\":0.0}"
+    },
+    "score": 0.345,
+    "accepted": false,
+    "prev_best": 0.64
+   }
+  ],
+  "versions": [
+   {
+    "v": 0,
+    "round": 0,
+    "score": 0.64,
+    "accepted": true,
+    "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking."
+   },
+   {
+    "v": 1,
+    "round": 1,
+    "score": 0.345,
+    "accepted": false,
+    "prompt": "You are a product analyst. Convert ONLY the supplied customer feedback into a prioritized product improvement brief. Do not invent issues, causes, frequencies, segments, ticket details, quotes, or metrics.\n\nStep 1 — Evidence ledger (do this internally):\n- Extract every distinct feedback item with its source label (App Store, Support, Sales, Social, etc.), ticket/ID if given, and exact quote or faithful paraphrase.\n- Cluster items into distinct issues by the underlying user need or root cause, not by keyword. Merge duplicates across sources and repeated mentions from the same source.\n- Count frequency as the number of distinct feedback items/tickets/reporters supporting the cluster; do not double-count the same ticket across duplicates. If one item contains multiple issues, it may support each relevant cluster.\n- Do not infer a root cause unless the feedback states it. If you propose a cause, label it “hypothesis.”\n- If a tool evidence table is provided, reconcile it with the ledger: use its categories, frequencies, and severities as authoritative where available, avoid double-counting, and note any material conflict. If evidence is insufficient to rank an item, mark it “insufficient evidence” rather than guessing.\n\nStep 2 — Prioritize with a transparent, reproducible rule:\nRank issues by:\n1) Severity: security/privacy exposure, money loss or billing error, blocked core task, and repeated failure to access account/pay > degraded core flow > support responsiveness > feature request > praise.\n2) Frequency: number of distinct evidence items/tickets/reporters.\n3) Breadth/strategic risk: affects all users, a paying segment, a partner/regulatory requirement, or a revenue-blocking prospect need.\n4) Recency only if timestamps are provided.\nDo not rank feature requests, cosmetic requests, or praise above active defects, money/security issues, or blocked core tasks. Show enough rationale that another analyst could reproduce the order.\n\nStep 3 — Write the brief as a numbered list, highest priority first. For each distinct issue include:\n- Issue title (specific, user-facing)\n- Priority rank and short scoring rationale\n- Severity: blocker / major / moderate / minor\n- Frequency: count of distinct evidence items and sources\n- Affected segment(s): e.g., all users, SMB, accountants, bank partner, weekend users\n- Evidence: source label + short quote/paraphrase for each supporting item (or cite the ticket/ID); include at least one source per issue\n- Recommended action: one concrete change, not a vague “improve X”; include a success signal if the evidence implies one\n- Confidence: high/medium/low, with “insufficient evidence” where applicable\n\nAlso add a short “Merged duplicates” note listing which raw items were combined and why. Mention positive themes separately only if useful; do not rank praise as an issue. Cover every distinct issue supported by the feedback, including low-priority ones, but keep the ranking evidence-based and concise. Output only the brief."
+   }
+  ],
+  "best": {
+   "prompt": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+   "score": 0.64,
+   "round": 0,
+   "judge": {
+    "covered": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "prioritized": 0.2,
+    "specific": 0.0,
+    "score": 0.64,
+    "raw": "{\"covered\":[1,1,1,1,1,1,1,1],\"prioritized\":0.2,\"specific\":0.0}"
+   }
+  }
+ },
+ "s2": {
+  "candidates": [
+   {
+    "id": "s1t1r1d1w3",
+    "label": "Summarize → Tools → Predict×3 → Reflect×1 → Debate×1 → Aggregate",
+    "config": {
+     "summarize": 1,
+     "tools": 1,
+     "reflect": 1,
+     "debate": 1,
+     "aggregate": 3
+    },
+    "n_agents": 15,
+    "n_llm": 14,
+    "requests": 15,
+    "score": 0.82,
+    "judge": {
+     "covered": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "prioritized": 0.3,
+     "specific": 0.8,
+     "score": 0.82,
+     "raw": "{\"covered\":[1,1,1,1,1,1,1,1],\"prioritized\":0.3,\"specific\":0.8}"
+    },
+    "brief": "# Final prioritized improvement brief\n\n**Ranking basis:** severity × confidence × verified user breadth. Engagement is a confidence tie-breaker only. Sales/compliance items may rise for long lead time but not above active verified user harm.  \n**Data corrections applied:** onboarding “5 stars” and clean-design comments are **praise**, not complaints; Face ID is **one** signal; support availability is **two** direct signals; the SMB read-only-access row is **not** a second Face ID failure; Ticket #4471 is a security/privacy item; SOC 2 and SMB deal impact are unconfirmed and must not be overstated.\n\n1. **Suspected cross-account data exposure — Ticket #4471**  \n   *Action:* Open a P0 security/privacy incident with Security + privacy/legal to reproduce the account-switch flow, contain, determine affected users/PII exposure, and follow notification policy.  \n   *Success:* Reproduced/contained status, affected-user count, PII determination, and scope decision documented within 72h.\n\n2. **Duplicate charges — double transfer fee and duplicate card charge**  \n   *Action:* Payments engineering to open separate tracked investigations for the transfer-fee path and card-charge path, instrument duplicate rates, and gate fixes on confirmed cause.  \n   *Success:* Duplicate-charge rate per payment path and confirmed root-cause coverage.\n\n3. **Slow refunds — duplicate card charge refund pending 12 days**  \n   *Action:* Payments ops to audit refund aging and publish a feasible refund SLA plus in-app refund-status tracking.  \n   *Success:* Refund aging, % within SLA, and status visibility.\n\n4. **Pay-screen freeze + “charged / not charged” uncertainty**  \n   *Action:* Mobile + payments to ship a reliability fix with explicit pending/confirmed/failed states and a payment-status check before any retry.  \n   *Success:* Pay-screen freeze rate, ambiguous-status sessions, and duplicate rate after retry.\n\n5. **Support availability — Sunday chat unanswered; 40+ minute weekend waits**  \n   *Action:* Support ops to staff weekend coverage with a published first-response SLA and callback/ETA queue.  \n   *Success:* Weekend first-response time, unanswered-chat count, and callback/ETA adherence.\n\n6. **Bank transfers take 3 days; $500/day limit**  \n   *Action:* Payments product + compliance to deliver a dated options decision on faster rails and segmented limits for verified users, while correcting in-app ETA/limit messaging.  \n   *Success:* Decision date met, ETA accuracy, and documented rail/limit decision.\n\n7. **Intermittent Face ID login failures**  \n   *Action:* Auth/mobile to instrument Face ID failure modes and ship reliable passcode fallback on first failure.  \n   *Success:* Biometric failure rate, fallback success rate, and login abandonment.\n\n8. **SOC 2 report unavailable — bank partner request**  \n   *Action:* Compliance + Sales to launch a SOC 2 scoping/readiness effort: confirm exact type/scope and partner value, assign owner/budget, and provide interim questionnaire response.  \n   *Success:* Exact scope, owner, budget, and dated milestones documented.\n\n9. **SMB permissions package — accountant role, read-only access, role-scoped CSV export**  \n   *Action:* Product + security + Sales to validate demand and quantify pipeline, then approve a scoped permissions spec with audit log and data-visibility boundaries.  \n   *Success:* Approved spec plus quantified pipeline/deal value.\n\n10. **Dark mode**  \n    *Action:* Backlog for the next UI theming pass.  \n    *Success:* Bundled into the next theming cycle.\n\n**Preserve what is working:** Keep the praised clean, intuitive design and smooth onboarding intact through payment, auth, permissions, and theming changes.",
+    "graph": {
+     "nodes": [
+      {
+       "id": "input",
+       "label": "Customer feedback",
+       "role": "INPUT",
+       "group": "input",
+       "block": null,
+       "x": 90,
+       "y": 124.0,
+       "layer": 0
+      },
+      {
+       "id": "summarizer",
+       "label": "Summarizer",
+       "role": "SUMMARIZE",
+       "group": "sequential",
+       "block": "Summarize",
+       "x": 266,
+       "y": 124.0,
+       "layer": 1
+      },
+      {
+       "id": "feedback_tools",
+       "label": "Feedback tools",
+       "role": "TOOL (no LLM)",
+       "group": "tool",
+       "block": "Tools",
+       "x": 442,
+       "y": 124.0,
+       "layer": 2
+      },
+      {
+       "id": "predictor_1",
+       "label": "Predictor 1",
+       "role": "PREDICT",
+       "group": "parallel",
+       "block": "Parallel analysts",
+       "x": 618,
+       "y": 60.0,
+       "layer": 3
+      },
+      {
+       "id": "predictor_2",
+       "label": "Predictor 2",
+       "role": "PREDICT",
+       "group": "parallel",
+       "block": "Parallel analysts",
+       "x": 618,
+       "y": 124.0,
+       "layer": 3
+      },
+      {
+       "id": "predictor_3",
+       "label": "Predictor 3",
+       "role": "PREDICT",
+       "group": "parallel",
+       "block": "Parallel analysts",
+       "x": 618,
+       "y": 188.0,
+       "layer": 3
+      },
+      {
+       "id": "critic_r1_1",
+       "label": "Critic r1.1",
+       "role": "REFLECT",
+       "group": "parallel",
+       "block": "Reflect round 1",
+       "x": 794,
+       "y": 60.0,
+       "layer": 4
+      },
+      {
+       "id": "critic_r1_2",
+       "label": "Critic r1.2",
+       "role": "REFLECT",
+       "group": "parallel",
+       "block": "Reflect round 1",
+       "x": 794,
+       "y": 124.0,
+       "layer": 4
+      },
+      {
+       "id": "critic_r1_3",
+       "label": "Critic r1.3",
+       "role": "REFLECT",
+       "group": "parallel",
+       "block": "Reflect round 1",
+       "x": 794,
+       "y": 188.0,
+       "layer": 4
+      },
+      {
+       "id": "refiner_r1_1",
+       "label": "Refiner r1.1",
+       "role": "REVISE",
+       "group": "parallel",
+       "block": "Reflect round 1",
+       "x": 970,
+       "y": 60.0,
+       "layer": 5
+      },
+      {
+       "id": "refiner_r1_2",
+       "label": "Refiner r1.2",
+       "role": "REVISE",
+       "group": "parallel",
+       "block": "Reflect round 1",
+       "x": 970,
+       "y": 124.0,
+       "layer": 5
+      },
+      {
+       "id": "refiner_r1_3",
+       "label": "Refiner r1.3",
+       "role": "REVISE",
+       "group": "parallel",
+       "block": "Reflect round 1",
+       "x": 970,
+       "y": 188.0,
+       "layer": 5
+      },
+      {
+       "id": "debator_r1_1",
+       "label": "Debator r1.1",
+       "role": "DEBATE",
+       "group": "parallel",
+       "block": "Debate round 1",
+       "x": 1146,
+       "y": 60.0,
+       "layer": 6
+      },
+      {
+       "id": "debator_r1_2",
+       "label": "Debator r1.2",
+       "role": "DEBATE",
+       "group": "parallel",
+       "block": "Debate round 1",
+       "x": 1146,
+       "y": 124.0,
+       "layer": 6
+      },
+      {
+       "id": "debator_r1_3",
+       "label": "Debator r1.3",
+       "role": "DEBATE",
+       "group": "parallel",
+       "block": "Debate round 1",
+       "x": 1146,
+       "y": 188.0,
+       "layer": 6
+      },
+      {
+       "id": "aggregator",
+       "label": "Aggregator",
+       "role": "AGGREGATE",
+       "group": "final",
+       "block": "Aggregate",
+       "x": 1322,
+       "y": 124.0,
+       "layer": 7
+      }
+     ],
+     "edges": [
+      {
+       "from": "input",
+       "to": "summarizer",
+       "kind": "flow"
+      },
+      {
+       "from": "summarizer",
+       "to": "feedback_tools",
+       "kind": "flow"
+      },
+      {
+       "from": "feedback_tools",
+       "to": "predictor_1",
+       "kind": "flow"
+      },
+      {
+       "from": "feedback_tools",
+       "to": "predictor_2",
+       "kind": "flow"
+      },
+      {
+       "from": "feedback_tools",
+       "to": "predictor_3",
+       "kind": "flow"
+      },
+      {
+       "from": "predictor_1",
+       "to": "critic_r1_1",
+       "kind": "chain"
+      },
+      {
+       "from": "predictor_2",
+       "to": "critic_r1_2",
+       "kind": "chain"
+      },
+      {
+       "from": "predictor_3",
+       "to": "critic_r1_3",
+       "kind": "chain"
+      },
+      {
+       "from": "critic_r1_1",
+       "to": "refiner_r1_1",
+       "kind": "chain"
+      },
+      {
+       "from": "critic_r1_2",
+       "to": "refiner_r1_2",
+       "kind": "chain"
+      },
+      {
+       "from": "critic_r1_3",
+       "to": "refiner_r1_3",
+       "kind": "chain"
+      },
+      {
+       "from": "refiner_r1_1",
+       "to": "debator_r1_1",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_2",
+       "to": "debator_r1_1",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_3",
+       "to": "debator_r1_1",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_1",
+       "to": "debator_r1_2",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_2",
+       "to": "debator_r1_2",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_3",
+       "to": "debator_r1_2",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_1",
+       "to": "debator_r1_3",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_2",
+       "to": "debator_r1_3",
+       "kind": "cross"
+      },
+      {
+       "from": "refiner_r1_3",
+       "to": "debator_r1_3",
+       "kind": "cross"
+      },
+      {
+       "from": "debator_r1_1",
+       "to": "aggregator",
+       "kind": "flow"
+      },
+      {
+       "from": "debator_r1_2",
+       "to": "aggregator",
+       "kind": "flow"
+      },
+      {
+       "from": "debator_r1_3",
+       "to": "aggregator",
+       "kind": "flow"
+      }
+     ],
+     "groups": [
+      {
+       "label": "Summarize",
+       "x": 188.0,
+       "y": 79.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Tools",
+       "x": 364.0,
+       "y": 79.0,
+       "w": 156.0,
+       "h": 80.0
+      },
+      {
+       "label": "Parallel analysts",
+       "x": 540.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 208.0
+      },
+      {
+       "label": "Reflect round 1",
+       "x": 716.0,
+       "y": 15.0,
+       "w": 332.0,
+       "h": 208.0
+      },
+      {
+       "label": "Debate round 1",
+       "x": 1068.0,
+       "y": 15.0,
+       "w": 156.0,
+       "h": 208.0
+      },
+      {
+       "label": "Aggregate",
+       "x": 1244.0,
+       "y": 79.0,
+       "w": 156.0,
+       "h": 80.0
+      }
+     ],
+     "width": 1412,
+     "height": 248,
+     "node_w": 132,
+     "node_h": 46,
+     "layers": [
+      [
+       "input"
+      ],
+      [
+       "summarizer"
+      ],
+      [
+       "feedback_tools"
+      ],
+      [
+       "predictor_1",
+       "predictor_2",
+       "predictor_3"
+      ],
+      [
+       "critic_r1_1",
+       "critic_r1_2",
+       "critic_r1_3"
+      ],
+      [
+       "refiner_r1_1",
+       "refiner_r1_2",
+       "refiner_r1_3"
+      ],
+      [
+       "debator_r1_1",
+       "debator_r1_2",
+       "debator_r1_3"
+      ],
+      [
+       "aggregator"
+      ]
+     ],
+     "explain": [
+      "A summarizer first condenses the raw feedback.",
+      "A deterministic tool tags every line (category, severity) and hands the evidence to the analysts.",
+      "3 analysts draft a brief independently, in parallel.",
+      "Reflect round 1: each draft is critiqued, then rewritten by a refiner.",
+      "Debate round 1: every agent reads ALL other agents' answers and revises its own.",
+      "An aggregator merges all answers into the final brief."
+     ]
+    },
+    "prompts": {
+     "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+     "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+     "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+     "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+     "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+     "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+    }
+   }
+  ],
+  "selected": "s1t1r1d1w3"
+ },
+ "s3": {
+  "id": "s1t1r1d1w3",
+  "cfg": {
+   "summarize": 1,
+   "tools": 1,
+   "reflect": 1,
+   "debate": 1,
+   "aggregate": 3
+  },
+  "label": "Summarize → Tools → Predict×3 → Reflect×1 → Debate×1 → Aggregate",
+  "prompts": {
+   "summarizer": "Condense the raw customer feedback into a compact, de-duplicated list of distinct signals (problems, requests, praise). Keep concrete details such as numbers and platforms.",
+   "predictor": "You are a product analyst. Read the customer feedback and write a prioritized product improvement brief: a numbered list of issues ranked by user impact, each with a one-line recommended action. Mention every distinct issue. If a tool evidence table is provided, use its categories, frequencies and severities to justify the ranking.",
+   "critic": "Critically review the draft brief against the feedback. List issues that are missing, wrongly prioritized, vague or unsupported. Be specific.",
+   "refiner": "Rewrite the brief fixing every problem raised by the critic. Keep it a numbered, prioritized list with one recommended action per issue.",
+   "debator": "You see several analysts' briefs. Compare them, resolve disagreements about priority, keep the best-supported issues from all of them and output your improved brief.",
+   "aggregator": "Merge the analysts' briefs into ONE final prioritized improvement brief. Keep issues most analysts agree on, include any well-supported unique issue, rank by user impact, one action each."
+  },
+  "score": 0.82,
+  "base_score": 0.82,
+  "brief": "# Final prioritized improvement brief\n\n**Ranking basis:** severity × confidence × verified user breadth. Engagement is a confidence tie-breaker only. Sales/compliance items may rise for long lead time but not above active verified user harm.  \n**Data corrections applied:** onboarding “5 stars” and clean-design comments are **praise**, not complaints; Face ID is **one** signal; support availability is **two** direct signals; the SMB read-only-access row is **not** a second Face ID failure; Ticket #4471 is a security/privacy item; SOC 2 and SMB deal impact are unconfirmed and must not be overstated.\n\n1. **Suspected cross-account data exposure — Ticket #4471**  \n   *Action:* Open a P0 security/privacy incident with Security + privacy/legal to reproduce the account-switch flow, contain, determine affected users/PII exposure, and follow notification policy.  \n   *Success:* Reproduced/contained status, affected-user count, PII determination, and scope decision documented within 72h.\n\n2. **Duplicate charges — double transfer fee and duplicate card charge**  \n   *Action:* Payments engineering to open separate tracked investigations for the transfer-fee path and card-charge path, instrument duplicate rates, and gate fixes on confirmed cause.  \n   *Success:* Duplicate-charge rate per payment path and confirmed root-cause coverage.\n\n3. **Slow refunds — duplicate card charge refund pending 12 days**  \n   *Action:* Payments ops to audit refund aging and publish a feasible refund SLA plus in-app refund-status tracking.  \n   *Success:* Refund aging, % within SLA, and status visibility.\n\n4. **Pay-screen freeze + “charged / not charged” uncertainty**  \n   *Action:* Mobile + payments to ship a reliability fix with explicit pending/confirmed/failed states and a payment-status check before any retry.  \n   *Success:* Pay-screen freeze rate, ambiguous-status sessions, and duplicate rate after retry.\n\n5. **Support availability — Sunday chat unanswered; 40+ minute weekend waits**  \n   *Action:* Support ops to staff weekend coverage with a published first-response SLA and callback/ETA queue.  \n   *Success:* Weekend first-response time, unanswered-chat count, and callback/ETA adherence.\n\n6. **Bank transfers take 3 days; $500/day limit**  \n   *Action:* Payments product + compliance to deliver a dated options decision on faster rails and segmented limits for verified users, while correcting in-app ETA/limit messaging.  \n   *Success:* Decision date met, ETA accuracy, and documented rail/limit decision.\n\n7. **Intermittent Face ID login failures**  \n   *Action:* Auth/mobile to instrument Face ID failure modes and ship reliable passcode fallback on first failure.  \n   *Success:* Biometric failure rate, fallback success rate, and login abandonment.\n\n8. **SOC 2 report unavailable — bank partner request**  \n   *Action:* Compliance + Sales to launch a SOC 2 scoping/readiness effort: confirm exact type/scope and partner value, assign owner/budget, and provide interim questionnaire response.  \n   *Success:* Exact scope, owner, budget, and dated milestones documented.\n\n9. **SMB permissions package — accountant role, read-only access, role-scoped CSV export**  \n   *Action:* Product + security + Sales to validate demand and quantify pipeline, then approve a scoped permissions spec with audit log and data-visibility boundaries.  \n   *Success:* Approved spec plus quantified pipeline/deal value.\n\n10. **Dark mode**  \n    *Action:* Backlog for the next UI theming pass.  \n    *Success:* Bundled into the next theming cycle.\n\n**Preserve what is working:** Keep the praised clean, intuitive design and smooth onboarding intact through payment, auth, permissions, and theming changes.",
+  "judge": {
+   "covered": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "prioritized": 0.3,
+   "specific": 0.8,
+   "score": 0.82,
+   "raw": "{\"covered\":[1,1,1,1,1,1,1,1],\"prioritized\":0.3,\"specific\":0.8}"
+  },
+  "rounds": []
+ },
+ "usage": {
+  "gemini-3.1-flash-lite|2026-12-10": 7,
+  "deepseek-v4.1-flash|2026-12-10": 31
+ }
+}

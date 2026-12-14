@@ -1,0 +1,27 @@
+(Day 0.012) RED: I'm taking action 6.13                                     
+(Day 0.012) BLUE: I've decided not to change rungs, at Peace. (because freeze) 
+(Day 0.068) BLUE: Redeliberating... (because expected amygdala dominance change) 
+(Day 0.068) BLUE: I'm escalating from Peace to Agitation. (because reasoning) 
+(Day 0.079) BLUE: Don't take RedThreat5(25) or else I'll take BlueThreat5(26). 
+(Day 0.091) BLUE: I'm taking action 10.14                                   
+(Day 0.091) RED: I'm escalating from Peace to Agitation. (because reasoning) 
+(Day 0.103) RED: Don't take BlueThreat5(26) or else I'll take RedThreat5(25). 
+(Day 0.114) RED: I'm taking action 6.13                                     
+(Day 0.184) BLUE: Don't take RedThreat6(31) or else I'll take BlueThreat6(32). 
+(Day 0.207) RED: Don't take BlueThreat6(32) or else I'll take RedThreat6(31). 
+(Day 0.299) BLUE: I'm taking action 10.26                                   
+(Day 0.299) RED: I'm escalating from Agitation to Bellicosity. (because reasoning) 
+(Day 0.311) RED: Don't take BlueThreat7(38) or else I'll take RedThreat7(37). 
+(Day 0.322) RED: I'm taking action 6.25                                     
+(Day 0.322) BLUE: I've decided not to change rungs, at Agitation. (because freeze) 
+(Day 0.415) RED: Don't take BlueThreat8(44) or else I'll take RedThreat8(43). 
+(Day 0.415) BLUE: I've decided not to change rungs, at Agitation. (because freeze) 
+(Day 0.457) BLUE: Redeliberating... (because expected amygdala dominance change) 
+(Day 0.457) BLUE: I'm escalating from Agitation to Bellicosity. (because reasoning) 
+(Day 0.468) BLUE: Don't take RedThreat7(37) or else I'll take BlueThreat7(38). 
+(Day 0.48) BLUE: I'm taking action 10.26                                    
+(Day 0.531) RED: I'm taking action 6.31                                     
+(Day 0.572) BLUE: Don't take RedThreat8(43) or else I'll take BlueThreat8(44). 
+(Day 0.688) BLUE: I'm taking action 10.32                                   
+Simulation terminated at time =  86400
+Stop(time=86400)

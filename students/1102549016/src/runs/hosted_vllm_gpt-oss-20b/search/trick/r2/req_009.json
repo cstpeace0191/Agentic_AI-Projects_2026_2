@@ -1,0 +1,241 @@
+{
+ "answer": {
+  "status": "no_matching_api",
+  "call": "",
+  "operation_id": "",
+  "rationale": "No API card for creating a Job was found in the catalog."
+ },
+ "answer_text": "NO_MATCHING_API",
+ "checks": [],
+ "trajectory": [
+  {
+   "t": 18.96,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create job namespace"
+   }
+  },
+  {
+   "t": 18.98,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createBatchV1NamespacedCronJob",
+      "description": "Create a CronJob defining a recurring schedule and a Job template for the controller to instantiate.",
+      "python_method": "batch_v1.create_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readBatchV1NamespacedJob",
+      "description": "Retrieve one named Job with its configuration and completion or failure status.",
+      "python_method": "batch_v1.read_namespaced_job",
+      "api_version": "batch/v1",
+      "resource_kind": "Job",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 20.71,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create batch v1 job"
+   }
+  },
+  {
+   "t": 20.73,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createBatchV1NamespacedCronJob",
+      "description": "Create a CronJob defining a recurring schedule and a Job template for the controller to instantiate.",
+      "python_method": "batch_v1.create_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readBatchV1NamespacedJob",
+      "description": "Retrieve one named Job with its configuration and completion or failure status.",
+      "python_method": "batch_v1.read_namespaced_job",
+      "api_version": "batch/v1",
+      "resource_kind": "Job",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "t": 26.15,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create job"
+   }
+  },
+  {
+   "t": 26.17,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createBatchV1NamespacedCronJob",
+      "description": "Create a CronJob defining a recurring schedule and a Job template for the controller to instantiate.",
+      "python_method": "batch_v1.create_namespaced_cron_job",
+      "api_version": "batch/v1",
+      "resource_kind": "CronJob",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "createCoreV1NamespacedPod",
+      "description": "Create a standalone Pod in a namespace from its manifest. This creates the Pod object without a Deployment or Job controller.",
+      "python_method": "core_v1.create_namespaced_pod",
+      "api_version": "v1",
+      "resource_kind": "Pod",
+      "required_arguments": [
+       "namespace",
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "readBatchV1NamespacedJob",
+      "description": "Retrieve one named Job with its configuration and completion or failure status.",
+      "python_method": "batch_v1.read_namespaced_job",
+      "api_version": "batch/v1",
+      "resource_kind": "Job",
+      "required_arguments": [
+       "name",
+       "namespace"
+      ],
+      "optional_arguments": [
+       "pretty"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "gpt-oss-20b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 4,
+  "input_tokens": 9135,
+  "output_tokens": 2739,
+  "thought_tokens": 1328,
+  "tool_calls": 3,
+  "wall_s": 27.96
+ },
+ "error": null,
+ "request_id": "req_009",
+ "version": "search",
+ "set": "trick",
+ "repeat": 2,
+ "model": "hosted_vllm/gpt-oss-20b",
+ "withheld_api": "createBatchV1NamespacedJob",
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T15:14:44+00:00",
+ "code_commit": "7c4fec1c184d662468492af73ebb8f010f5369ff",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

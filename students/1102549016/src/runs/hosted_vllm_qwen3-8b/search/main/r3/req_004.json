@@ -1,0 +1,120 @@
+{
+ "answer": {
+  "status": "call",
+  "call": "resource_v1.create_device_class(body={'apiVersion': 'resource.k8s.io/v1', 'kind': 'DeviceClass', 'metadata': {'name': 'gorilla-audit-gpu'}, 'spec': {'deviceSelector': [{'matchExpressions': [{'key': 'device.driver', 'operator': 'Equals', 'value': 'gpu.cnlab.ai'}]}]}}, dry_run='All', field_validation='Strict')",
+  "operation_id": "createResourceV1DeviceClass",
+  "rationale": "The createResourceV1DeviceClass operation fits the request to create a cluster-scoped DeviceClass with the specified CEL device selector, using server-side dry-run and strict field validation."
+ },
+ "answer_text": "resource_v1.create_device_class(body={'apiVersion': 'resource.k8s.io/v1', 'kind': 'DeviceClass', 'metadata': {'name': 'gorilla-audit-gpu'}, 'spec': {'deviceSelector': [{'matchExpressions': [{'key': 'device.driver', 'operator': 'Equals', 'value': 'gpu.cnlab.ai'}]}]}}, dry_run='All', field_validation='Strict')",
+ "checks": [],
+ "trajectory": [
+  {
+   "t": 0.76,
+   "tool": "search_k8s_apis",
+   "args": {
+    "query": "create a cluster-scoped DeviceClass with CEL device selector"
+   }
+  },
+  {
+   "t": 0.77,
+   "result_of": "search_k8s_apis",
+   "response": {
+    "cards": [
+     {
+      "operation_id": "createResourceV1DeviceClass",
+      "description": "Create a cluster-scoped DeviceClass defining selectors and configuration for dynamic resource allocation.",
+      "python_method": "resource_v1.create_device_class",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "DeviceClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     },
+     {
+      "operation_id": "listResourceV1DeviceClass",
+      "description": "List cluster-scoped DeviceClass objects defining reusable device selection constraints for Dynamic Resource Allocation.",
+      "python_method": "resource_v1.list_device_class",
+      "api_version": "resource.k8s.io/v1",
+      "resource_kind": "DeviceClass",
+      "required_arguments": [],
+      "optional_arguments": [
+       "pretty",
+       "allow_watch_bookmarks",
+       "_continue",
+       "field_selector",
+       "label_selector",
+       "limit",
+       "resource_version",
+       "resource_version_match",
+       "send_initial_events",
+       "timeout_seconds",
+       "watch"
+      ]
+     },
+     {
+      "operation_id": "createSchedulingV1PriorityClass",
+      "description": "Create a cluster-scoped PriorityClass defining numeric priority, default selection, and preemption policy.",
+      "python_method": "scheduling_v1.create_priority_class",
+      "api_version": "scheduling.k8s.io/v1",
+      "resource_kind": "PriorityClass",
+      "required_arguments": [
+       "body"
+      ],
+      "optional_arguments": [
+       "pretty",
+       "dry_run",
+       "field_manager",
+       "field_validation"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "model_versions": [
+  "qwen3-8b"
+ ],
+ "model_errors": [],
+ "usage": {
+  "llm_calls": 2,
+  "input_tokens": 2559,
+  "output_tokens": 201,
+  "thought_tokens": 0,
+  "tool_calls": 1,
+  "wall_s": 4.43
+ },
+ "error": null,
+ "request_id": "req_004",
+ "version": "search",
+ "set": "main",
+ "repeat": 3,
+ "model": "hosted_vllm/qwen3-8b",
+ "withheld_api": null,
+ "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e",
+ "settings": {
+  "model": "gemini-3.1-flash-lite",
+  "backup_model": "hosted_vllm/qwen3-8b",
+  "temperature": 0.0,
+  "top_k": 3,
+  "max_searches": 5,
+  "max_retries": 1,
+  "max_llm_calls": 20,
+  "repeats": 3,
+  "rules_sha256": "922fad7a86681182bbc36f7592d6c0a47cb57c5d0700c5b026c5d2bee0cb2e3e"
+ },
+ "started_at": "2026-12-04T02:00:48+00:00",
+ "code_commit": "309f4899a57c968552422534455467183fe22dd0",
+ "code_tree": "src/gorilla_adk=14fe352e4643 data=b53a980912d0 settings.json=e8366fc66e55",
+ "versions": {
+  "google-adk": "2.14.1",
+  "google-genai": "2.34.0",
+  "scikit-learn": "1.9.1",
+  "litellm": "1.112.1"
+ }
+}

@@ -1,0 +1,33 @@
+(Day 0.012) RED: I'm taking action 6.13                                     
+(Day 0.012) BLUE: I've decided not to change rungs, at Peace. (because freeze) 
+(Day 0.079) BLUE: Redeliberating... (because expected amygdala dominance change) 
+(Day 0.079) BLUE: I'm escalating from Peace to Agitation. (because reasoning) 
+(Day 0.091) BLUE: Don't take RedThreat5(25) or else I'll take BlueThreat5(26). 
+(Day 0.103) BLUE: I'm taking action 10.14                                   
+(Day 0.103) RED: I'm escalating from Peace to Agitation. (because reasoning) 
+(Day 0.114) RED: Don't take BlueThreat5(26) or else I'll take RedThreat5(25). 
+(Day 0.126) RED: I'm taking action 6.13                                     
+(Day 0.195) BLUE: Don't take RedThreat6(31) or else I'll take BlueThreat6(32). 
+(Day 0.218) RED: Don't take BlueThreat6(32) or else I'll take RedThreat6(31). 
+(Day 0.311) BLUE: I'm taking action 10.26                                   
+(Day 0.311) RED: I'm escalating from Agitation to Bellicosity. (because reasoning) 
+(Day 0.322) RED: Don't take BlueThreat7(38) or else I'll take RedThreat7(37). 
+(Day 0.334) RED: I'm taking action 6.25                                     
+(Day 0.334) BLUE: I've decided not to change rungs, at Agitation. (because freeze) 
+(Day 0.427) RED: Don't take BlueThreat8(44) or else I'll take RedThreat8(43). 
+(Day 0.427) BLUE: I've decided not to change rungs, at Agitation. (because freeze) 
+(Day 0.542) RED: I'm taking action 6.31                                     
+(Day 0.542) BLUE: I'm escalating from Agitation to Hot War. (because reasoning) 
+(Day 0.554) BLUE: Don't take RedThreat9(49) or else I'll take BlueThreat9(50). 
+(Day 0.566) BLUE: I'm taking action 10.38                                   
+(Day 0.566) RED: I'm escalating from Bellicosity to Hot War. (because reasoning) 
+(Day 0.577) RED: Don't take BlueThreat9(50) or else I'll take RedThreat9(49). 
+(Day 0.589) RED: I'm taking action 6.37                                     
+(Day 0.658) BLUE: Don't take RedThreat10(55) or else I'll take BlueThreat10(56). 
+(Day 0.681) RED: Don't take BlueThreat10(56) or else I'll take RedThreat10(55). 
+(Day 0.774) BLUE: I'm taking action 10.44                                   
+(Day 0.774) BLUE: I'm escalating from Hot War to Nuclear War. (because fight) 
+(Day 0.797) RED: I'm taking action 6.43                                     
+(Day 0.797) BLUE: I'm taking action 10.8                                    
+Simulation terminated at time =  86400
+Stop(time=86400)

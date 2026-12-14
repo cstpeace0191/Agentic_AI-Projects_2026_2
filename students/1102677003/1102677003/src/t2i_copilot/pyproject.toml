@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "t2i-copilot-adk"
+version = "0.1.0"
+description = "Re-implementation of T2I-Copilot (ICCV 2025) with Google ADK 2.0 and Gemini"
+requires-python = ">=3.10"
+dependencies = ["google-adk>=2.6", "google-genai>=1.30", "pydantic>=2.6", "pillow>=10.0", "matplotlib>=3.8"]
+
+[project.scripts]
+t2i-run = "t2i_copilot.run_experiments:main"
+t2i-analyze = "t2i_copilot.analyze:main"
+
+[tool.setuptools]
+packages = ["t2i_copilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

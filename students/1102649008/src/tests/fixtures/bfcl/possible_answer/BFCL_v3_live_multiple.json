@@ -1,0 +1,2 @@
+{"id": "live_multiple_0-0-0", "ground_truth": [{"cancel_flight": {"booking_id": ["BK-889"]}}]}
+{"id": "live_multiple_1-0-1", "ground_truth": [{"get_weather": {"city": ["Daejeon"], "unit": ["fahrenheit"]}}]}

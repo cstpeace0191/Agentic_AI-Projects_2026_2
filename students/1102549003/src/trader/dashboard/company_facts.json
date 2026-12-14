@@ -1,0 +1,48 @@
+{
+  "005930": {
+    "name":"삼성전자", "english":"Samsung Electronics Co., Ltd.", "sector":"반도체·전자제품", "business":"메모리와 파운드리, 스마트폰, 가전, 디스플레이 등 사업을 운영합니다.", "listed":"1975-06-11", "peer":"000660",
+    "fy":{"sales":333.605938,"operating":43.601051,"net":45.206805,"assets":566.942110,"liabilities":130.621773,"equity":436.320338,"eps":6605,"bps":63976,"dps":1668},
+    "fy_multiples":{"per":18.3,"pbr":1.9}, "prior_dps":1446,
+    "q3":{"assets":791.841881,"liabilities":177.730304,"equity":614.111577,"dps":4601,"sales":195.3,"operating":107.4,"net":75.136138,"q2_sales":171.5,"q2_operating":89.5},
+    "report":{"broker":"미래에셋증권","date":"2026-10-30","price_date":"2026-10-29","price":232000,"market_cap":1356.337,"high":362500,"low":94800,"foreign":46.2,"target":400000,"rating":"매수 · 유지","forecast_op":388.626,"consensus_op":371.698},
+    "sources":{
+      "filing":["삼성전자 연결감사보고서","https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_con_quarter04_all.pdf"],
+      "listing":["삼성전자 상장현황","https://www.samsung.com/sec/ir/stock-information/listing-info/"],
+      "balance":["삼성전자 분기 연결재무상태표","https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_bs.pdf"],
+      "dividend":["삼성전자 주주환원·배당 내역","https://www.samsung.com/sec/ir/stock-information/shareholder-return/"],
+      "quarter":["삼성전자 2026년 3분기 실적 발표","https://news.samsung.com/kr/삼성전자-2026년-3분기-실적-발표"],
+      "interim":["삼성전자 분기 연결손익계산서","https://images.samsung.com/kdp/ir/financial-info/2026/2026_con_quarter03_soi.pdf"],
+      "broker":["미래에셋증권 삼성전자 보고서","https://img.securities.miraeasset.com/ezrlink/report/155/20261030093625247_ko.pdf"],
+      "book":["미래에셋증권 2025년 BPS","https://securities.miraeasset.com/bbs/download/2143654.pdf?attachmentId=2143654#page=5"]
+    }
+  },
+  "000660": {
+    "name":"SK하이닉스", "english":"SK hynix Inc.", "sector":"메모리 반도체", "business":"DRAM, HBM, NAND 플래시 등 메모리 반도체를 개발하고 생산합니다.", "listed":"1996-12-26", "peer":"005930",
+    "fy":{"sales":97.146675,"operating":47.206319,"net":42.9479,"assets":176.107659,"liabilities":55.440908,"equity":120.666751,"eps":62044,"bps":167604,"dps":3000},
+    "fy_multiples":{"per":11.04,"pbr":3.88}, "prior_dps":2204,
+    "q3":{"assets":391.800038,"liabilities":82.712457,"equity":309.087581,"dps":20000,"sales":104.6155,"operating":83.3338,"net":39.7756,"q2_sales":79.3187,"q2_operating":60.5426},
+    "report":{"broker":"하나증권","date":"2026-11-12","price_date":"2026-11-11","price":1277000,"market_cap":932.8388,"high":2919000,"low":519000,"foreign":48.02,"target":2800000,"rating":"매수 · 유지","forecast_op":283.5556,"consensus_op":283.0716},
+    "sources":{
+      "filing":["SK하이닉스 2025년 사업보고서 · KRX","https://kind.krx.co.kr/external/2026/03/17/000735/20260317002879/11011.htm"],
+      "balance":["SK하이닉스 3분기 연결재무제표 · SEC","https://www.sec.gov/Archives/edgar/data/2120882/000119312526461909/d166755d6k.htm"],
+      "dividend":["SK하이닉스 2025년 연간 실적·배당 발표","https://news.skhynix.co.kr/2025-business-results/"],
+      "quarter":["SK하이닉스 2026년 3분기 실적 발표","https://news.skhynix.com/en/q3-2026-business-results/"],
+      "broker":["하나증권 반도체 보고서 · SK하이닉스 55쪽","https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/11/11/Semi_Indepth_261112_F.pdf#page=55"]
+    }
+  },
+  "035420": {
+    "name":"NAVER", "english":"NAVER Corporation", "sector":"인터넷 플랫폼", "business":"검색·광고, 커머스, 핀테크, 콘텐츠 및 클라우드 사업을 운영합니다.", "listed":"2008-11-28", "peer":"035720",
+    "fy":{"sales":12.0350072,"operating":2.2081384,"net":1.818746,"assets":41.0844963,"liabilities":12.131483,"equity":28.9530134,"eps":13009,"bps":180117,"dps":2630},
+    "fy_multiples":{"per":19.6,"pbr":1.3}, "prior_dps":1130,
+    "q3":{"assets":41.714510,"liabilities":12.693950,"equity":29.020560,"sales":3.4724,"operating":0.4513,"net":0.4025,"q2_sales":3.3888,"q2_operating":0.5203},
+    "report":{"broker":"미래에셋증권","date":"2026-11-12","price_date":"2026-11-11","price":194300,"market_cap":29.555,"high":287000,"low":169000,"foreign":36.4,"target":240000,"rating":"매수 · 유지","forecast_op":2.018,"consensus_op":2.090},
+    "sources":{
+      "filing":["NAVER 연결감사보고서","https://www.navercorp.com/api/article/download/fb35768c-b7e8-42de-b316-47997bf32590"],
+      "listing":["NAVER 상장 정보","https://www.navercorp.com/investment/stock"],
+      "balance":["NAVER 분기별 재무상태표","https://www.navercorp.com/investment/financialStatements"],
+      "dividend":["NAVER 주주환원·배당 내역","https://www.navercorp.com/investment/corporateGovernance"],
+      "quarter":["NAVER 2026년 3분기 실적 발표","https://www.navercorp.com/api/article/read/5424bdee-8b0f-4f03-b38f-a308a9381eb9/3Q26_Naver_Earnings_KOR_vF.pdf"],
+      "broker":["미래에셋증권 NAVER 보고서","https://img.securities.miraeasset.com/ezrlink/report/155/20261112143007707_ko.pdf"]
+    }
+  }
+}

@@ -1,0 +1,24 @@
+(Day 0.012) RED: I'm taking action 6.13                                     
+(Day 0.012) BLUE: I'm escalating from Peace to Agitation. (because reasoning) 
+(Day 0.023) BLUE: Don't take RedThreat5(25) or else I'll take BlueThreat5(26). 
+(Day 0.035) BLUE: I'm taking action 10.14                                   
+(Day 0.035) RED: I'm escalating from Peace to Agitation. (because reasoning) 
+(Day 0.046) RED: Don't take BlueThreat5(26) or else I'll take RedThreat5(25). 
+(Day 0.058) RED: I'm taking action 6.13                                     
+(Day 0.127) BLUE: Don't take RedThreat6(31) or else I'll take BlueThreat6(32). 
+(Day 0.15) RED: Don't take BlueThreat6(32) or else I'll take RedThreat6(31). 
+(Day 0.243) BLUE: I'm taking action 10.26                                   
+(Day 0.243) RED: I'm escalating from Agitation to Bellicosity. (because reasoning) 
+(Day 0.255) RED: Don't take BlueThreat7(38) or else I'll take RedThreat7(37). 
+(Day 0.266) RED: I'm taking action 6.25                                     
+(Day 0.266) BLUE: I've decided not to change rungs, at Agitation. (because freeze) 
+(Day 0.308) BLUE: Redeliberating... (because expected amygdala dominance change) 
+(Day 0.308) BLUE: I'm escalating from Agitation to Bellicosity. (because reasoning) 
+(Day 0.319) BLUE: Don't take RedThreat7(37) or else I'll take BlueThreat7(38). 
+(Day 0.331) BLUE: I'm taking action 10.26                                   
+(Day 0.359) RED: Don't take BlueThreat8(44) or else I'll take RedThreat8(43). 
+(Day 0.424) BLUE: Don't take RedThreat8(43) or else I'll take BlueThreat8(44). 
+(Day 0.475) RED: I'm taking action 6.31                                     
+(Day 0.539) BLUE: I'm taking action 10.32                                   
+Simulation terminated at time =  86400
+Stop(time=86400)

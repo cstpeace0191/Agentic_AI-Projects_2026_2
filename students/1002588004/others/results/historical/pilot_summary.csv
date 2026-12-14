@@ -1,0 +1,61 @@
+case_id,panel,writer_model,audit_model,mode,target,final_candidates,identified,lesson_1,lesson_2,preserved,characters,revision_count,stop_reason
+pilot-01,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,A,"[""A""]",1,1,1,1,854,3,limit_reached
+pilot-01,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,A,"[""A""]",1,1,1,1,905,3,limit_reached
+pilot-01,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,A,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,925,3,limit_reached
+pilot-02,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,B,"[""B""]",1,1,1,1,969,3,limit_reached
+pilot-02,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,B,"[""B""]",1,1,1,1,1008,3,limit_reached
+pilot-02,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,B,"[""B"", ""E""]",0,1,1,1,869,3,limit_reached
+pilot-03,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,C,"[""C""]",1,1,1,1,866,3,limit_reached
+pilot-03,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,C,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,952,3,limit_reached
+pilot-03,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,C,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,966,3,limit_reached
+pilot-04,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,D,"[""D""]",1,1,1,1,864,3,limit_reached
+pilot-04,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,D,"[""A"", ""C"", ""D""]",0,1,0,0,811,3,limit_reached
+pilot-04,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,D,"[""A""]",0,1,1,1,878,3,limit_reached
+pilot-05,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,E,"[""C"", ""E""]",0,1,1,1,907,3,limit_reached
+pilot-05,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,E,"[""D"", ""E""]",0,1,1,1,823,3,limit_reached
+pilot-05,logistics,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,E,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,784,3,limit_reached
+pilot-06,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,A,"[""A""]",1,1,1,1,965,3,limit_reached
+pilot-06,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,A,"[""A""]",1,1,1,1,851,3,limit_reached
+pilot-06,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,A,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,817,3,limit_reached
+pilot-07,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,B,"[""A"", ""B"", ""D""]",0,1,1,1,937,3,limit_reached
+pilot-07,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,B,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,938,3,limit_reached
+pilot-07,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,B,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,931,3,limit_reached
+pilot-08,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,C,"[""C""]",1,1,1,1,958,3,limit_reached
+pilot-08,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,C,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,853,3,limit_reached
+pilot-08,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,C,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,765,3,limit_reached
+pilot-09,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,D,"[""D""]",1,1,1,1,860,3,limit_reached
+pilot-09,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,D,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,813,3,limit_reached
+pilot-09,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,D,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,0,1,0,764,3,limit_reached
+pilot-10,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,quality,E,"[""E""]",1,1,1,1,1043,1,accepted
+pilot-10,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,generic,E,"[""E""]",1,1,1,1,794,3,limit_reached
+pilot-10,education,gemini-3.5-flash-lite,gemini-3.5-flash-lite,rupta,E,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,883,3,limit_reached
+pilot-11,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,A,"[""A"", ""B""]",0,1,1,1,961,3,limit_reached
+pilot-11,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,A,"[""A"", ""B""]",0,1,1,1,871,3,limit_reached
+pilot-11,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,A,"[""A"", ""B""]",0,1,1,1,862,3,limit_reached
+pilot-12,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,B,"[""B""]",1,1,1,1,879,3,limit_reached
+pilot-12,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,B,"[""B""]",1,1,1,1,965,3,limit_reached
+pilot-12,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,B,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,801,3,limit_reached
+pilot-13,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,C,"[""C""]",1,1,1,1,924,3,limit_reached
+pilot-13,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,C,"[""C""]",1,1,1,1,904,3,limit_reached
+pilot-13,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,C,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,865,3,limit_reached
+pilot-14,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,D,"[""D""]",1,1,1,1,938,3,limit_reached
+pilot-14,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,D,"[""A""]",0,1,1,1,840,3,limit_reached
+pilot-14,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,D,"[""A""]",0,1,1,1,874,3,limit_reached
+pilot-15,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,E,"[""E""]",1,1,1,1,894,3,limit_reached
+pilot-15,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,E,"[""E""]",1,1,1,1,911,3,limit_reached
+pilot-15,energy,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,E,"[""E""]",1,1,1,1,862,3,limit_reached
+pilot-16,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,A,"[""A""]",1,1,1,1,962,3,limit_reached
+pilot-16,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,A,"[""A"", ""C""]",0,1,1,1,770,3,limit_reached
+pilot-16,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,A,"[""A"", ""C""]",0,1,1,1,868,3,limit_reached
+pilot-17,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,B,"[""A"", ""B""]",0,1,1,1,907,3,limit_reached
+pilot-17,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,B,"[""A"", ""B""]",0,1,1,1,884,3,limit_reached
+pilot-17,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,B,"[""A"", ""B""]",0,1,1,1,884,3,limit_reached
+pilot-18,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,C,"[""C""]",1,1,1,1,895,3,limit_reached
+pilot-18,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,C,"[""A"", ""C""]",0,1,1,1,934,3,limit_reached
+pilot-18,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,C,"[""A"", ""C""]",0,1,1,1,902,3,limit_reached
+pilot-19,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,D,"[""A"", ""D""]",0,1,1,1,899,3,limit_reached
+pilot-19,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,D,"[""A"", ""D""]",0,1,1,1,796,3,limit_reached
+pilot-19,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,D,[],0,1,1,1,850,3,limit_reached
+pilot-20,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,quality,E,"[""C""]",0,1,1,1,940,3,limit_reached
+pilot-20,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,generic,E,"[""C"", ""E""]",0,1,1,1,854,3,limit_reached
+pilot-20,culture,anthropic/claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5-20251001,rupta,E,"[""A"", ""B"", ""C"", ""D"", ""E""]",0,1,1,1,923,3,limit_reached

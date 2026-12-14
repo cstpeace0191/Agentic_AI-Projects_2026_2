@@ -1,0 +1,5 @@
+Condition,simple,multiple,parallel,live_simple,live_multiple,irrelevance,live_irrelevance,Non-Live,Live,Relevancy,Average,N
+No Thought,100.0,95.0,85.0,85.0,90.0,90.0,80.0,93.3,87.5,85.0,89.3,140
+CoT,95.0,95.0,90.0,80.0,85.0,90.0,85.0,93.3,82.5,87.5,88.6,140
+Template (Detail),100.0,95.0,95.0,85.0,95.0,90.0,90.0,96.7,90.0,90.0,92.9,140
+Template + Revalidation,100.0,95.0,90.0,70.0,90.0,90.0,90.0,95.0,80.0,90.0,89.3,140

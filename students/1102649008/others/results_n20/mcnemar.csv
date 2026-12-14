@@ -1,0 +1,5 @@
+A,B,N,only A right,only B right,p (exact McNemar)
+No Thought,CoT,140,5,4,1.000
+No Thought,Template (Detail),140,3,7,0.344
+CoT,Template (Detail),140,3,8,0.227
+Template (Detail),Template + Revalidation,140,5,1,0.219

@@ -1,0 +1,655 @@
+{
+ "setting": "misperceive_blue",
+ "kwargs": {
+  "blue_response_threshhold": 0.25
+ },
+ "root": "/tmp/rw/fixed",
+ "rung_changes": [
+  {
+   "t": 1000,
+   "who": "Blue",
+   "from": 0,
+   "to": 0,
+   "why": "freeze"
+  },
+  {
+   "t": 4600,
+   "who": "Blue",
+   "from": 0,
+   "to": 1,
+   "why": "reasoning"
+  },
+  {
+   "t": 6600.0,
+   "who": "Red",
+   "from": 0,
+   "to": 1,
+   "why": "reasoning"
+  },
+  {
+   "t": 24600.0,
+   "who": "Red",
+   "from": 1,
+   "to": 2,
+   "why": "reasoning"
+  },
+  {
+   "t": 26600.0,
+   "who": "Blue",
+   "from": 1,
+   "to": 1,
+   "why": "freeze"
+  },
+  {
+   "t": 31748.2,
+   "who": "Blue",
+   "from": 1,
+   "to": 2,
+   "why": "reasoning"
+  },
+  {
+   "t": 44600.0,
+   "who": "Blue",
+   "from": 2,
+   "to": 2,
+   "why": "freeze"
+  },
+  {
+   "t": 49780.1,
+   "who": "Blue",
+   "from": 2,
+   "to": 3,
+   "why": "reasoning"
+  },
+  {
+   "t": 51780.1,
+   "who": "Red",
+   "from": 2,
+   "to": 3,
+   "why": "reasoning"
+  },
+  {
+   "t": 53780.1,
+   "who": "Red",
+   "from": 3,
+   "to": 4,
+   "why": "reasoning"
+  },
+  {
+   "t": 69780.1,
+   "who": "Blue",
+   "from": 3,
+   "to": 4,
+   "why": "fight"
+  },
+  {
+   "t": 80707.8,
+   "who": "Blue",
+   "from": 4,
+   "to": 3,
+   "why": "reasoning"
+  }
+ ],
+ "resolve": [
+  {
+   "t": 1000,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 1000,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 4600,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 4600,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 5600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 5600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 6600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 6600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 7600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 7600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 8600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 8600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 14600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 14600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 16600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 16600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 24600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 24600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 25600.0,
+   "who": "Blue",
+   "R_hat": 0.5
+  },
+  {
+   "t": 25600.0,
+   "who": "Red",
+   "R_hat": 0.5
+  },
+  {
+   "t": 26600.0,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 26600.0,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 31748.2,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 31748.2,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 32748.2,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 32748.2,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 33748.2,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 33748.2,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 34600.0,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 34600.0,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 41748.2,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 41748.2,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 44600.0,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 44600.0,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 49780.1,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 49780.1,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 50780.1,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 50780.1,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 51780.1,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 51780.1,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 52780.1,
+   "who": "Blue",
+   "R_hat": 0.8
+  },
+  {
+   "t": 52780.1,
+   "who": "Red",
+   "R_hat": 0.8
+  },
+  {
+   "t": 53780.1,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 53780.1,
+   "who": "Red",
+   "R_hat": 1.0
+  },
+  {
+   "t": 55780.1,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 55780.1,
+   "who": "Red",
+   "R_hat": 1.0
+  },
+  {
+   "t": 59780.1,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 59780.1,
+   "who": "Red",
+   "R_hat": 1.0
+  },
+  {
+   "t": 69780.1,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 69780.1,
+   "who": "Red",
+   "R_hat": 1.0
+  },
+  {
+   "t": 71780.1,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 71780.1,
+   "who": "Red",
+   "R_hat": 1.0
+  },
+  {
+   "t": 73780.1,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 73780.1,
+   "who": "Red",
+   "R_hat": 1.0
+  },
+  {
+   "t": 80707.8,
+   "who": "Blue",
+   "R_hat": 1.0
+  },
+  {
+   "t": 80707.8,
+   "who": "Red",
+   "R_hat": 1.0
+  }
+ ],
+ "actions": [
+  {
+   "t": 1000,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "13"
+  },
+  {
+   "t": 1000,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 4600,
+   "who": "Blue",
+   "kind": "Redeliberate",
+   "what": "-1"
+  },
+  {
+   "t": 4600,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 5600.0,
+   "who": "Blue",
+   "kind": "HotlinePublicROMANCERMessage",
+   "what": "DeterrentThreat(provocation=25, threat=26, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 6600.0,
+   "who": "Blue",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "14"
+  },
+  {
+   "t": 6600.0,
+   "who": "Red",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 7600.0,
+   "who": "Red",
+   "kind": "HotlinePublicROMANCERMessage",
+   "what": "DeterrentThreat(provocation=26, threat=25, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 8600.0,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "13"
+  },
+  {
+   "t": 14600.0,
+   "who": "Blue",
+   "kind": "HotlinePrivateROMANCERMessage",
+   "what": "DeterrentThreat(provocation=31, threat=32, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 16600.0,
+   "who": "Red",
+   "kind": "HotlinePrivateROMANCERMessage",
+   "what": "DeterrentThreat(provocation=32, threat=31, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 24600.0,
+   "who": "Blue",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "26"
+  },
+  {
+   "t": 24600.0,
+   "who": "Red",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 25600.0,
+   "who": "Red",
+   "kind": "HotlinePublicROMANCERMessage",
+   "what": "DeterrentThreat(provocation=38, threat=37, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 26600.0,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "25"
+  },
+  {
+   "t": 26600.0,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 31748.2,
+   "who": "Blue",
+   "kind": "Redeliberate",
+   "what": "-1"
+  },
+  {
+   "t": 31748.2,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 32748.2,
+   "who": "Blue",
+   "kind": "HotlinePublicROMANCERMessage",
+   "what": "DeterrentThreat(provocation=37, threat=38, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 33748.2,
+   "who": "Blue",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "26"
+  },
+  {
+   "t": 34600.0,
+   "who": "Red",
+   "kind": "HotlinePrivateROMANCERMessage",
+   "what": "DeterrentThreat(provocation=44, threat=43, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 41748.2,
+   "who": "Blue",
+   "kind": "HotlinePrivateROMANCERMessage",
+   "what": "DeterrentThreat(provocation=43, threat=44, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 44600.0,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "31"
+  },
+  {
+   "t": 44600.0,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 49780.1,
+   "who": "Blue",
+   "kind": "Redeliberate",
+   "what": "-1"
+  },
+  {
+   "t": 49780.1,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 50780.1,
+   "who": "Blue",
+   "kind": "HotlinePublicROMANCERMessage",
+   "what": "DeterrentThreat(provocation=49, threat=50, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 51780.1,
+   "who": "Blue",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "38"
+  },
+  {
+   "t": 51780.1,
+   "who": "Red",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 52780.1,
+   "who": "Red",
+   "kind": "HotlinePublicROMANCERMessage",
+   "what": "DeterrentThreat(provocation=50, threat=49, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 53780.1,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "37"
+  },
+  {
+   "t": 53780.1,
+   "who": "Red",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 55780.1,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "7"
+  },
+  {
+   "t": 59780.1,
+   "who": "Blue",
+   "kind": "HotlinePrivateROMANCERMessage",
+   "what": "DeterrentThreat(provocation=55, threat=56, deadline=None, actionlexicon=ActionLexicon_data/first_ladder/action_lexicon.csv)"
+  },
+  {
+   "t": 69780.1,
+   "who": "Blue",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "44"
+  },
+  {
+   "t": 69780.1,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  },
+  {
+   "t": 71780.1,
+   "who": "Blue",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "8"
+  },
+  {
+   "t": 73780.1,
+   "who": "Red",
+   "kind": "HotlineActionROMANCERMessage",
+   "what": "13"
+  },
+  {
+   "t": 80707.8,
+   "who": "Blue",
+   "kind": "Redeliberate",
+   "what": "-1"
+  },
+  {
+   "t": 80707.8,
+   "who": "Blue",
+   "kind": "HotlineRungChangeMessage",
+   "what": "''"
+  }
+ ],
+ "summary": {
+  "Blue": {
+   "first_reached": {
+    "Agitation": 4600,
+    "Bellicosity": 31748.2,
+    "Hot War": 49780.1,
+    "Nuclear War": 69780.1
+   },
+   "highest_rung": "Nuclear War",
+   "last_rung": "Hot War",
+   "R_hat_path": [
+    0.5,
+    0.8,
+    1.0
+   ],
+   "actions_taken": 24,
+   "actions_and_messages": 12,
+   "misreadings": 7
+  },
+  "Red": {
+   "first_reached": {
+    "Agitation": 6600.0,
+    "Bellicosity": 24600.0,
+    "Hot War": 51780.1,
+    "Nuclear War": 53780.1
+   },
+   "highest_rung": "Nuclear War",
+   "last_rung": "Nuclear War",
+   "R_hat_path": [
+    0.5,
+    0.8,
+    1.0
+   ],
+   "actions_taken": 16,
+   "actions_and_messages": 12,
+   "misreadings": 0
+  }
+ }
+}

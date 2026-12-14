@@ -1,0 +1,5 @@
+Condition,Input tokens,Output tokens,Thinking tokens,Latency (s),Model calls / case,Validator triggered %,Fixed by retry %,Broken by retry %
+No Thought,703,30,0,5.75,1.00,-,-,-
+CoT,709,145,0,5.17,1.00,-,-,-
+Template (Detail),957,326,0,5.14,1.00,-,-,-
+Template + Revalidation,971,348,0,5.16,1.01,0.7,0.0,100.0

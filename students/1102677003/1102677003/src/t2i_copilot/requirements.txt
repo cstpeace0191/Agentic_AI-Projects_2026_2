@@ -1,0 +1,10 @@
+# T2I-Copilot re-implementation (Python 3.10+)
+google-adk>=2.6        # ADK 2.0 Workflow API used in agent.py (course labs used 2.6.3)
+google-genai>=1.30     # Gemini text, vision and image models
+pydantic>=2.6
+pillow>=10.0
+matplotlib>=3.8        # analyze.py figures
+pytest>=8.0            # offline tests
+
+# Scoring only (run on a GPU machine such as Kaggle/Colab):
+# t2v-metrics          # VQAScore, the paper's metric

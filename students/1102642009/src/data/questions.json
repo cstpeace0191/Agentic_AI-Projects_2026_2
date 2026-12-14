@@ -1,0 +1,82 @@
+[
+  {
+    "question": "A snail is at the bottom of a 30-foot well. Each day it climbs 3 feet, but each night it slides back 2 feet -- unless it reaches or passes the top during the day's climb, in which case it stops there and does not slide back. However, every 5th day (day 5, 10, 15, ...) the snail is fatigued and only climbs 1 foot that day (still sliding back 2 feet that night, same exception for reaching the top). On what day does the snail first get out of the well?",
+    "answer": "44"
+  },
+  {
+    "question": "A committee of 5 people is chosen at random from a group of 6 men and 5 women. What is the probability that the committee has more men than women, expressed as a fraction in lowest terms?",
+    "answer": "281/462"
+  },
+  {
+    "question": "Pipe A fills a tank in 6 hours, pipe B fills it in 8 hours, and pipe C drains it in 12 hours. All three start with an empty tank, but pipe C is only opened starting 1 hour after A and B begin. How many hours in total does it take to fill the tank?",
+    "answer": "4.4"
+  },
+  {
+    "question": "How many integers from 1 to 1000 inclusive are divisible by 3 or 5, but not by 15?",
+    "answer": "401"
+  },
+  {
+    "question": "A ladder 25 feet long leans against a vertical wall with its foot 7 feet from the base of the wall. If the foot of the ladder is pulled 8 feet further from the wall, by how many feet does the top of the ladder slide down the wall?",
+    "answer": "4"
+  },
+  {
+    "question": "In a group of 60 students, 25 take French, 30 take Spanish, and 10 take both. Of the students who take neither French nor Spanish, 6 play chess. How many students take neither French nor Spanish and also do not play chess?",
+    "answer": "9"
+  },
+  {
+    "question": "Alice is currently twice as old as Bob. In 6 years, the sum of their ages will be 54. How old is Alice right now?",
+    "answer": "28"
+  },
+  {
+    "question": "What is the remainder when 7^100 is divided by 13?",
+    "answer": "9"
+  },
+  {
+    "question": "Three workers A, B, and C can paint a house alone in 10, 15, and 30 days respectively. All three work together for 2 days, then A leaves. B and C continue together for 3 more days, then B also leaves. How many more days does C alone need to finish the painting?",
+    "answer": "9"
+  },
+  {
+    "question": "Find the smallest positive integer that leaves a remainder of 2 when divided by 3, a remainder of 3 when divided by 5, and a remainder of 2 when divided by 7.",
+    "answer": "23"
+  },
+  {
+    "question": "You draw 4 cards without replacement from a standard 52-card deck. What is the probability of drawing exactly 2 aces and 2 kings, expressed as a fraction in lowest terms?",
+    "answer": "36/270725"
+  },
+  {
+    "question": "A chemist has a 40% acid solution and a 70% acid solution. How many liters of the 70% solution must be mixed with some of the 40% solution to produce 30 liters of a 50% acid solution?",
+    "answer": "10"
+  },
+  {
+    "question": "A sequence is defined by a1 = 3, a2 = 7, and for n >= 3, a_n = 3*a_(n-1) - 2*a_(n-2). What is a6?",
+    "answer": "127"
+  },
+  {
+    "question": "A rectangular garden is surrounded by a path of uniform width 2 meters. The outer dimensions (garden plus path) are 20 meters by 15 meters. What is the area, in square meters, of the path alone?",
+    "answer": "124"
+  },
+  {
+    "question": "How many distinct arrangements of the letters in MISSISSIPPI have no two I's adjacent to each other?",
+    "answer": "7350"
+  },
+  {
+    "question": "Two real numbers x and y satisfy x + y = 10 and xy = 21. What is x^2 + y^2?",
+    "answer": "58"
+  },
+  {
+    "question": "A triangle has sides of length 13, 14, and 15. What is its area?",
+    "answer": "84"
+  },
+  {
+    "question": "How many trailing zeros are in the decimal representation of 100! (100 factorial)?",
+    "answer": "24"
+  },
+  {
+    "question": "You roll two fair six-sided dice and add the results. What is the probability that the sum is a prime number, expressed as a fraction in lowest terms?",
+    "answer": "5/12"
+  },
+  {
+    "question": "Five years ago, a father was 5 times as old as his son. Five years from now, he will be 3 times as old as his son. How old is the father right now?",
+    "answer": "55"
+  }
+]

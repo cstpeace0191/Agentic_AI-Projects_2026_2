@@ -1,0 +1,184 @@
+diff --git a/casebasedreasoner/casebasedreasoner/escalationladderreasoner.py b/casebasedreasoner/casebasedreasoner/escalationladderreasoner.py
+index 6638ca1..230cefc 100644
+--- a/casebasedreasoner/casebasedreasoner/escalationladderreasoner.py
++++ b/casebasedreasoner/casebasedreasoner/escalationladderreasoner.py
+@@ -133,6 +133,8 @@ class EscalationLadderCBR(CaseBasedReasoner):
+         else:
+             next_rung = old_next_rung
+             output += f"New and old scenarios not distant at all (distance={distance}), copying outcome: "
++        top = len(self.parent_elr.escalation_ladder) - 1 if self.parent_elr is not None else None
++        next_rung = max(0, next_rung if top is None else min(top, next_rung))
+         if (current_rung - next_rung) > 0:
+             outcome = self.name_mop('I_M_deescalate_outcome')
+         elif (current_rung - next_rung) < 0:
+@@ -251,7 +253,7 @@ class EscalationLadderCBR(CaseBasedReasoner):
+         else: # we stayed on the same rung
+             outcome = self.name_mop('I_M_no_change_outcome')
+         slots = {'percepts': percept_group, 'current_rung': current_rung}
+-        if next_rung:
++        if next_rung is not None:
+             slots['next_rung'] = next_rung
+             slots['matched_rung'] = self.get_rung_mop(next_rung)
+         if outcome:
+diff --git a/casebasedreasoner/casebasedreasoner/mop.py b/casebasedreasoner/casebasedreasoner/mop.py
+index 589ef1e..bc13cb8 100644
+--- a/casebasedreasoner/casebasedreasoner/mop.py
++++ b/casebasedreasoner/casebasedreasoner/mop.py
+@@ -217,7 +217,7 @@ class MOP(ImprovedRomancerObject):
+                 fn = inheritance.get_filler('calc_fn')
+                 if fn is not None:
+                     new_filler = fn(inheritance, self)
+-                    if new_filler:
++                    if new_filler is not None:
+                         self.add_role_filler(role, new_filler)
+                         return new_filler
+             else:
+diff --git a/demo/hotline/hotline_actions.py b/demo/hotline/hotline_actions.py
+index 7d570dd..3a0d75c 100644
+--- a/demo/hotline/hotline_actions.py
++++ b/demo/hotline/hotline_actions.py
+@@ -74,9 +74,10 @@ class HotlineMessage(WatchlistItem):
+             public_message = PublicMessage(contents=(self.message.submessage))
+             supervisor.environment.perception_engine.force_message_percept(self.time, private_messages=[], public_messages=[public_message])
+         else:
+-            recipient = 0
+-            private_message = PrivateMessage(contents=(self.message.submessage), recipient=recipient)
+-            supervisor.environment.perception_engine.force_message_percept(self.time, private_messages=[private_message], public_messages=[])
++            # two-party hotline: a private message goes to every agent except the sender
++            private_messages = [PrivateMessage(contents=(self.message.submessage), recipient=a.uid)
++                                for a in supervisor.environment.agents if a.uid != self.sender]
++            supervisor.environment.perception_engine.force_message_percept(self.time, private_messages=private_messages, public_messages=[])
+         supervisor.check_for_percepts = True # actions likely to trigger percepts
+ 
+ 
+diff --git a/demo/hotline/hotline_percept.py b/demo/hotline/hotline_percept.py
+index 6604ec0..d9515cd 100644
+--- a/demo/hotline/hotline_percept.py
++++ b/demo/hotline/hotline_percept.py
+@@ -69,8 +69,7 @@ class SendPublicMessage(NamedTuple):
+         if self.submessage[2] == None:
+             return HotlinePublicROMANCERMessage(uid, recipient, sender, 'HotlinePublicROMANCERMessage', time, self.submessage) # addressee ignored
+         else:
+-            c = self.submessage.class_of
+-            new_submessage = c(self.submessage[0], self.submessage[1], self.submessage[2] + time)
++            new_submessage = self.submessage._replace(deadline=self.submessage.deadline + time)
+             return HotlinePublicROMANCERMessage(uid, recipient, sender, 'HotlinePublicROMANCERMessage', time, new_submessage)
+ 
+ 
+@@ -83,8 +82,10 @@ class SendPrivateMessage(NamedTuple):
+         else:
+             new_addressee = addressee
+ 
+-        deadline_time = 0 if self.submessage[2] is None else self.submessage[2]
+-        return HotlinePublicROMANCERMessage(uid, recipient, sender, 'HotlinePublicROMANCERMessage', time + deadline_time, self.submessage)
++        submessage = self.submessage
++        if submessage.deadline is not None:
++            submessage = submessage._replace(deadline=submessage.deadline + time)
++        return HotlinePrivateROMANCERMessage(uid, recipient, sender, 'HotlinePrivateROMANCERMessage', time, submessage, target_uid=new_addressee)
+ 
+     
+ class HotlineMessagePercept(Percept):
+@@ -134,7 +135,7 @@ class HotlinePerceptionEngine(PerceptionEngine):
+                 self.queued_percepts[recipient] += [percept]
+             else:
+                 self.queued_percepts[recipient] = [percept]
+-        other_recipients = {agent.uid for agent in self.environment.agents} | private_recipients # agents that didn't get a private message
++        other_recipients = {agent.uid for agent in self.environment.agents} - private_recipients # agents that didn't get a private message
+         for recipient in other_recipients:
+             percept = HotlineMessagePercept(messages=tuple(public_messages)) # public messages only
+             if recipient in self.queued_percepts:
+@@ -172,8 +173,8 @@ class HotlinePerceptionFilter(PerceptionFilter):
+         cur_params = self.agent.amygdala.current_amygdala_parameters()
+         
+         def digest_submessage(submessage):
+-            if hasattr(submessage, 'class_obj'):
+-                c = submessage.class_obj # fetch submessage's class constructor
++            if hasattr(submessage, '_fields') and len(submessage) >= 3:
++                c = type(submessage) # DeterrentThreat, CompellentThreat, or ConcessionOffer
+                 l = list()
+                 for i in range(2):
+                     if submessage[i] in self.substitutions:
+@@ -182,15 +183,19 @@ class HotlinePerceptionFilter(PerceptionFilter):
+                         l.append(self.wildcard)
+                     else:
+                         l.append(submessage[i])
+-                l.append(submessage[2]) # append deadline or None
++                l.extend(submessage[2:]) # keep deadline and the remaining fields
+                 return c(*l) # construct new DeterrentThreat, CompellentThreat, or ConcessionOffer using substitutions
++            return submessage
+ 
+         if isinstance(percept, HotlineActionPercept):
+             updated_percept = HotlineActionPercept(actor=percept.actor, action_taken=percept.action_taken, amygdala_params=cur_params)
+         elif isinstance(percept, HotlineMessagePercept):
+             edited_messages = list()
+             for message in percept.messages:
+-                edited_messages.append(message)
++                if isinstance(message, PrivateMessage):
++                    edited_messages.append(PrivateMessage(contents=digest_submessage(message.contents), recipient=message.recipient))
++                else:
++                    edited_messages.append(PublicMessage(contents=digest_submessage(message.contents)))
+                 # submessages = (digest_submessage(s) for s in message)
+                 # if isinstance(message, HotlinePublicROMANCERMessage):
+                 #     edited_messages.append(PublicMessage(contents=tuple(submessages)))
+diff --git a/demo/hotline/hotline_reasoner.py b/demo/hotline/hotline_reasoner.py
+index b1e6987..2d6a1f3 100644
+--- a/demo/hotline/hotline_reasoner.py
++++ b/demo/hotline/hotline_reasoner.py
+@@ -169,7 +169,8 @@ class HotlineLadderReasoner(EscalationLadderReasoner):
+                 self.resolve = self.max_resolve
+             elif self.resolve < 0:
+                 self.resolve = 0
+-        self._fulfilled_threats += num_fulfilled_threats
++        self._fulfilled_threats = num_fulfilled_threats
++        self._unfulfilled_expired_threats = len(expired_threats)
+         self._plot_resolve.append( (self.time, self.resolve) )
+         self._plot_perceived_resolve.append((self.time, self.perceived_adversary_resolve) )
+ 
+@@ -216,7 +217,7 @@ class HotlineLadderReasoner(EscalationLadderReasoner):
+         if self.redeliberate_action in self.planned_actions:
+             self.planned_actions.remove(self.redeliberate_action)
+         redeliberate_time = self._find_amygdala_dominance_change_time(max_time, amygdala)
+-        next_redeliberate_time = self.environment.time + max(redeliberate_time, self.idle_time)
++        next_redeliberate_time = max(redeliberate_time, self.environment.time + self.idle_time)
+         redeliberate_message = HotlineActionROMANCERMessage(uid=self.new_message_index(),
+                                                                     time=next_redeliberate_time,
+                                                                     sender=(self.environment.uid, self.compute_self_uid()),
+diff --git a/demo/hotline/hotline_rules.py b/demo/hotline/hotline_rules.py
+index 0be0e73..44e931d 100644
+--- a/demo/hotline/hotline_rules.py
++++ b/demo/hotline/hotline_rules.py
+@@ -132,7 +132,7 @@ class DeterrentThreat(NamedTuple):  # "Don't Do (provocation) or else I'll (thre
+         for dt in deterrent_threats:
+             if self.provocation == dt.provocation and self.threat == dt.threat:
+                 if dt.deadline:
+-                    if reasoner.time <= self.deadline:
++                    if reasoner.time <= dt.deadline:
+                         return True
+                 elif not dt.deadline:
+                     return True
+diff --git a/romancer/romancer/agent/escalationladderreasoner.py b/romancer/romancer/agent/escalationladderreasoner.py
+index 744bac3..b9e18a7 100644
+--- a/romancer/romancer/agent/escalationladderreasoner.py
++++ b/romancer/romancer/agent/escalationladderreasoner.py
+@@ -376,7 +376,7 @@ class EscalationLadderReasoner(Reasoner):
+             actions.append(message.actions)
+         if len(messages) > 0:
+             self.environment.supervisor.inbox.clear() # should already be empty
+-            self.environment.supervisor.deliver_messages(messages)
++            self.environment.supervisor.deliver_messages(list(messages))
+             self.environment.supervisor.process_inbox() # all messages should be at the same time, otherwise would be separate actions
+             self.environment.supervisor.inbox.clear() # remove action messages
+         self.actions_taken.append((self.environment.time, actions))
+diff --git a/romancer/romancer/environment/environment.py b/romancer/romancer/environment/environment.py
+index b60a26e..0c77c4d 100644
+--- a/romancer/romancer/environment/environment.py
++++ b/romancer/romancer/environment/environment.py
+@@ -3,7 +3,7 @@ import threading
+ 
+ import numpy as np
+ 
+-from romancer.romancer.supervisor.supervisor import Supervisor
++from romancer.supervisor.supervisor import Supervisor
+ 
+ 
+ class Environment():

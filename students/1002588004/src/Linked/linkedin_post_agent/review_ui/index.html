@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn 글쓰기 · 실시간 검토</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <iframe id="adk" title="ADK Web 채팅과 에이전트 그래프" allow="clipboard-write"></iframe>
+  <aside aria-label="현재 게시글 검토 차트">
+    <header><h1>실시간 검토</h1><span id="status" role="status">연결 중</span></header>
+    <p id="context">왼쪽 채팅에서 글쓰기를 시작하세요.</p>
+    <section id="charts" aria-label="원고 버전별 검토 결과"></section>
+    <p id="notice"></p>
+  </aside>
+  <template id="metric">
+    <article>
+      <div class="metric-heading"><h2></h2><span class="values"></span></div>
+      <p class="description"></p>
+      <div class="bars" role="list"></div>
+      <p class="detail"></p>
+    </article>
+  </template>
+</body>
+</html>
