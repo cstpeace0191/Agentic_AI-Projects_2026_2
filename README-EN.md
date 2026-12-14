@@ -82,4 +82,3 @@ These file names are recommended. Write in Korean or English, whichever you pref
 | Final submission (code + slides) | TBD |
 
 Ask questions on the course board or in this repository's [Issues](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2/issues) tab.
-
