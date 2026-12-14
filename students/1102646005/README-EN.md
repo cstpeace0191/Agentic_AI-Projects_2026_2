@@ -8,7 +8,7 @@
 
 ## Overview
 
-- **Problem**: Achieving a well-mixed distribution of light, normal, and heavy balls requires more than applying a fixed or random shaking strategy. The system needs to observe the current arrangement, select suitable actions, evaluate simulation results, and improve decisions using previous experiments.
+- **Problem**: Achieving a well-mixed distribution of light, normal, and heavy balls requires more than applying a fixed or random shaking strategy. The system needs to observe the current arrangement, select suitable actions, evaluate simulation results, and use information from previous experiments.
 
 - **Agentic behavior**:
   - **Instruction understanding**: Interprets natural-language requests and extracts simulation settings.
@@ -56,7 +56,7 @@
   - Google ADK for agent development.
   - Python simulation functions for executing shaking actions.
   - Flask and Flask-SocketIO for the web interface and real-time communication.
-- **Memory / RAG**: SQLite stores experiment history, candidate outcomes, and lessons that can support future planning.
+- **Memory / RAG**: SQLite stores experiment history, candidate outcomes, and lessons that can be retrieved to support future planning.
 - **Evaluation objective**:
 
   `Objective = 0.7 × Mixing Score + 0.3 × Spatial Uniformity`
@@ -67,7 +67,7 @@
 
 ## Agentic AI Workflow
 
-The system follows a closed-loop Agentic AI workflow. It observes the Digital Twin, retrieves past lessons from SQLite, plans actions using Gemini, applies safety checks, executes shakes, and evaluates the results. Each experiment is stored in memory to support the next iteration. The process continues until no useful actions remain, and the best accepted result is returned to the user.
+The system follows a closed-loop Agentic AI workflow. It observes the Digital Twin, retrieves past lessons from SQLite, plans actions using Gemini when available, applies safety checks, executes shakes, and evaluates the results. Each experiment is stored in memory to make previous experience available during future iterations. The process continues until no useful actions remain, and the best accepted result is returned to the user.
 
 ![Agentic AI Workflow](docs/images/agentic_workflow.png)
 
@@ -162,7 +162,7 @@ Open the application locally:
 
 ## Demo
 
-- **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1p_ODf5Wf06mlAaJ029-Oo4QGa-OPKwr-/view?usp=drivesdk)
+- **Demo video (Google Drive)**: [Watch Demo Video](https://drive.google.com/file/d/1emuo-vUqgwiVBGgcoayGgc7jP8s0vuVp/view?usp=drivesdk)
 - **Application screenshot**: [View Screenshot](docs/images/project.png)
 - **Source code**: [GitHub Repository](https://github.com/cstpeace0191/Agentic_AI-Projects_2026_2)
 
@@ -187,7 +187,7 @@ The system interprets the requested settings, initializes the digital twin, retr
 7. **Human Feedback**: Guide subsequent optimization decisions.
 8. **Summarization**: Display the optimization results and experiment information.
 
-## Results and evaluation
+## Results and Evaluation
 
 The system evaluates mixing quality using the following measurements:
 
@@ -200,17 +200,7 @@ The system evaluates mixing quality using the following measurements:
 | Rejected Rounds | Counts candidate results rejected by Evaluation |
 | Evaluations | Counts simulation evaluations performed during optimization |
 
-### Experimental Results
-
-Replace the placeholders with actual measurements from completed experiments.
-
-| Metric | Initial Result | Final Result |
-|---|---:|---:|
-| Mixing Score | Add actual value | Add actual value |
-| Spatial Uniformity | Add actual value | Add actual value |
-| Objective Score | Add actual value | Add actual value |
-
-- **Memory evaluation**: Previous experiment lessons and similar runs can inform planning decisions.
+- **Memory evaluation**: Previous experiment lessons and similar runs can be retrieved to inform planning decisions.
 - **Safety evaluation**: Candidate simulation states are checked against validation constraints.
 - **Human feedback evaluation**: User instructions can influence subsequent optimization decisions.
 - **Overall evaluation**: The objective is to improve the combined score while maintaining simulation constraints and ball counts.
