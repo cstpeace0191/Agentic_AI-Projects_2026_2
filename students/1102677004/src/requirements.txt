@@ -4,3 +4,4 @@ python-pptx>=1.0
 streamlit>=1.67
 python-dotenv
 pillow
+pytest

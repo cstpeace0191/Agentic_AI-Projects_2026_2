@@ -1,21 +1,28 @@
-"""Offline test of the whole graph with a fake model: python -m tests.test_offline
+"""Offline test of the whole graph with a fake model: python -m tests.test_offline  (or: pytest)
 
   A. normal flow: figure re-crop, one design change request then approval,
      stage 2 verifier fail + rework, stage 3 rule fail + rework
   B. stop: stage 2 fails three times -> ask the human -> stop -> halt_for_review
   C. continue: stage 2 fails three times -> ask the human -> continue to the end
   + layout rule checks (functions only)
-Chrome is used to render the slides; no model is called.
+No API key, no network and no model call. The input paper is papers/2412.17481.pdf.
+Slides are rendered with Chrome when it works here; otherwise plain placeholder pages are
+drawn so the graph logic is still tested (PAPER_AGENT_NO_CHROME=1 forces that path).
 """
 import asyncio
+import logging
+import os
 import shutil
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+logging.getLogger("google_adk").setLevel(logging.ERROR)
 
 from paper_agent import agents, runlog  # noqa: E402
 from tests.fake_llm import CALLS, REPLIES, FakeLlm, call  # noqa: E402
+from tests.support import chrome_works, say, use_placeholder_slides  # noqa: E402
 
 NAMES = ("designer", "organizer", "slide_planner", "script_writer", "verifier")
 for _name in NAMES:
@@ -23,8 +30,14 @@ for _name in NAMES:
 
 from run_pipeline import run  # noqa: E402
 
-PDF = "papers/2412.17481.pdf"
-TEST_RUNS = Path(__file__).resolve().parents[1] / ".cache" / "test_runs"
+PDF = str(ROOT / "papers" / "2412.17481.pdf")
+TEST_RUNS = ROOT / ".cache" / "test_runs"
+if not Path(PDF).is_file():
+    sys.exit(f"Missing test input: {PDF}\nIt ships with the repository; restore it, or download "
+             "https://arxiv.org/pdf/2412.17481 to that path.")
+REAL_SLIDES = not os.getenv("PAPER_AGENT_NO_CHROME") and chrome_works()
+if not REAL_SLIDES:
+    use_placeholder_slides()
 
 
 def fresh_dir(name: str) -> str:
@@ -94,14 +107,14 @@ def set_models(designer, organizer, planner, writer, verifier):
 def show(run_dir):
     for r in runlog.read_timeline(run_dir):
         if r["kind"] == "verdict":
-            print(f"  {r['stage']:9s} 시도 {r['attempt']} [{r['checked_by']:8s}] "
-                  f"{'통과' if r['passed'] else '실패'} → {r['decision']}  문제 {len(r['issues'])}개")
+            say(f"  {r['stage']:9s} attempt {r['attempt']} [{r['checked_by']:8s}] "
+                f"{'pass' if r['passed'] else 'fail'} -> {r['decision']:5s} issues: {len(r['issues'])}")
         elif r["kind"] in ("done", "halt"):
-            print(f"  == {r['kind']}")
+            say(f"  == {r['kind']}")
 
 
 async def scenario_a():
-    print("A. 정상 흐름 (재작업 포함)")
+    say("A. normal flow with reworks")
     set_models(
         designer=design_turn("dark-tech", DESIGN_1) + design_turn("dark-tech", DESIGN_2),
         organizer=[BAD_SUMMARY, SUMMARY],
@@ -164,7 +177,7 @@ async def scenario_a():
 
 
 async def scenario_b():
-    print("B. 2단계가 계속 실패 → 중단")
+    say("B. stage 2 keeps failing -> the human stops the run")
     fail = {"passed": False, "issues": [{"target": "section Background", "problem": "Claim is distorted.",
                                          "suggestion": "Follow the paper."}]}
     set_models(designer=design_turn("academic-classic", {**DESIGN_1, "style_name": "academic-classic", "palette": "navy"}),
@@ -181,7 +194,7 @@ async def scenario_b():
 
 
 async def scenario_c():
-    print("C. 2단계가 계속 실패 → 사람이 계속 진행을 고름")
+    say("C. stage 2 keeps failing -> the human continues")
     fail = {"passed": False, "issues": [{"target": "section Background", "problem": "Claim is distorted.",
                                          "suggestion": "Follow the paper."}]}
     set_models(designer=design_turn("academic-classic", {**DESIGN_1, "style_name": "academic-classic", "palette": "navy"}),
@@ -217,12 +230,35 @@ def layout_rules():
     assert any("is not a number" in p for p in problems(layout="stats"))
     assert any("needs a figure_id" in p for p in problems(layout="figure", labels=None))
     assert any("does not appear in the paper" in p for p in problems(labels=["99.9% gain", "Collaboration", "Scope"]))
-    print("배치 규칙 검사: 통과")
+    say("layout rule checks: ok")
+
+
+def run_all() -> list[str]:
+    """Run every check and return the three run folders."""
+    say("slides: rendered with Chrome" if REAL_SLIDES else
+        "slides: Chrome is not available here, drawing placeholder pages instead")
+    layout_rules()
+    return [asyncio.run(scenario()) for scenario in (scenario_a, scenario_b, scenario_c)]
+
+
+def test_layout_rules():
+    layout_rules()
+
+
+def test_a_normal_flow_with_reworks():
+    asyncio.run(scenario_a())
+
+
+def test_b_human_stops_after_repeated_failure():
+    asyncio.run(scenario_b())
+
+
+def test_c_human_continues_after_repeated_failure():
+    asyncio.run(scenario_c())
 
 
 if __name__ == "__main__":
-    layout_rules()
-    a = asyncio.run(scenario_a())
-    b = asyncio.run(scenario_b())
-    c = asyncio.run(scenario_c())
-    print(f"\n통과. 실행 폴더:\n  {a}\n  {b}\n  {c}")
+    folders = run_all()
+    say("\nPASSED: offline graph test (layout rules + 3 scenarios). Run folders:")
+    for folder in folders:
+        say(f"  {folder}")

@@ -40,8 +40,10 @@ def render_html(page_html: str, out_dir: str, name: str = "slides") -> list[str]
     out.mkdir(parents=True, exist_ok=True)
     page, pdf = out / f"{name}.html", out / f"{name}.pdf"
     page.write_text(page_html, encoding="utf-8")
+    # as root (containers, CI) Chrome only starts with its sandbox off
+    as_root = ["--no-sandbox", "--disable-dev-shm-usage"] if getattr(os, "geteuid", lambda: 1)() == 0 else []
     with tempfile.TemporaryDirectory(prefix="paper-agent-chrome-") as profile:
-        subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+        subprocess.run([find_chrome(), "--headless=new", "--disable-gpu", "--no-pdf-header-footer", *as_root,
                         "--virtual-time-budget=5000", f"--user-data-dir={profile}",
                         f"--print-to-pdf={pdf}", page.resolve().as_uri()],
                        check=True, capture_output=True, timeout=180)

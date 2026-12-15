@@ -6,7 +6,7 @@
 
   The project applies two collaboration patterns the survey describes for task solving: multi-stage work with separate roles, and review of results before moving on. The survey does not propose this presentation system.
 
-Papers used as test input: arXiv 2412.17481, arXiv 2402.02716, arXiv 2602.14690.
+Papers used as test input: arXiv 2412.17481, arXiv 2402.02716, arXiv 2602.14690. A copy of the first one is in `src/papers/` as the input of the offline tests; it is the authors' work, taken unchanged from arXiv.
 
 ## Documentation
 

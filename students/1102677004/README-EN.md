@@ -43,7 +43,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 
 ## ⚙️ How to run
 
-Tested with Python 3.13 on macOS. Google Chrome (or Chromium / Edge) must be installed, because the slides are drawn as HTML and printed with headless Chrome.
+Tested with Python 3.13 on macOS and Python 3.11 on Linux (Google ADK needs Python 3.11 or later). Real runs need Google Chrome (or Chromium / Edge), because the slides are drawn as HTML and printed with headless Chrome. The tests do not need it.
 
 ```bash
 cd src
@@ -51,11 +51,12 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-mkdir -p papers
-curl -L -o papers/2412.17481.pdf https://arxiv.org/pdf/2412.17481
-
-python -m tests.test_offline     # no API key needed: runs the whole graph with a fake model
+python -m tests.test_offline     # the whole graph with a fake model
+python -m tests.test_ui          # the UI buttons for the human answers
+# or both at once:  pytest
 ```
+
+The tests need no API key, no network and no Chrome. The input paper is included (`src/papers/2412.17481.pdf`). Where Chrome is missing or cannot start, the tests draw plain placeholder slides so the graph logic is still checked. Each command ends with a line starting with `PASSED`.
 
 To replay the offline result, run `PA_EXTRA_RUNS="$PWD/.cache/test_runs" streamlit run app.py` and choose **지난 실행 (Recorded runs) → `a_rework` → 다시 보기 (Replay)**.
 

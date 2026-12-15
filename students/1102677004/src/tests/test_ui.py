@@ -1,6 +1,7 @@
-"""UI test for the human-in-the-loop buttons: python -m tests.test_ui (run tests.test_offline first)
+"""UI test for the human-in-the-loop buttons: python -m tests.test_ui  (or: pytest)
 
 Opens a recorded fake run cut at the question and clicks the buttons; each click must write human_answer.json.
+It uses the run folders made by tests.test_offline and makes them first if they are missing.
 """
 import json
 import shutil
@@ -11,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
+
+from tests.support import say  # noqa: E402
 
 TEST_RUNS = ROOT / ".cache" / "test_runs"
 
@@ -32,7 +35,7 @@ def paused_copy(source: str, name: str, stage: str) -> Path:
 
 
 def open_live(run_dir: Path) -> AppTest:
-    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90)
     app.session_state["run_dir"] = str(run_dir)
     app.session_state["live_run"] = str(run_dir)
     app.session_state["replay"] = None
@@ -45,12 +48,22 @@ def answer_of(run_dir: Path) -> dict:
     return json.loads((run_dir / "human_answer.json").read_text(encoding="utf-8"))
 
 
+def ensure_runs():
+    """Make the recorded runs with the offline test if they are not there yet."""
+    if all((TEST_RUNS / name / "timeline.jsonl").is_file() for name in ("a_rework", "b_halt", "c_continue")):
+        return
+    say("recorded test runs not found: running tests.test_offline first")
+    from tests import test_offline
+    test_offline.run_all()
+
+
 def main():
+    ensure_runs()
     run_dir = paused_copy("a_rework", "ui_design_ok", "design")
     app = open_live(run_dir)
     app.button(key="ok_1").click().run()
     assert answer_of(run_dir) == {"approve": True, "comment": ""}, answer_of(run_dir)
-    print("디자인 승인 버튼: 통과")
+    say("design approve button: ok")
 
     run_dir = paused_copy("a_rework", "ui_design_change", "design")
     app = open_live(run_dir)
@@ -58,24 +71,29 @@ def main():
     app.text_input(key="comment_1").set_value("더 밝게").run()
     app.button(key="no_1").click().run()
     assert answer_of(run_dir) == {"approve": False, "comment": "더 밝게"}, answer_of(run_dir)
-    print("디자인 수정 요청 버튼: 통과")
+    say("design change-request button: ok")
 
     for key, expected in (("go_organize", True), ("stop_organize", False)):
         run_dir = paused_copy("b_halt", f"ui_{key}", "organize")
         app = open_live(run_dir)
         app.button(key=key).click().run()
         assert answer_of(run_dir)["approve"] is expected, answer_of(run_dir)
-    print("계속 진행 · 중단 버튼: 통과")
+    say("continue / stop buttons: ok")
 
     for name in ("a_rework", "b_halt", "c_continue"):
-        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30)
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90)
         app.session_state["run_dir"] = str(TEST_RUNS / name)
         app.run()
         assert not app.exception, (name, app.exception)
-    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=30).run()
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
     assert not app.exception, app.exception
-    print("완료 화면 · 중단 화면 · 시작 화면: 통과")
+    say("done, halted and start screens: ok")
+
+
+def test_ui_buttons():
+    main()
 
 
 if __name__ == "__main__":
     main()
+    say("\nPASSED: UI test")

@@ -43,7 +43,7 @@
 
 ## ⚙️ 실행 방법
 
-Python 3.13, macOS에서 확인했습니다. 슬라이드를 HTML로 그려 Chrome으로 찍으므로 Google Chrome(또는 Chromium, Edge)이 있어야 합니다.
+macOS의 Python 3.13과 Linux의 Python 3.11에서 확인했습니다(Google ADK가 Python 3.11 이상을 요구합니다). 실제 실행에는 Google Chrome(또는 Chromium, Edge)이 필요합니다. 슬라이드를 HTML로 그려 Chrome으로 찍기 때문입니다. 테스트에는 필요 없습니다.
 
 ```bash
 cd src
@@ -51,11 +51,12 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-mkdir -p papers
-curl -L -o papers/2412.17481.pdf https://arxiv.org/pdf/2412.17481
-
-python -m tests.test_offline     # API 키 없이 가짜 모델로 그래프 전체를 확인
+python -m tests.test_offline     # 가짜 모델로 그래프 전체를 확인
+python -m tests.test_ui          # 화면의 사람 답 버튼 확인
+# 둘을 한 번에:  pytest
 ```
+
+테스트에는 API 키, 인터넷, Chrome이 모두 필요 없습니다. 입력 논문은 저장소에 들어 있습니다(`src/papers/2412.17481.pdf`). Chrome이 없거나 실행되지 않는 환경에서는 슬라이드를 단순한 자리표시 쪽으로 그려 그래프 흐름을 그대로 확인합니다. 각 명령은 `PASSED`로 시작하는 줄로 끝납니다.
 
 오프라인 테스트 결과를 보려면 `PA_EXTRA_RUNS="$PWD/.cache/test_runs" streamlit run app.py`를 실행하고 **지난 실행 → `a_rework` → 다시 보기**를 선택하세요.
 
