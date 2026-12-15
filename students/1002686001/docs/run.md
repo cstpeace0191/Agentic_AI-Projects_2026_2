@@ -81,6 +81,8 @@ Run these inside `src/`.
 
 Results are saved in `src/results/`. The report is `summary.md`.
 
+The saved results of our runs are included: `src/results/main/` (A, B, C) and `src/results/tool/` (A and A + code tool). `python experiment.py report` and `python experiment_tool.py report` rebuild the two result tables of the README from them, with no API key. `python experiment.py` continues from the files in `src/results/main/`. They are already complete, so it only writes the report again. `python experiment_tool.py` stops if `src/results/tool/` already has results. To run an experiment again from the start, move that folder somewhere else first.
+
 ## Example
 
 Input:

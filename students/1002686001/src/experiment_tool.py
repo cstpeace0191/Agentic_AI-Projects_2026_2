@@ -48,6 +48,10 @@ def on_solve(r):
 
 
 def main():
+    if not os.getenv("GOOGLE_API_KEY"):
+        sys.exit("GOOGLE_API_KEY가 없습니다. 저장된 결과로 표만 다시 만들려면: python experiment_tool.py report")
+    if (OUT / "A.json").exists() or (OUT / "D.json").exists():  # 처음부터 다시 돌며 덮어쓰므로 저장된 결과를 지키려고 멈춘다
+        sys.exit(f"{OUT}에 결과가 이미 있습니다. 새로 하려면 이 폴더를 다른 곳으로 옮기세요. 표만 보려면: python experiment_tool.py report")
     core.ON_SOLVE = on_solve
     write_state()
     try:

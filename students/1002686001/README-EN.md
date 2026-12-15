@@ -122,6 +122,8 @@ Extra test: 50 other questions × 2 runs.
 | A. Baseline | 0.70 | 0.15 | - |
 | A + code tool | 0.96 | 0.90 | p < 0.001 |
 
+To check these numbers without an API key, run `python experiment.py report` and `python experiment_tool.py report` in `src/` after installing the packages (see [macOS, Linux, or command line](#macos-linux-or-command-line)). They rebuild both tables from our saved results in `src/results/`.
+
 **Limitations**
 
 - C trained far less than B (B: 143 of 150 steps, C: 30 questions once). So we cannot say that RRSI is the reason for the difference.

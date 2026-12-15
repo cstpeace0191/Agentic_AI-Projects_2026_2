@@ -116,6 +116,8 @@ def test(mode):
 
 
 def main():
+    if not os.getenv("GOOGLE_API_KEY"):
+        sys.exit("GOOGLE_API_KEY가 없습니다. 저장된 결과로 표만 다시 만들려면: python experiment.py report")
     core.ON_SOLVE = on_solve
     prev = read("progress.json")
     STATS["tokens"] = prev["tokens"] if prev else 0  # 이어서 할 때도 토큰 상한을 합쳐서 센다
@@ -196,8 +198,9 @@ def report():
             L.append(f"- {ep}바퀴: 정답 {sum(e['correct'] for e in es)}/{len(es)}, 추가 {sum(len(e['applied']) for e in es)}, "
                      f"합침 {sum(len(e['merged']) for e in es)}, 플레이북 {es[-1]['size']}개")
         L += [f"- {e['decision']}" for e in b_log if "decision" in e]
-    prog = read("progress.json") or {}
-    L += ["", f"누적 토큰(학습 + 테스트): {prog.get('tokens', 0):,}"]
+    prog = read("progress.json")
+    if prog:  # 실험을 직접 돌렸을 때만 있다
+        L += ["", f"누적 토큰(학습 + 테스트): {prog.get('tokens', 0):,}"]
     (OUT / "summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L), flush=True)
 
