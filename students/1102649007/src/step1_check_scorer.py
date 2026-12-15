@@ -11,6 +11,10 @@ Usage: .venv/bin/python step1_check_scorer.py
 Writes results/step1_scorer_check.json and prints a summary table.
 """
 
+import signal
+# Let "| head" end this script quietly instead of with a BrokenPipeError.
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+
 import json
 from pathlib import Path
 

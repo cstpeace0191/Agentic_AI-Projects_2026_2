@@ -16,7 +16,7 @@ for pass in 1 2; do
         | grep --line-buffered -v -e "Skipping missing" -e "^Traceback" -e "^  File " -e "^    " >> "$LOG"
       status=${PIPESTATUS[0]}
       # Stop everything on a quota error or the daily cap; tolerate the rest.
-      if tail -5 "$LOG" | grep -q -e "QUOTA" -e "daily cap"; then echo "=== stopped: quota" >> "$LOG"; exit 2; fi
+      if grep -q -e "QUOTA" -e "daily cap" <(tail -5 "$LOG"); then echo "=== stopped: quota" >> "$LOG"; exit 2; fi
     done
   done
 done

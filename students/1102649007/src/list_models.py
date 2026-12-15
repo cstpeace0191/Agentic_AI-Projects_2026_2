@@ -7,6 +7,10 @@ Usage: .venv/bin/python list_models.py
 """
 
 
+import signal
+# Let "| head" end this script quietly instead of with a BrokenPipeError.
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+
 from google import genai
 
 from pas import keys

@@ -60,7 +60,7 @@ Run these from `src/`. None of them calls the model.
 .venv/bin/python summarize.py                                                   # tables from the saved results
 ```
 
-The fake run ends with "Stopped: finished" and 6 calls. It prints 0 percent accuracy, which is expected, because the fake model gives fixed answers. The summary's first table should show 76.8, 74.8 and 72.4 percent strict accuracy on AQuA for Flash Lite.
+The fake run ends with "Stopped: finished" and 6 calls. It prints 0 percent accuracy, which is expected, because the fake model gives fixed answers. It also prints six lines "Skipping missing token usage metadata ... model fake". These are warnings from the ADK library, because the fake model reports no token counts. They are not errors. The summary's first table should show 76.8, 74.8 and 72.4 percent strict accuracy on AQuA for Flash Lite.
 
 ## 4. The files in execution_files/
 
@@ -69,4 +69,5 @@ There is no compiled program. `execution_files/` holds two launch scripts that c
 ## 5. Problems met during setup
 
 - **Problem:** the system Python 3.12 on Ubuntu could not create a virtual environment. **Cause:** its `venv` package was not installed. **Fix:** a separate Python 3.11.7 install (through the asdf version manager) was used. Installing `python3.12-venv` would also work.
+- **Problem:** the installation check (`execution_files/check_install.sh`) stopped with an error at its last step, although the values it printed were right. Reported by the professor on 2026-12-16. **Cause:** the last step sent the summary to `head -8`. `head` stops reading after eight lines, so the summary program wrote into a closed pipe and failed. The script stops on any failed pipe step, so it ended with an error. **Fix:** the script now keeps the whole summary first and then prints its first eight lines, without a pipe. The other places where a pipe could end early in the same way (the port check in the demo launcher and the two daily run scripts) were changed the same way. The scripts that only print (`summarize.py`, `step1_check_scorer.py`, `dryrun_fake.py`, `list_models.py`) now end quietly when their output is cut short by `| head`, instead of printing an error. The whole folder was then rebuilt from a fresh copy, following this page, and every command in section 3 and the check script ended without an error.
 - **Problem:** the original code read the API key from a file outside the project folder. **Cause:** the key was kept out of the repository that way during the experiment. **Fix:** for this submission the code reads `GOOGLE_API_KEY` from the environment or from `src/.env`, as the course's upload rules ask. The results were produced before this change. The change affects only where the key comes from.

@@ -13,8 +13,8 @@ echo "== 1. Fake-model pipeline";  "$PY" run_experiment.py --fake --dataset gsm8
 rm -rf results/runs/fake       # the fake run's answers are not results
 echo "== 2. Scorer check";        "$PY" step1_check_scorer.py | tail -4
 echo "== 3. Summary (first block)"
-# Keep the whole output first: piping into head would close the pipe early,
-# and with pipefail the broken pipe would stop this script.
+# No pipe into head: head stops reading early, and with pipefail the writer's
+# broken pipe would stop this script. Keep the whole output, then cut it.
 SUMMARY=$("$PY" summarize.py)
-printf '%s\n' "$SUMMARY" | head -8
+head -8 <<<"$SUMMARY"
 echo "All checks ran."

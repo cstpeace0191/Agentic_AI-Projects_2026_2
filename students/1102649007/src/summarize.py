@@ -13,6 +13,10 @@ answer step returned none (see scoring.fallback_from_reasoning).
 Usage: .venv/bin/python summarize.py
 """
 
+import signal
+# Let "| head" end this script quietly instead of with a BrokenPipeError.
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+
 import argparse
 import json
 from collections import defaultdict

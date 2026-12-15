@@ -6,6 +6,10 @@ prompts can be checked against the paper before any quota is spent.
 Usage: .venv/bin/python dryrun_fake.py
 """
 
+import signal
+# Let "| head" end this script quietly instead of with a BrokenPipeError.
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+
 import asyncio
 from typing import AsyncGenerator
 

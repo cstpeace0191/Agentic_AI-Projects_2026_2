@@ -16,7 +16,7 @@ for job in "aqua 0" "gsm8k 100"; do
   for t in 101 201 305; do
     .venv/bin/python run_experiment.py "${COMMON[@]}" --dataset "$1" --n "$2" --trigger "$t" 2>&1 \
       | grep --line-buffered -v -e "Skipping missing" -e "^Traceback" -e "^  File " -e "^    " >> "$LOG"
-    if tail -3 "$LOG" | grep -q -e "QUOTA" -e "daily cap"; then echo "=== stopped for today" >> "$LOG"; exit 0; fi
+    if grep -q -e "QUOTA" -e "daily cap" <(tail -3 "$LOG"); then echo "=== stopped for today" >> "$LOG"; exit 0; fi
   done
 done
 echo "=== all Flash Lite runs finished $(date -u +%FT%TZ)" >> "$LOG"

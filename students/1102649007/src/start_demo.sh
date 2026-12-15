@@ -50,7 +50,8 @@ export GOOGLE_API_KEY="${!KEY_NAME}"
 export GOOGLE_GENAI_USE_VERTEXAI=FALSE
 
 # Do not start a second server, or stop someone else's program, on a busy port.
-if ss -ltn "sport = :$PORT" | grep -q LISTEN; then
+# (No pipe into grep -q: it stops reading early, and pipefail would count that.)
+if [ -n "$(ss -Hltn "sport = :$PORT" 2>/dev/null)" ]; then
   echo "Port $PORT is already in use. Is the demo already running? Open $URL"
   echo "Or start on another port:  ./start_demo.sh --port 8001"
   exit 1
