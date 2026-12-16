@@ -28,7 +28,7 @@ reasoning instruction (and, for the `_reval` conditions, from the validator).
 | `stats.py` | Exact McNemar test. |
 | `run_eval.py` | CLI, resumable output `results/<condition>.jsonl`. |
 | `report.py` | `summary.md`, CSV tables, `examples.md`. |
-| `fetch_bfcl.py` | Download the BFCL files from Hugging Face. |
+| `fetch_bfcl.py` | Optional: download the full BFCL files from Hugging Face. The cases used are bundled in `data/bfcl_subset/`, used automatically when `data/bfcl/` is missing. |
 
 ## Record format (`results/<condition>.jsonl`, one line per case)
 

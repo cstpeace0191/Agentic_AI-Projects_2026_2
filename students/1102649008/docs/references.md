@@ -5,7 +5,8 @@
   Guided-Structured Templates.* EMNLP 2025. <https://aclanthology.org/2025.emnlp-main.1242/> ·
   arXiv:2509.18076 <https://arxiv.org/abs/2509.18076>
 * Berkeley Function Calling Leaderboard (BFCL), Gorilla project, UC Berkeley.
-  Dataset: <https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard> (Apache-2.0) ·
+  Dataset: <https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard> (Apache-2.0;
+  the 281 cases used are redistributed unchanged in `src/data/bfcl_subset/`) ·
   Blog: <https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html>
 * Google Agent Development Kit (ADK) documentation: <https://google.github.io/adk-docs/>
 * Course lab code (ADK Labs): <https://github.com/cstpeace0191/ADK_Labs>
@@ -18,7 +19,7 @@
 |---|---|---|
 | `google-adk` (Google Agent Development Kit) | Agent runtime, `adk web` demo | Apache-2.0 |
 | `google-genai` (Google Gen AI SDK) | Gemini API client | Apache-2.0 |
-| BFCL dataset (Gorilla project, UC Berkeley) | Benchmark cases and answers | Apache-2.0 |
+| BFCL dataset (Gorilla project, UC Berkeley) | Benchmark cases and answers (subset bundled in `src/data/bfcl_subset/`) | Apache-2.0 |
 
 ## Use of AI tools
 

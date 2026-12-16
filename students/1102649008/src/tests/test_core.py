@@ -175,3 +175,11 @@ def test_subset_is_reproducible(tmp_path):
     second = load_subset(FIXTURES, CATEGORIES, 1, 99, subset)  # different seed, same file -> same ids
     assert [c.id for c in first] == [c.id for c in second]
     assert len(first) == len(CATEGORIES)
+
+
+def test_bundled_subset_covers_saved_subsets():
+    data = Path(__file__).resolve().parents[1] / "data"
+    for subset, expected in (("subset_n40_seed42.json", 280), ("subset_n20.json", 140), ("subset_pilot.json", 35)):
+        cases = load_subset(data / "bfcl_subset", CATEGORIES, None, 42, data / subset)
+        assert len(cases) == expected, subset
+        assert all(c.is_irrelevance or c.ground_truth for c in cases)

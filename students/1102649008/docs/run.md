@@ -87,6 +87,14 @@ network or quota fails.
 
 ## Known issues
 
+* **Hugging Face blocked / no internet for data**: nothing to do. The BFCL cases are bundled in
+  `src/data/bfcl_subset/` and used automatically when `data/bfcl/` is missing. Offline steps that
+  need neither the network nor an API key: `python -m pytest -q`, the mock-gold check
+  (`python -m gst.run_eval --backend mock-gold --subset-file data/subset_n20.json --n 20 --rpm 0 --out results_mock`,
+  must be 100%), `python -m gst.validator_audit`, and re-creating the reported tables from the
+  submitted records: `python -m gst.report --results ../others/results_n20`. Only runs with
+  `--backend adk` need network access to the Gemini API and a `GOOGLE_API_KEY`.
+
 * **Free-tier quota**: 500 requests per day per model on the Gemini free tier; the quota resets at
   00:00 Pacific time. A 429 `RESOURCE_EXHAUSTED` error means the daily quota is used up; finished
   cases are kept, so run the same command again after the reset. This is why the reported run uses

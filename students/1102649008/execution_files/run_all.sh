@@ -7,8 +7,8 @@ cd "$(dirname "$0")/../src"
 echo "== 1. offline tests"
 python -m pytest -q
 
-echo "== 2. download BFCL (skipped if present)"
-[ -f data/bfcl/BFCL_v3_simple.json ] || python -m gst.fetch_bfcl --out data/bfcl
+echo "== 2. BFCL data (bundled subset in data/bfcl_subset; download only if neither is present)"
+[ -f data/bfcl/BFCL_v3_simple.json ] || [ -f data/bfcl_subset/BFCL_v3_simple.json ] || python -m gst.fetch_bfcl --out data/bfcl
 
 echo "== 3. pipeline check with gold answers (must be 100%)"
 python -m gst.run_eval --backend mock-gold --n 40 --rpm 0 --out results_mock

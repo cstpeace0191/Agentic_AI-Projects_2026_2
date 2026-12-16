@@ -52,6 +52,7 @@ uv venv --python 3.12 && source .venv/bin/activate   # or python -m venv .venv
 uv pip install -r requirements.txt
 cp .env.example .env                                   # add GOOGLE_API_KEY
 python -m pytest -q                                    # offline tests
+# BFCL cases are bundled in src/data/bfcl_subset/: no download needed (works when Hugging Face is blocked)
 bash ../execution_files/run_all.sh                     # data, checks, pilot, full run, report
 bash ../execution_files/run_n20.sh                     # the n=20 run reported above
 adk web agents                                         # live demo

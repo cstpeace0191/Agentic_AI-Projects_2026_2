@@ -29,16 +29,23 @@ then set `THINKING_LEVEL=` (empty) and `THINKING_BUDGET=0`.
 Check the installation (no API key needed):
 
 ```bash
-python -m pytest -q        # 23 tests
+python -m pytest -q        # 24 tests
 ```
 
-Download the benchmark files (about 1-2 MB):
+**Benchmark data: no download needed.** All 281 BFCL cases used by the project (the n = 40, n = 20
+and pilot subsets) are bundled in `src/data/bfcl_subset/` (0.5 MB, original files filtered by case
+id, Apache-2.0). When `data/bfcl/` does not exist, the code uses the bundled subset automatically
+and prints `note: ... using the bundled subset`. This also covers networks where Hugging Face is
+blocked.
+
+Optional, only to sample a new subset with another seed: download the full files (about 7 MB):
 
 ```bash
 python -m gst.fetch_bfcl --out data/bfcl
 ```
 
-If the download fails, get the same files by hand from
+If Hugging Face cannot be reached, the command reports which files failed and exits normally; the
+bundled subset is then used. The files can also be copied by hand from
 <https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard>:
 `BFCL_v3_<category>.json` into `data/bfcl/` and `possible_answer/BFCL_v3_<category>.json` into
 `data/bfcl/possible_answer/` for the 7 categories (irrelevance categories have no answer file).

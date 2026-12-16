@@ -1,0 +1,41 @@
+{"id": "live_simple_1-1-0", "ground_truth": [{"github_star": {"repos": ["ShishirPatil/gorilla,gorilla-llm/gorilla-cli"], "aligned": [true]}}]}
+{"id": "live_simple_6-3-2", "ground_truth": [{"get_current_weather": {"location": ["San Francisco, CA"], "unit": ["fahrenheit", ""]}}]}
+{"id": "live_simple_7-3-3", "ground_truth": [{"get_current_weather": {"location": ["Riga, Latvia"], "unit": ["fahrenheit", "", "celsius"]}}]}
+{"id": "live_simple_8-3-4", "ground_truth": [{"get_current_weather": {"location": ["London, UK", "London, England"], "unit": ["fahrenheit", ""]}}]}
+{"id": "live_simple_12-3-8", "ground_truth": [{"get_current_weather": {"location": ["New York, NY"], "unit": ["celsius"]}}]}
+{"id": "live_simple_22-5-0", "ground_truth": [{"ChaFod": {"TheFod": ["BURGER"]}}]}
+{"id": "live_simple_23-5-1", "ground_truth": [{"ChaFod": {"TheFod": ["PIZZA"]}}]}
+{"id": "live_simple_26-6-0", "ground_truth": [{"uber.ride": {"loc": ["123 \u0110\u01b0\u1eddng \u0110\u1ea1i h\u1ecdc, Berkeley, CA", "123 University Street, Berkeley, CA"], "type": ["plus"], "time": [10]}}]}
+{"id": "live_simple_35-12-0", "ground_truth": [{"answer.string": {"answer": ["Logistic regression is not present in the text, therefore I cannot answer this question."]}}]}
+{"id": "live_simple_40-17-0", "ground_truth": [{"ThinQ_Connect": {"body": [{"airConJobMode": ["AIR_CLEAN"], "windStrength": ["HIGH"], "monitoringEnabled": [true], "airCleanOperationMode": ["POWER_ON"], "powerSaveEnabled": ["", false], "coolTargetTemperature": ["", 24], "targetTemperature": ["", 22]}]}}]}
+{"id": "live_simple_50-22-0", "ground_truth": [{"get_latest_carbon_intensity": {"zone": ["Great Britain", "GB"]}}]}
+{"id": "live_simple_55-25-1", "ground_truth": [{"todo": {"type": ["add"], "content": ["go for shopping at 9 pm"]}}]}
+{"id": "live_simple_56-26-0", "ground_truth": [{"todo_manager.handle_action": {"type": ["delete"], "content": ["go to gym"]}}]}
+{"id": "live_simple_57-26-1", "ground_truth": [{"todo_manager.handle_action": {"type": ["add"], "content": ["go to sleep at 9 pm"]}}]}
+{"id": "live_simple_59-28-0", "ground_truth": [{"get_movies": {"city": ["Mumbai"], "cinema_hall": ["", null], "movie_date": ["", null], "movie_language": ["", null], "movie_format": ["", "2D"]}}]}
+{"id": "live_simple_62-29-2", "ground_truth": [{"todo": {"type": ["delete"], "content": ["ravi"]}}]}
+{"id": "live_simple_71-35-0", "ground_truth": [{"extract_parameters_v1": {"demographics": [["millennials"]], "targets": [["brand:Apple"]], "metrics": [["view"]], "country": ["", null], "min_date": ["2022-07-01"], "max_date": ["", null], "interval": ["", null]}}]}
+{"id": "live_simple_107-64-0", "ground_truth": [{"record": {"faq_describe_telephone_banking_start": [["How do I sign up for tele-banking services through the mobile app?", "Can I sign up for telephone banking services?", "Where can I find the application for telephone banking services?"]], "bank_hours_start": [["Are any banks open in Sri Lanka right now?"]], "faq_describe_accounts_start": [["I'm interested in opening a long term savings account. What options do you have?", "Do you offer any special accounts for individuals looking to save for a home purchase or renovation?", "Do you offer any special accounts for children or minors?"]]}}]}
+{"id": "live_simple_108-65-0", "ground_truth": [{"record": {"money_movement_start": [["Can you show me all outgoing wire transfers?"]], "get_transactions_start": [["I need to view all transactions labeled as \"checks\" on my account.", "Can you show me my recent Google Pay transactions?", "I would like to see the details of my most recent ATM withdrawal.", "Can you give me a summary of my recent debit card transactions?"]], "credit_limit_increase_start": [["I need my credit card limit raised.", "Can you assist me in getting a higher credit card limit?"]], "faq_link_accounts_start": [["Can you assist me in combining my personal and savings accounts?", "Please assist me in combining my accounts for a streamlined experience.", "How can I link my auto loan and savings accounts?"]]}}]}
+{"id": "live_simple_114-70-0", "ground_truth": [{"update_user_profile": {"user_id": [12345], "profile_data": [{"email": ["john.doe@example.com"], "age": [30], "bio": [""]}], "notify": ["", true]}}]}
+{"id": "live_simple_125-81-0", "ground_truth": [{"concat_strings": {"strings": [["John", "Doe"]], "separator": [" "]}}]}
+{"id": "live_simple_129-83-1", "ground_truth": [{"requests.get": {"url": ["https://3.321.3232.2/sedgeapi/v1/cisco-nir/api/api/telemetry/flowrules/nodes?fabricName=fab-ed"], "fabricName": ["fab-ed"]}}]}
+{"id": "live_simple_139-92-0", "ground_truth": [{"requests.get": {"url": ["https://192.168.1.1/sedgeapi/v1/cisco-nir/api/api/v1/anomalies/summary"], "params": [{"fabric": ["network222"], "insightsGroup": ["", "defaultInsightsGroup"]}]}}]}
+{"id": "live_simple_140-93-0", "ground_truth": [{"greet_partner": {"user_name": ["Emily"], "partner_name": ["Jeff"], "relationship": ["husband"]}}]}
+{"id": "live_simple_143-95-0", "ground_truth": [{"cmd_controller.execute": {"command": ["docker ps"], "unit": ["", "N/A"]}}]}
+{"id": "live_simple_150-95-7", "ground_truth": [{"cmd_controller.execute": {"command": ["shutdown /s /t 0"], "unit": ["", "N/A"]}}]}
+{"id": "live_simple_151-95-8", "ground_truth": [{"cmd_controller.execute": {"command": ["netsh wlan disconnect"], "unit": ["", "N/A"]}}]}
+{"id": "live_simple_154-95-11", "ground_truth": [{"cmd_controller.execute": {"command": ["start https://www.youtube.com/watch?v=dQw4w9WgXcQ", "start https://www.youtube.com/watch?v=dQw4w9WgXcQ\\"], "unit": ["", "N/A"]}}]}
+{"id": "live_simple_166-99-0", "ground_truth": [{"cmd_controller.execute": {"command": ["echo %time%"]}}]}
+{"id": "live_simple_173-99-7", "ground_truth": [{"cmd_controller.execute": {"command": ["start calc"]}}]}
+{"id": "live_simple_179-104-0", "ground_truth": [{"get_service_id": {"service_id": [2], "province_id": [2]}}]}
+{"id": "live_simple_183-108-0", "ground_truth": [{"getDataForProfessional": {"avg_rating": [2.0], "province_id": [1], "districts_name": ["", "All districts", "Bangkok"], "service_id": [1]}}]}
+{"id": "live_simple_188-113-0", "ground_truth": [{"getDataForProfessional": {"service_id": [2], "province_id": [2], "district_name": ["Sankampang"], "sub_district_name": ["Ton Pao"], "start_available_date": ["", null], "end_available_date": ["", null], "has_late_check_in": ["", false], "rating": [4.5]}}]}
+{"id": "live_simple_189-114-0", "ground_truth": [{"extractor.extract_information": {"data": [[{"name": ["Chester"], "age": [42]}, {"name": ["Jane"], "age": [43]}]]}}]}
+{"id": "live_simple_194-116-2", "ground_truth": [{"Weather_1_GetWeather": {"city": ["Martinez"], "date": ["2023-04-25"]}}]}
+{"id": "live_simple_206-116-14", "ground_truth": [{"Weather_1_GetWeather": {"city": ["London"], "date": ["2023-03-05"]}}]}
+{"id": "live_simple_207-116-15", "ground_truth": [{"Weather_1_GetWeather": {"city": ["Sacramento"], "date": ["2023-04-22"]}}]}
+{"id": "live_simple_222-117-14", "ground_truth": [{"Movies_3_FindMovies": {"directed_by": ["Thurop Van Orman"], "genre": ["", "dontcare"], "cast": ["Sterling K. Brown"]}}]}
+{"id": "live_simple_228-119-0", "ground_truth": [{"text_to_speech.convert": {"text": ["I am a pretty girl"], "language": ["", "en-US"], "gender": ["", "female"], "speed": ["", 1.0]}}]}
+{"id": "live_simple_246-128-0", "ground_truth": [{"book_flight": {"departure_location": ["New York, NY"], "departure_time": ["15/03/2024"]}}]}
+{"id": "live_simple_257-137-1", "ground_truth": [{"answer_question": {"statement": ["Can you tell me what is the minimum package arrival time?"], "urgency": ["", "medium"], "language": ["", "en"]}}]}

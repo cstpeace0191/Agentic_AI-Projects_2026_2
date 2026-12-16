@@ -1,0 +1,40 @@
+{"id": "live_multiple_13-4-5", "ground_truth": [{"OpenWeatherMap.get_current_weather": {"location": ["Santa Cruz, USA"], "units": ["imperial"], "api_key": ["", "YOUR_API_KEY_HERE"]}}]}
+{"id": "live_multiple_51-21-0", "ground_truth": [{"order_status_check": {"order_id": ["#123"], "product": ["a pair of sneakers", "pair of sneakers", "sneakers", "sneaker"]}}]}
+{"id": "live_multiple_54-22-1", "ground_truth": [{"inventory_management": {"product_id": ["12345XYZ"], "sizes": [["M"]], "color": ["merah"]}}]}
+{"id": "live_multiple_61-23-0", "ground_truth": [{"get_movies": {"city": ["Noida"], "cinema_hall": ["", null], "movie_date": ["", null], "movie_language": ["", null], "movie_format": ["", "2D"]}}]}
+{"id": "live_multiple_65-26-1", "ground_truth": [{"get_current_weather": {"location": ["Boston, MA"], "unit": ["", "fahrenheit"]}}]}
+{"id": "live_multiple_88-38-5", "ground_truth": [{"list_servers": {"type": ["all", ""]}}]}
+{"id": "live_multiple_161-63-0", "ground_truth": [{"get_detail_adriel_project": {"project_name": ["portfolio-web"], "include_financials": ["", false], "date_format": ["", "YYYY-MM-DD"]}}]}
+{"id": "live_multiple_178-75-0", "ground_truth": [{"HNA_NEWS.search": {"keyword": ["Ji Sung Park"], "category": ["", "World"], "language": ["", "en"], "limit": [5], "sort_by": ["", "Date"]}}]}
+{"id": "live_multiple_189-83-0", "ground_truth": [{"sendHttpRequest": {"method": ["POST"], "url": ["https://httpbin.org/post"], "headers": [{"Content-Type": ["application/json"]}], "data": [{"name": ["John Doe"], "email": ["john.doe@example.com"]}]}}]}
+{"id": "live_multiple_191-85-0", "ground_truth": [{"sort_list": {"elements": [["Sam", "Alice", "Jack"]], "order": ["", "asc"]}}]}
+{"id": "live_multiple_198-90-0", "ground_truth": [{"adriel_contact": {}}]}
+{"id": "live_multiple_209-91-3", "ground_truth": [{"detail_project": {"project_name": ["turing-machine"], "include_status": ["", false], "start_date": ["", null]}}]}
+{"id": "live_multiple_228-102-0", "ground_truth": [{"analysis_api.AnalysisApi.retrieve_analysis": {"project": ["SUPERFANCY"], "component": ["AB1010CD"], "vulnerability": ["ef903ac-893-f00"]}}]}
+{"id": "live_multiple_255-119-0", "ground_truth": [{"badge_api.BadgeApi.get_project_policy_violations_badge": {"uuid": ["badae"], "format": ["", "svg"], "style": ["", "flat"]}}]}
+{"id": "live_multiple_285-129-0", "ground_truth": [{"Services_4_FindProvider": {"city": ["Pittsburgh, PA"], "type": ["Psychiatrist"], "insurance_accepted": ["", true]}}]}
+{"id": "live_multiple_318-132-8", "ground_truth": [{"Movies_3_FindMovies": {"directed_by": ["", "dontcare"], "genre": ["", "dontcare"], "cast": ["Daniel Camp"]}}]}
+{"id": "live_multiple_326-132-16", "ground_truth": [{"Movies_3_FindMovies": {"directed_by": ["Gurinder Chadha"], "genre": ["", "dontcare"], "cast": ["Vincent Andriano"]}}]}
+{"id": "live_multiple_407-140-3", "ground_truth": [{"RideSharing_2_GetRide": {"destination": ["540 El Camino Real, Berkeley"], "number_of_seats": [""], "ride_type": ["Regular"]}}]}
+{"id": "live_multiple_440-144-0", "ground_truth": [{"Services_4_FindProvider": {"city": ["Berkeley, CA"], "type": ["Family Counselor"], "accepts_insurance": ["", false]}}]}
+{"id": "live_multiple_447-144-7", "ground_truth": [{"Services_4_FindProvider": {"city": ["Novato, CA"], "type": ["Psychologist"], "accepts_insurance": ["", false]}}]}
+{"id": "live_multiple_451-145-2", "ground_truth": [{"Flights_4_SearchRoundtripFlights": {"origin_airport": ["Atlanta"], "destination_airport": ["Boston"], "departure_date": ["2023-03-12"], "return_date": ["2023-03-19"], "seating_class": ["", "Economy"], "number_of_tickets": ["", 1], "airlines": ["", "dontcare"]}}]}
+{"id": "live_multiple_457-145-8", "ground_truth": [{"Travel_1_FindAttractions": {"location": ["Paris, France"], "free_entry": ["", "dontcare"], "category": ["", "dontcare"], "good_for_kids": ["True"]}}]}
+{"id": "live_multiple_476-146-1", "ground_truth": [{"Music_3_LookupMusic": {"artist": ["", "dontcare"], "album": ["", "dontcare"], "genre": ["Electropop"], "year": ["2014"]}}]}
+{"id": "live_multiple_501-148-11", "ground_truth": [{"Events_3_FindEvents": {"event_type": ["Theater"], "city": ["San Francisco, CA"], "date": ["2023-10-01"]}}]}
+{"id": "live_multiple_541-152-3", "ground_truth": [{"Homes_2_FindHomeByArea": {"area": ["Austin, TX"], "intent": ["rent"], "number_of_beds": [3], "number_of_baths": [2], "has_garage": ["", false], "in_unit_laundry": ["", false]}}]}
+{"id": "live_multiple_563-155-3", "ground_truth": [{"Events_3_FindEvents": {"event_type": ["Music"], "city": ["Philadelphia", "Philadelphia, PA"], "date": ["2023-03-07"]}}]}
+{"id": "live_multiple_569-155-9", "ground_truth": [{"Events_3_FindEvents": {"event_type": ["Music", "Theater"], "city": ["Las Vegas, NV"], "date": ["2023-03-06"]}}]}
+{"id": "live_multiple_600-158-6", "ground_truth": [{"Hotels_4_SearchHotel": {"location": ["London, UK"], "star_rating": ["", "dontcare"], "smoking_allowed": [true], "number_of_rooms": ["2"]}}]}
+{"id": "live_multiple_689-164-5", "ground_truth": [{"Movies_3_FindMovies": {"directed_by": ["Gavin Hood"], "genre": ["Mystery"], "cast": ["Rhys Ifans"]}}]}
+{"id": "live_multiple_696-164-12", "ground_truth": [{"Movies_3_FindMovies": {"directed_by": ["", "dontcare"], "genre": ["Mystery"], "cast": ["Noah Gaynor"]}}]}
+{"id": "live_multiple_704-164-20", "ground_truth": [{"Movies_3_FindMovies": {"directed_by": ["", "dontcare"], "genre": ["Comedy"], "cast": ["Claudia Doumit"]}}]}
+{"id": "live_multiple_735-167-6", "ground_truth": [{"Homes_2_FindHomeByArea": {"area": ["Castro Valley, CA"], "intent": ["rent"], "number_of_beds": [2], "number_of_baths": [1], "has_garage": ["", false], "in_unit_laundry": [true]}}]}
+{"id": "live_multiple_775-172-0", "ground_truth": [{"RentalCars_3_GetCarsAvailable": {"city": ["Las Vegas, NV"], "start_date": ["2023-10-01"], "end_date": ["2023-10-12"], "pickup_time": ["10:00"], "car_type": ["SUV"]}}]}
+{"id": "live_multiple_778-173-0", "ground_truth": [{"Services_4_FindProvider": {"city": ["Gilroy, CA"], "type": ["Family Counselor"]}}]}
+{"id": "live_multiple_859-181-0", "ground_truth": [{"Trains_1_GetTrainTickets": {"_from": ["New York, NY"], "to": ["Washington, DC"], "date_of_journey": ["10/11/2023"], "journey_start_time": ["09:00"], "number_of_adults": [1, ""], "trip_protection": [true], "_class": ["Business"]}}]}
+{"id": "live_multiple_864-182-1", "ground_truth": [{"Movies_1_FindMovies": {"location": ["Los Angeles, CA"], "theater_name": ["", "dontcare"], "genre": ["", "dontcare"], "show_type": ["regular"]}}]}
+{"id": "live_multiple_865-182-2", "ground_truth": [{"Movies_1_FindMovies": {"location": ["Berkeley, CA"], "theater_name": ["", "dontcare"], "genre": ["Mystery"], "show_type": ["imax"]}}]}
+{"id": "live_multiple_919-191-7", "ground_truth": [{"get_service_providers": {"avg_rating": [4.0, 4.5], "province_id": ["", null], "district_name": ["", null], "sub_district_name": ["", null], "start_available_date": ["2024-03-19 12:00:00"], "end_available_date": ["", null], "min_age": ["", null], "max_age": ["", null], "has_quality_problem": ["", false], "has_late_check_in": ["", false], "is_excellent": ["", false], "is_package": ["", false], "is_subscription": ["", false], "service_id": [1], "available_for_pet": ["", false], "professional_group_id": ["", null], "job_qty": ["", null], "is_cleaning_condo": ["", false], "is_cleaning_home": ["", false], "is_cleaning_office": ["", false]}}]}
+{"id": "live_multiple_940-194-2", "ground_truth": [{"play_spotify_song": {"query": ["baby shark", "Baby Shark"], "autoplay": ["", false], "volume": ["", 50]}}]}
+{"id": "live_multiple_1034-262-0", "ground_truth": [{"audit_log_api.AuditLogApi.get_access_logs": {"offset": [0], "query": [""], "pageSize": [50], "startDate": ["", null], "endDate": ["", null]}}]}

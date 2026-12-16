@@ -81,9 +81,26 @@ def find_file(directory: Path, category: str) -> Path | None:
     return candidates[-1] if candidates else None
 
 
+_FALLBACK_NOTED = False
+
+
+def _bundled_fallback(data_dir: Path, category: str) -> Path | None:
+    """If ``data/bfcl`` was never downloaded, use the bundled subset in ``data/bfcl_subset``."""
+    global _FALLBACK_NOTED
+    bundled = data_dir.with_name("bfcl_subset")
+    if data_dir.name != "bfcl" or find_file(bundled, category) is None:
+        return None
+    if not _FALLBACK_NOTED:
+        print(f"note: {data_dir} has no BFCL files; using the bundled subset in {bundled}")
+        _FALLBACK_NOTED = True
+    return bundled
+
+
 def load_category(data_dir: str | Path, category: str) -> list[Case]:
     data_dir = Path(data_dir)
     test_file = find_file(data_dir, category)
+    if test_file is None and (bundled := _bundled_fallback(data_dir, category)) is not None:
+        data_dir, test_file = bundled, find_file(bundled, category)
     if test_file is None:
         raise FileNotFoundError(
             f"No BFCL file for category '{category}' in {data_dir}. "
