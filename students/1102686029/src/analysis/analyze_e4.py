@@ -3,7 +3,7 @@ import csv, json, os
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams["font.family"] = ["AppleGothic", "DejaVu Sans"]; plt.rcParams["axes.unicode_minus"] = False
+from plot_font import use_korean_font; use_korean_font()
 R = "results/e4"
 
 # ---- power log

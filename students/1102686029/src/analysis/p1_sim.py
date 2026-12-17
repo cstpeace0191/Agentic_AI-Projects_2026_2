@@ -17,7 +17,7 @@ from collections import defaultdict
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams["font.family"] = ["AppleGothic", "DejaVu Sans"]; plt.rcParams["axes.unicode_minus"] = False
+from plot_font import use_korean_font; use_korean_font()
 OUT = "results/p1"; os.makedirs(OUT, exist_ok=True)
 SLOS = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 6.0, 8.0]
 
@@ -151,7 +151,10 @@ for cond in COND:
     md.append("| 고정: 확대 1,280×3 (끝나야 인정) | " + " | ".join(f"{np.mean([strict(tab[i]['zoom1280×3'], s)[0] for i in ids])*100:.0f}%" for s in SLOS) + " |")
     for pol in ["고정: 축소 4,096", "anytime 확대", "P1 (자원 무시)", "P1 (자원 인지)", "P1 + 조기 종료"]:
         md.append(f"| {pol} | " + " | ".join(f"{np.mean([x[0] for x in r[pol][s]])*100:.0f}%" for s in SLOS) + " |")
-    ch = " · ".join(f"{s:g}s→{max(set(r['_choice_aware'][s]), key=r['_choice_aware'][s].count)}" for s in SLOS)
+    def most_common(xs):                      # deterministic: on a tie between folds, show both choices
+        top = max(xs.count(x) for x in xs)
+        return "/".join(sorted({x for x in xs if xs.count(x) == top}))
+    ch = " · ".join(f"{s:g}s→{most_common(r['_choice_aware'][s])}" for s in SLOS)
     md.append(f"\nP1(자원 인지)이 고른 설정: {ch}")
 
 # energy / latency summary at a representative SLO

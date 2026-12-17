@@ -1,6 +1,6 @@
 # 실행 방법
 
-환경 변수는 필수가 아닙니다. 선택 항목은 `src/.env.example`에 이름만 적어 두었습니다 (`JETSON_HOST`, `SSP_MODEL`, `SSP_HOST`, `SSP_PORT`, `HF_HOME`). API 키는 쓰지 않습니다.
+환경 변수는 필수가 아닙니다. 선택 항목은 `src/.env.example`에 이름만 적어 두었습니다 (`JETSON_HOST`, `JETSON_DIR`, `SSP_MODEL`, `SSP_HOST`, `SSP_PORT`, `HF_HOME`). `JETSON_DIR`는 Jetson 홈 아래 작업 폴더 이름이고 기본값은 `screenspot-pro`입니다. API 키는 쓰지 않습니다.
 
 ## 1. 라이브 데모
 
@@ -52,9 +52,17 @@ Jetson의 작업 폴더 구성:
 
 ## 3. 분석 다시 하기 (어디서나, GPU 불필요)
 
+학번 폴더(`students/1102686029/`)에서 실행합니다.
+
 ```bash
-./execution_files/reproduce_analysis.sh     # others/results 의 로그로 모든 표·그래프 재생성
+python3.12 -m venv .venv && source .venv/bin/activate && pip install -r src/requirements.txt
+python src/fetch_data.py annotations --out data/ScreenSpot-Pro   # 정답 박스 JSON만 (약 1 MB, 대상 크기 표에 필요)
+./execution_files/reproduce_analysis.sh     # others/results 의 로그로 모든 표·그래프 재생성 (약 1분)
 ```
+
+- 정답 박스 JSON이 없으면 `reproduce_analysis.sh`가 자동으로 받고, 받지 못하면 에러를 내고 멈춥니다.
+- 스크립트는 `PYTHONUTF8=1`로 실행되므로 Windows(Git Bash/WSL)에서도 같은 표가 나옵니다.
+- 그래프의 한글은 설치된 한국어 글꼴(AppleGothic, 맑은 고딕, 나눔고딕, Noto Sans CJK KR)로 그립니다. 한국어 글꼴이 없는 Linux에서는 `sudo apt install fonts-nanum`을 먼저 실행하세요.
 
 ## 4. ADK 에이전트 (`src/agent/`)
 
@@ -79,4 +87,5 @@ JETSON_HOST=<ssh-alias> ./start_ground_server.sh        # Jetson에서 위치 �
 - **맥(16 GB)에서 직접 실행**: 호출당 15~30초 걸리고 메모리 부족으로 시스템이 느려질 수 있습니다. 데모는 Jetson에서 돌리는 것을 권장합니다.
 - **VIN 센서**: INA238 VIN 값이 GPU+CPU 레일 합보다 작게 나와 에너지 계산에서 제외했습니다.
 - **Gemini 무료 등급**: 요청이 몰리면 503/429가 나며, 에이전트가 자동으로 재시도합니다(요청 하나 20~50초). `gemini-2.5-flash`는 새 키에서 쓸 수 없어 `gemini-3.5-flash-lite`를 씁니다(`AGENT_MODEL`로 변경 가능).
+- **에이전트 결과의 변동**: 계획·검증을 맡는 Gemini는 `temperature=0`에서도 답이 매번 완전히 같지 않습니다. 그래서 `run_agent.py`를 다시 돌리면 샘플별 정답 여부와 33개 정확도가 실행마다 조금 달라질 수 있습니다. 발표에 쓴 실행 기록은 `others/results/agent/`에 있습니다.
 - 첫 호출은 GPU 커널 준비 때문에 느립니다. 데모 앱은 시작할 때 워밍업합니다.

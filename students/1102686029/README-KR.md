@@ -34,7 +34,24 @@ python demo/app.py                     # 로컬 GPU/Apple Silicon에서 데모 (
 JETSON_HOST=<ssh-alias> ./demo/demo_thor.sh start   # Jetson에서 실행하고 맥 브라우저로 보기
 ```
 
-실험 재현과 실행 환경은 [docs/build.md](docs/build.md), [docs/run.md](docs/run.md)를 보세요.
+Jetson 쪽 작업 폴더는 `JETSON_DIR` 환경 변수로 바꿀 수 있습니다(기본값 `screenspot-pro`). 실험 재현과 실행 환경은 [docs/build.md](docs/build.md), [docs/run.md](docs/run.md)를 보세요.
+
+## 결과 재현
+
+분석 표와 그래프는 GPU 없이 학번 폴더에서 다시 만들 수 있습니다.
+
+```bash
+pip install -r src/requirements.txt
+./execution_files/reproduce_analysis.sh
+```
+
+- 대상 크기 표에 필요한 정답 박스 JSON(약 1 MB)은 스크립트가 자동으로 받습니다. 받지 못하면 빈 표를 만들지 않고 에러를 내고 멈춥니다.
+- **E1~E5와 P1의 표(`summary.md`)는 몇 번을 실행해도 같은 파일로 나옵니다.** macOS, Linux(x86, ARM), 한국어 Windows 인코딩(cp949) 환경, 여러 `PYTHONHASHSEED`에서 확인했습니다.
+- 그래프(`.png`)는 설치된 한국어 글꼴(AppleGothic, 맑은 고딕, 나눔고딕 등)로 그리기 때문에 운영체제마다 모양이 조금 다를 수 있지만 값은 같습니다. 한국어 글꼴이 없는 Linux에서는 `sudo apt install fonts-nanum`을 먼저 실행하세요.
+- P1 표에서 두 fold가 서로 다른 설정을 고르면 "고른 설정" 줄에 둘 다 표시합니다(예: `zoom1280×3/zoom2048×2`).
+- **E6 ADK 에이전트는 실행할 때마다 결과가 똑같이 나오지 않을 수 있습니다.** 계획·검증에 클라우드 LLM(Gemini)을 쓰는데, `temperature=0`으로 설정해도 Gemini의 답이 매번 같지는 않기 때문입니다. 그래서 다시 실행하면 샘플별 정답 여부와 33개 정확도(발표: 54.5%)가 조금 달라질 수 있습니다. 발표에 쓴 실행 기록(샘플별 결과, 도구 호출 순서)은 [others/results/agent/](others/results/agent/)에 그대로 있습니다.
+
+(2026-12-17: 교수님 피드백을 반영해 P1 표가 실행마다 같게 나오도록 고쳤습니다. 숫자 결과는 바뀌지 않았습니다.)
 
 ## 폴더 안내
 

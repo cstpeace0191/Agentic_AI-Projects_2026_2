@@ -34,7 +34,24 @@ python demo/app.py                     # demo on a local GPU or Apple Silicon (h
 JETSON_HOST=<ssh-alias> ../execution_files/run_demo.sh start   # run on a Jetson, view in the laptop browser
 ```
 
-Reproducing the experiments and the environment: [docs/build.md](docs/build.md), [docs/run.md](docs/run.md).
+The working folder on the Jetson can be changed with the `JETSON_DIR` environment variable (default `screenspot-pro`). Reproducing the experiments and the environment: [docs/build.md](docs/build.md), [docs/run.md](docs/run.md).
+
+## Reproducing the results
+
+The analysis tables and figures can be rebuilt without a GPU, from the student folder:
+
+```bash
+pip install -r src/requirements.txt
+./execution_files/reproduce_analysis.sh
+```
+
+- The script downloads the ground-truth box JSON (about 1 MB) needed for the target-size table. If the download fails, it stops with an error instead of writing an empty table.
+- **The E1–E5 and P1 tables (`summary.md`) come out as the same files on every run.** Checked on macOS, Linux (x86 and ARM), a Korean Windows encoding (cp949) environment, and several `PYTHONHASHSEED` values.
+- The figures (`.png`) are drawn with whichever Korean font is installed (AppleGothic, Malgun Gothic, NanumGothic, ...), so they can look slightly different across OSes, but the values are the same. On Linux without a Korean font, run `sudo apt install fonts-nanum` first.
+- When the two folds of P1 choose different configurations, the "chosen configuration" line of the P1 table shows both (e.g. `zoom1280×3/zoom2048×2`).
+- **The E6 ADK agent may not give exactly the same result on every run.** It uses a cloud LLM (Gemini) to plan and verify, and even with `temperature=0` Gemini does not always return the same answer. Re-running it can therefore change which samples are correct and the 33-sample accuracy (presented: 54.5%) slightly. The run used in the presentation (per-sample results and tool-call traces) is kept unchanged in [others/results/agent/](others/results/agent/).
+
+(2026-12-17: following the instructor's feedback, the P1 table now comes out the same on every run. The numeric results did not change.)
 
 ## Folders
 

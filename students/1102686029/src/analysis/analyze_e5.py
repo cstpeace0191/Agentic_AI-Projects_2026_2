@@ -3,7 +3,7 @@ import json, os
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-plt.rcParams["font.family"] = ["AppleGothic", "DejaVu Sans"]; plt.rcParams["axes.unicode_minus"] = False
+from plot_font import use_korean_font; use_korean_font()
 R = "results/e5"
 BE_ALONE = 1024 / 3.807  # tok/s, BE alone at full GPU (smoke run, 6 iterations, 3.80-3.81 s each)
 CONF = [("C0_alone", "단독 (MC만)"), ("C1_timeslice", "공유: 분할 없음 (time-slicing)"), ("C2_mps_nolimit", "MPS, 제한 없음"),

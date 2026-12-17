@@ -8,8 +8,7 @@ import matplotlib.pyplot as plt
 
 D = sys.argv[1] if len(sys.argv) > 1 else "results/sweep"
 CONDS = [("cap1280", "1,280"), ("cap2048", "2,048"), ("cap4096", "4,096"), ("native", "원본")]
-plt.rcParams["font.family"] = ["AppleGothic", "DejaVu Sans"]
-plt.rcParams["axes.unicode_minus"] = False
+from plot_font import use_korean_font; use_korean_font()
 
 runs = {}
 for k, _ in CONDS:
