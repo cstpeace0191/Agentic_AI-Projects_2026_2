@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: maspo-demo
+    runtime: docker
+    plan: free
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GOOGLE_GENAI_USE_VERTEXAI
+        value: FALSE
+      - key: MAS_MODEL
+        value: gemini-3.5-flash-lite
